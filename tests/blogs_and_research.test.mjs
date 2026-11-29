@@ -203,4 +203,33 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
     const dispatchSlugContent = fs.readFileSync(dispatchSlugPath, "utf-8");
     assert.ok(dispatchSlugContent.includes("https://api.whatsapp.com/send?text="), "Dispatches slug must have WhatsApp share link.");
   });
+
+  await t.test("Must verify Technical SEO infrastructure: sitemap, robots, llms.txt, canonicals, next/font, single H1, and blogs ISR", () => {
+    assert.ok(fs.existsSync(path.resolve(root, "src/app/sitemap.ts")), "src/app/sitemap.ts must exist.");
+    assert.ok(fs.existsSync(path.resolve(root, "src/app/robots.ts")), "src/app/robots.ts must exist.");
+    assert.ok(fs.existsSync(path.resolve(root, "public/llms.txt")), "public/llms.txt must exist.");
+
+    const robotsContent = fs.readFileSync(path.resolve(root, "src/app/robots.ts"), "utf-8");
+    assert.ok(robotsContent.includes("sitemap.xml") && robotsContent.includes("/admin"), "robots.ts must reference sitemap.xml and disallow /admin.");
+
+    const layoutContent = fs.readFileSync(path.resolve(root, "src/app/layout.tsx"), "utf-8");
+    assert.ok(layoutContent.includes("next/font/google"), "layout.tsx must self-host fonts via next/font/google.");
+    assert.ok(layoutContent.includes("metadataBase"), "layout.tsx must set metadataBase.");
+    assert.ok(!layoutContent.includes("fonts.googleapis.com/css2"), "layout.tsx must not render-block on external Google Fonts stylesheet.");
+
+    const homeContent = fs.readFileSync(path.resolve(root, "src/app/page.tsx"), "utf-8");
+    const aboutContent = fs.readFileSync(path.resolve(root, "src/app/about/page.tsx"), "utf-8");
+    const eventsContent = fs.readFileSync(path.resolve(root, "src/app/events/page.tsx"), "utf-8");
+    const eventDetailContent = fs.readFileSync(path.resolve(root, "src/app/events/[slug]/page.tsx"), "utf-8");
+    assert.ok(homeContent.includes("canonical"), "Homepage must set canonical.");
+    assert.ok(aboutContent.includes("canonical"), "About page must set canonical.");
+    assert.ok(eventsContent.includes("canonical"), "Events page must set canonical.");
+    assert.ok(eventDetailContent.includes("canonical") && eventDetailContent.includes('"@type": "Event"'), "Event detail must set canonical and Event schema.");
+
+    const blogsPageContent = fs.readFileSync(path.resolve(root, "src/app/blogs/page.tsx"), "utf-8");
+    assert.ok(!blogsPageContent.includes("searchParams"), "blogs/page.tsx must not read searchParams directly so /blogs caches via ISR.");
+
+    const dossierContent = fs.readFileSync(path.resolve(root, "src/components/events/StudentResearchTopicsDossier.tsx"), "utf-8");
+    assert.equal((dossierContent.match(/<h1[\s>]/g) || []).length, 0, "StudentResearchTopicsDossier modals must not render duplicate <h1> elements.");
+  });
 });

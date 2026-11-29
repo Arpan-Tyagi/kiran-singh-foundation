@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -37,6 +37,22 @@ export default function BlogsHubClient({
     (defaultCategory as CategoryFilter) || "all"
   );
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramCat = params.get("category") || params.get("tab");
+    const valid: CategoryFilter[] = [
+      "all",
+      "international_journal",
+      "student_research",
+      "scholar_monograph",
+      "editorial_dispatch",
+      "canine_welfare",
+    ];
+    if (paramCat && valid.includes(paramCat as CategoryFilter)) {
+      setSelectedCategory(paramCat as CategoryFilter);
+    }
+  }, []);
 
   const categories = [
     { id: "all", label: "All Publications", count: initialPosts.length, icon: BookOpen },

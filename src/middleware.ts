@@ -15,7 +15,9 @@ export function middleware(request: NextRequest) {
       if (existingSession) {
         return NextResponse.redirect(new URL("/admin", request.url));
       }
-      return NextResponse.next();
+      const loginResponse = NextResponse.next();
+      loginResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return loginResponse;
     }
 
     // Check for authenticated session token
@@ -30,9 +32,10 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    // Set RBAC claim header for downstream Server Components
+    // Set RBAC claim and noindex header for downstream Server Components
     const response = NextResponse.next();
     response.headers.set("x-ksf-rbac-role", authSession === "super_admin" ? "super_admin" : "trustee");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
     return response;
   }
 

@@ -989,9 +989,9 @@ export default function StudentResearchTopicsDossier() {
                 <span className="px-3.5 py-1 rounded-full bg-lion-gold/15 text-lion-gold-dark text-[10px] font-mono font-bold uppercase tracking-[0.2em] inline-block">
                   Kiran Singh Foundation Research Working Paper Series
                 </span>
-                <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-obsidian uppercase leading-tight">
+                <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-obsidian uppercase leading-tight">
                   {readingPaper.title}
-                </h1>
+                </h2>
                 <p className="text-xs font-mono text-slate uppercase tracking-wider">
                   Document Reference: <strong className="text-obsidian">{readingPaper.documentRef}</strong> &bull; {readingPaper.publicationDate}
                 </p>
@@ -1274,9 +1274,9 @@ export default function StudentResearchTopicsDossier() {
                 <span className="px-3.5 py-1 rounded-full bg-lion-gold/20 text-lion-gold text-[10px] font-mono font-bold uppercase tracking-[0.2em] inline-block">
                   Kiran Singh Foundation Decision Science Report
                 </span>
-                <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white uppercase leading-tight">
+                <h2 className="font-serif text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white uppercase leading-tight">
                   {readingMonograph.title}
-                </h1>
+                </h2>
                 <p className="text-xs sm:text-sm font-sans text-stone-200 max-w-xl mx-auto">
                   {readingMonograph.subTitle}
                 </p>

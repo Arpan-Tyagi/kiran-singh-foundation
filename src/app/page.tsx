@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import MemorialSection from "@/components/MemorialSection";
 import SplitWings from "@/components/SplitWings";
@@ -9,6 +10,35 @@ import { ArrowUpRight, Calendar, Newspaper, HeartPulse } from "lucide-react";
 import { fetchEvents, fetchBlogPosts } from "@/lib/supabase";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Kiran Singh Foundation | "A Journey from struggle to Enlightenment"',
+  description:
+    "Registered trust in Prayagraj sponsoring 40 scholars, sheltering 34 rescued dogs across 4 homes, and operating a 24/7 stray animal rescue grid.",
+  alternates: {
+    canonical: "https://kiransinghfoundation.org",
+  },
+  openGraph: {
+    title: 'Kiran Singh Foundation | "A Journey from struggle to Enlightenment"',
+    description:
+      "Prayagraj charitable trust operating 4 wings: Student Welfare (40 Scholars), Dog Welfare (34 Canines), Village Development, and Women Empowerment.",
+    url: "https://kiransinghfoundation.org",
+    type: "website",
+    images: [
+      {
+        url: "/images/logo.png",
+        alt: "Kiran Singh Foundation Official Emblem",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kiran Singh Foundation | Prayagraj",
+    description:
+      "Sponsoring 40 scholars, sheltering 34 rescued dogs, and operating 24/7 emergency mutual aid in Prayagraj.",
+    images: ["/images/logo.png"],
+  },
+};
 
 export default async function HomePage() {
   const events = await fetchEvents();

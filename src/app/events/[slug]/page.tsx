@@ -57,12 +57,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kiransinghfoundation.org";
+  const eventUrl = `${siteUrl}/events/${event.slug}`;
+  const coverImage = event.galleryImages?.[0]?.url || "/images/logo.png";
+
   return {
     title: `${event.title} | Kiran Singh Foundation Convocations`,
     description: event.description,
+    alternates: {
+      canonical: eventUrl,
+    },
     openGraph: {
       title: event.title,
       description: event.description,
+      url: eventUrl,
+      type: "website",
+      images: [
+        {
+          url: coverImage,
+          alt: event.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: event.title,
+      description: event.description,
+      images: [coverImage],
     },
   };
 }
@@ -77,6 +98,37 @@ export default async function EventDetailPage({ params }: Props) {
 
   const eventDate = new Date(event.scheduledAt);
   const isConcluded = event.status === "concluded";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kiransinghfoundation.org";
+  const eventUrl = `${siteUrl}/events/${event.slug}`;
+
+  const eventJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    description: event.description,
+    startDate: event.commencementDate || event.scheduledAt,
+    endDate: event.closingCeremonyDate || event.scheduledAt,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url: eventUrl,
+    location: {
+      "@type": "Place",
+      name: event.location,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "191/C, Tilak Nagar Allahpur",
+        addressLocality: "Prayagraj",
+        postalCode: "211006",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+    },
+    organizer: {
+      "@type": "NGO",
+      name: "Kiran Singh Foundation",
+      url: siteUrl,
+    },
+  };
 
   const shareText = encodeURIComponent(
     `Official Event Dossier: ${event.title} — Kiran Singh Foundation (Prayagraj Secretariat).`
@@ -84,6 +136,10 @@ export default async function EventDetailPage({ params }: Props) {
 
   return (
     <article className="py-12 md:py-20 px-4 md:px-8 max-w-5xl mx-auto space-y-12 bg-porcelain">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+      />
       {/* 1. Top Breadcrumb & Navigation */}
       <div className="flex items-center justify-between border-b border-border pb-4">
         <Link

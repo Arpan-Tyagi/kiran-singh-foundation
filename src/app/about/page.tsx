@@ -20,9 +20,25 @@ import OperationalHierarchy from "@/components/OperationalHierarchy";
 import MediaAndPublicationsShowcase from "@/components/press/MediaAndPublicationsShowcase";
 
 export const metadata = {
-  title: 'About Us | Kiran Singh Foundation',
+  title: "About Us | Kiran Singh Foundation",
   description:
-    'Kiran Singh Foundation is a registered trust under the Indian Trust Act of 1882 (PAN: AAGTK3961N, CSR: CSR00110895, URN: AAGTK3961NE20261, 191/C, Tilak Nagar Allahpur Prayagraj 211006). Official charter covering 4 Operational Wings: Student Welfare, Dog Welfare, Village Development, and Women Empowerment.',
+    "Official trust charter (Indian Trust Act 1882, PAN AAGTK3961N, CSR00110895) covering 4 Operational Wings in Prayagraj and Late Kiran Singh ji's research legacy.",
+  alternates: {
+    canonical: "https://kiransinghfoundation.org/about",
+  },
+  openGraph: {
+    title: "About Kiran Singh Foundation | Statutory Charter & 4 Operational Wings",
+    description:
+      "Verified historical heritage of Late Kiran Singh ji (AAZP Vandalur), UPES Dehradun MoU, and 4 Operational Wings in Prayagraj.",
+    url: "https://kiransinghfoundation.org/about",
+    type: "website",
+    images: [
+      {
+        url: "/images/memorial-founder.jpg",
+        alt: "Late Kiran Singh ji Memorial Archive",
+      },
+    ],
+  },
 };
 
 export default function AboutPage() {

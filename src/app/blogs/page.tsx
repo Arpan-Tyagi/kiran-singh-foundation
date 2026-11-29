@@ -27,25 +27,12 @@ export const metadata: Metadata = {
   },
 };
 
-interface Props {
-  searchParams: Promise<{
-    category?: string;
-    tab?: string;
-  }>;
-}
-
-export default async function BlogsPage({ searchParams }: Props) {
+export default async function BlogsPage() {
   const posts = await fetchBlogPosts();
-  const resolvedParams = await searchParams;
-  const initialCategory = resolvedParams.category || resolvedParams.tab || "all";
 
   return (
-    <main className="min-h-screen bg-porcelain">
-      <BlogsHubClient
-        initialPosts={posts}
-        defaultCategory={initialCategory}
-        baseRoute="/blogs"
-      />
-    </main>
+    <div className="min-h-screen bg-porcelain">
+      <BlogsHubClient initialPosts={posts} baseRoute="/blogs" />
+    </div>
   );
 }
