@@ -154,6 +154,21 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
     assert.ok(clientContent.includes("50200119758811"), "Must display official HDFC Bank account.");
     assert.ok(clientContent.includes("HDFC0004664"), "Must display HDFC IFSC.");
     assert.ok(clientContent.includes("Section 80G"), "Must feature Section 80G tax exemption.");
+    assert.ok(
+      clientContent.includes("/images/donate/hdfc-smarthub-vyapar-qr.jpg"),
+      "Must render official HDFC Bank SmartHub Vyapar QR scanner image."
+    );
+    assert.ok(
+      clientContent.includes("vyapar.176548159486@hdfcbank"),
+      "Must use verified HDFC SmartHub Vyapar VPA."
+    );
+    assert.ok(
+      !clientContent.includes("50200119758811@hdfcbank") && !clientContent.includes("api.qrserver.com"),
+      "Must not use deprecated broken VPA or external qrserver API."
+    );
+    const qrAssetPath = path.resolve(root, "public/images/donate/hdfc-smarthub-vyapar-qr.jpg");
+    assert.ok(fs.existsSync(qrAssetPath), "Official HDFC SmartHub Vyapar QR JPG must exist on disk.");
+    assert.ok(fs.statSync(qrAssetPath).size > 30000, "Official SmartHub QR JPG must be > 30KB.");
   });
 
   await t.test("Must verify Navbar has Blogs link replacing Dispatches", () => {

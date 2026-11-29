@@ -327,7 +327,7 @@ export const FOUNDATION_META = {
   formattedMobiles: ["+91 96709 70750", "+91 81151 41378", "+91 94506 30310", "+91 80048 62107"],
   email: "kiransinghfoundationindia@gmail.com",
   secretariatEmail: "ankus0102@gmail.com",
-  upiId: "9670970750@ybl",
+  upiId: "vyapar.176548159486@hdfcbank",
   address: "191/C, Tilak Nagar Allahpur Prayagraj 211006",
   officialAddressFull: "191/C, Tilak Nagar, Allahpur, Allahabad (Prayagraj), U.P, India – 211006",
   registeredOffice: "191/C, Tilak Nagar Allahpur Prayagraj 211006",

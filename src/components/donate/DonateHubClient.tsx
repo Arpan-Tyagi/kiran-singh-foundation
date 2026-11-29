@@ -131,10 +131,10 @@ export default function DonateHubClient() {
     setCustomAmount("");
   };
 
-  const upiPayload = `upi://pay?pa=50200119758811@hdfcbank&pn=Kiran%20Singh%20Foundation&am=${activeAmount || 1500}&cu=INR&tn=KSF%20Philanthropic%20Endowment`;
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=${encodeURIComponent(
-    upiPayload
-  )}`;
+  const OFFICIAL_UPI_VPA = "vyapar.176548159486@hdfcbank";
+  const OFFICIAL_SMARTHUB_TID = "82215825";
+  const OFFICIAL_QR_IMAGE_URL = "/images/donate/hdfc-smarthub-vyapar-qr.jpg";
+  const upiPayload = `upi://pay?pa=${OFFICIAL_UPI_VPA}&pn=KIRAN%20SINGH%20FOUNDATION&mc=5734&tr=STQD83420351775818779471&am=${activeAmount || 1500}&cu=INR&tn=KSF%20Philanthropic%20Endowment`;
 
   const handleGenerate80G = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -321,33 +321,44 @@ export default function DonateHubClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-            {/* Dynamic QR Code Card */}
+            {/* Official HDFC Bank SmartHub Vyapar QR Card */}
             <div className="flex flex-col items-center p-4 rounded-2xl bg-slate-50 border border-border text-center space-y-3">
-              <div className="relative w-52 h-52 bg-white rounded-xl p-2 border border-border shadow-sm flex items-center justify-center overflow-hidden">
-                <img
-                  src={qrCodeUrl}
-                  alt={`UPI QR Code for ₹${activeAmount || 1500}`}
-                  className="w-full h-full object-contain"
+              <div className="relative w-full max-w-[240px] aspect-[404/768] bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
+                <Image
+                  src={OFFICIAL_QR_IMAGE_URL}
+                  alt="Official HDFC Bank SmartHub Vyapar UPI QR Code - Kiran Singh Foundation (TID: 82215825)"
+                  fill
+                  sizes="240px"
+                  className="object-contain"
+                  priority
                 />
               </div>
-              <p className="text-[11px] font-mono text-slate">
-                GPay &bull; PhonePe &bull; Paytm &bull; BHIM &bull; Cred
-              </p>
+              <div className="flex items-center justify-between w-full max-w-[240px] text-[11px] font-mono text-slate pt-1">
+                <span>TID: {OFFICIAL_SMARTHUB_TID}</span>
+                <a
+                  href={OFFICIAL_QR_IMAGE_URL}
+                  download="Kiran-Singh-Foundation-HDFC-SmartHub-QR.jpg"
+                  className="text-lion-gold-dark font-semibold hover:underline"
+                >
+                  Save QR Image
+                </a>
+              </div>
             </div>
 
             {/* UPI Details & Mobile Deep Link */}
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-slate-50 border border-border space-y-1">
                 <span className="text-[10px] font-mono uppercase text-slate tracking-wider">
-                  Official UPI ID / VPA:
+                  Official HDFC SmartHub VPA / UPI ID:
                 </span>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs sm:text-sm font-bold text-obsidian select-all">
-                    50200119758811@hdfcbank
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs sm:text-sm font-bold text-obsidian select-all break-all">
+                    {OFFICIAL_UPI_VPA}
                   </span>
                   <button
-                    onClick={() => handleCopy("50200119758811@hdfcbank", "upi")}
-                    className="p-1.5 rounded-lg hover:bg-white text-slate hover:text-obsidian transition-colors"
+                    type="button"
+                    onClick={() => handleCopy(OFFICIAL_UPI_VPA, "upi")}
+                    className="p-1.5 rounded-lg hover:bg-white text-slate hover:text-obsidian transition-colors shrink-0"
                     title="Copy UPI ID"
                   >
                     {copiedField === "upi" ? (
@@ -361,12 +372,15 @@ export default function DonateHubClient() {
 
               <div className="p-3.5 rounded-xl bg-slate-50 border border-border space-y-1">
                 <span className="text-[10px] font-mono uppercase text-slate tracking-wider">
-                  Beneficiary Name:
+                  Verified Merchant Beneficiary:
                 </span>
                 <div className="font-serif text-sm font-bold text-obsidian">
                   KIRAN SINGH FOUNDATION
                 </div>
-                <span className="text-[10px] font-mono text-slate">
+                <span className="text-[10px] font-mono text-slate block">
+                  HDFC Bank SmartHub Vyapar &bull; TID: {OFFICIAL_SMARTHUB_TID}
+                </span>
+                <span className="text-[10px] font-mono text-slate block">
                   Trust Registered Under Indian Trust Act 1882
                 </span>
               </div>

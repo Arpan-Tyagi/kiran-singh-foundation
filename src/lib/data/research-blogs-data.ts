@@ -1469,7 +1469,7 @@ Under Section 80G(5)(vi), donations made to registered charitable trusts are eli
 Donors no longer need to wait weeks for physical receipts or send countless follow-up emails. Through our newly launched portal at [/donate](file:///donate):
 
 1. **Select a Sponsorship Tier:** Choose from Community Feeder (₹500), 1 Rescued Dog Care (₹1,500), Rural Scholar Sponsorship (₹2,500), or Critical Medical Triage (₹5,000).
-2. **Scan the UPI QR Code:** Pay directly via Google Pay, PhonePe, Paytm, or BHIM using VPA \`9670970750@hdfcbank\`.
+2. **Scan the UPI QR Code:** Pay directly via Google Pay, PhonePe, Paytm, or BHIM using VPA \`vyapar.176548159486@hdfcbank\` (HDFC Bank SmartHub Vyapar TID: 82215825).
 3. **Submit Your Transaction Details:** Enter your UPI UTR reference number, Name, and PAN.
 4. **Instant Download & Print:** The portal instantly generates an official, digitally stamped **Section 80G Donation Receipt** complete with your PAN, receipt serial number, and statutory tax exemption clauses ready for your annual tax return filing.
 
