@@ -134,6 +134,22 @@ AUTHORITATIVE INSTITUTIONAL MANDATES:
         - Garland (Traditional Welcome): ₹1,000
         - Miscellaneous Contingencies: ₹5,000
       * GRAND TOTAL SANCTIONED EXPENDITURE: ₹1,11,600 (₹91,900 + ₹19,700).
+13. FINAL CERTIFICATE LIST — 5 RAJPUT REGIMENT, INDIAN ARMY (DECREE DATED 28/11/2026):
+    - Issued By: 5 Rajput Regiment, Indian Army under the leadership of Colonel Prasoon Singh (Sena Medal), signed by Governing Body, Kiran Singh Foundation at Prayagraj, UP on 28/11/2026.
+    - Program: 2nd Winter Internship Program (2026-27) | Tenure Stated on Decree: 1st of August 2026 – 31st of December 2026.
+    - Theme of the Internship: "Falling is necessary too, for it reveals one's true worth".
+    - Authorized Student Welfare Wing Strength: 30 scholars (Serial #3 to #32); List is final and subject to no change or alteration; Concluding Valediction: "Jai Hind".
+    - Total Certificates (32):
+      1. Ms. Akansha Singh (Treasurer and Internship Controller, Kiran Singh Foundation)
+      2. Certificate in favor of KIRAN SINGH FOUNDATION
+      3. Ms. Shiksha Jaiswal (Registrar, Kiran Singh Foundation)
+      4. Ms. Vaishnavi (Head Superintendent Manager, Kiran Singh Foundation)
+      5. Ms. Prateeksha Pandey (Head Superintendent Manager, Kiran Singh Foundation)
+      6. Ms. Navyanshi Dwivedi (Deputy Registrar, Kiran Singh Foundation)
+      7. Mr. Vedant Agarwal (Head Superintendent Manager, Kiran Singh Foundation)
+      8. Ms. Shubhangi Singh (Head Superintendent Manager, Kiran Singh Foundation)
+      9. Ms. Stuti Dwivedi (Designing Head, Kiran Singh Foundation)
+      10–32. Ms. Luvleen Kaur Puri, Ms. Navleen Kaur Puri, Ms. Bhavya Singh, Ms. Swarnima Singh, Ms. Anwesha Sinha, Ms. Yashi Singh, Ms. Shubhi Singh, Ms. Vanya Singh, Ms. Varnika Mishra, Ms. Aarya Srivastava, Ms. Stuti Singh, Ms. Parinita Bhushan, Ms. Mansi Raj Purwar, Ms. Annanya Arora, Ms. Aleen Chaurasia, Mr. Saksham Agrawal, Mr. Heramb Mishra, Mr. Karan Pal, Mr. Vasav Mishra, Mr. Anadi Ratan Srivastava, Mr. Yashaswa Singh, Mr. Shaurya Pratap Singh, Ms. Aasheersha Tiwari.
 
 STRICT CAPACITY & GEOGRAPHIC CONSTRAINTS:
 - Operational counts must remain strictly and inviolably: exactly 40 active sponsored scholars (divided into 4 teams in Wing A) and exactly 34 rescued street dogs (housed across 4 built shelter homes in Wing B).

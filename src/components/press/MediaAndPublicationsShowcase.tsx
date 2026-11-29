@@ -190,7 +190,7 @@ export default function MediaAndPublicationsShowcase() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent flex items-end justify-between p-3 text-white">
                     <span className="text-[10px] font-mono uppercase tracking-wider font-semibold">
-                      Anuj Kr. Singh &amp; Alpana Dey
+                      Anuj Kr. Singh &amp; Ms. Alpona Dey
                     </span>
                     <span className="p-1.5 rounded-full bg-white/90 text-obsidian shadow-sm">
                       <ZoomIn className="w-3.5 h-3.5" />

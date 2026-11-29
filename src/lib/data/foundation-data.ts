@@ -265,6 +265,47 @@ export interface WinterInternshipSetupDeclaration {
   }[];
 }
 
+export interface RajputRegimentCertificateRecipient {
+  serialNumber: number;
+  name: string;
+  designation?: string;
+  category:
+    | "governance_controller"
+    | "institutional"
+    | "executive_directorate"
+    | "hsm"
+    | "wing_head"
+    | "student_scholar";
+  isHighlighted?: boolean;
+}
+
+export interface RajputRegimentCertificateList {
+  title: string;
+  programTitle: string;
+  session: string;
+  motto: string;
+  programDates: string;
+  theme: string;
+  issuingAuthority: string;
+  commandingOfficer: string;
+  authorizedStudentStrength: number;
+  totalCertificateCount: number;
+  finalityClause: string;
+  valediction: string;
+  place: string;
+  decreeDate: string;
+  decreeDateFormatted: string;
+  signatory: string;
+  pdfUrl: string;
+  pages: {
+    pageNumber: number;
+    title: string;
+    description: string;
+    imageUrl: string;
+  }[];
+  recipients: RajputRegimentCertificateRecipient[];
+}
+
 export const FOUNDATION_META = {
   name: "Kiran Singh Foundation",
   trustRegistration: "Trust registered under Indian Trust Act of 1882",
@@ -2683,11 +2724,13 @@ export const FOUNDATION_EVENTS: FoundationEvent[] = [
       "Field Mutual-Aid Deployment & Emergency Community Triage",
     ],
     highlights: [
+      "Final Certificate List issued from 5 Rajput Regiment, Indian Army under Colonel Prasoon Singh (Sena Medal) — Decreed 28/11/2026",
+      "Internship Theme: “Falling is necessary too, for it reveals one’s true worth” (Tenure Stated: 1st August 2026 – 31st December 2026)",
       "Official Sanctioned Budget: ₹1,11,600 executed by Secretary Shri Anuj Kumar Singh on 11/11/26",
       "Program Tenure: 16th November 2026 till 30th December 2026",
       "Winter Internship Closing Ceremony: 3rd of January 2027",
-      "30 Foundation Scholars Mobilized into Structured Research & Development (R&D) Wings",
-      "4 Appointed Head Superintendent Managers (HSMs): Vaishnavi, Prateeksha Pandey, Shubhangi Singh, Vedant Agrawal",
+      "30 Foundation Scholars Mobilized into Structured Research & Development (R&D) Wings (Total 32 Certificates incl. Internship Controller & KSF Citation)",
+      "4 Appointed Head Superintendent Managers (HSMs): Vaishnavi, Prateeksha Pandey, Shubhangi Singh, Vedant Agrawal & Designing Head Stuti Dwivedi",
       "Academic Credit Transmission to UPES Dehradun School for Life Framework",
     ],
     researchThemes: [
@@ -2697,6 +2740,24 @@ export const FOUNDATION_EVENTS: FoundationEvent[] = [
       "Mind of a politician to face a crisis situation (KSF/DISC/2026/096)",
     ],
     galleryImages: [
+      {
+        url: "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-1.jpg",
+        caption: "Final Certificate List (Page 1, 28/11/2026): 5 Rajput Regiment, Indian Army under Colonel Prasoon Singh (Sena Medal) — Controller Ms. Akansha Singh, Kiran Singh Foundation Institutional Certificate, Directorate & HSMs (#1–#8).",
+        officerName: "Colonel Prasoon Singh (Sena Medal)",
+        roleBadge: "5 Rajput Regiment • Final List 28/11/26",
+      },
+      {
+        url: "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-2.jpg",
+        caption: "Final Certificate List (Page 2, 28/11/2026): Designing Head Ms. Stuti Dwivedi (#9) & Complete 30-Scholar Authorized Student Welfare Wing Recipients (#10–#32) concluding with 'List is final and subject to no change or alteration. Jai Hind'.",
+        officerName: "Governing Body, Kiran Singh Foundation",
+        roleBadge: "Authorized Strength: 30 • Final List",
+      },
+      {
+        url: "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-3.jpg",
+        caption: "Final Certificate List (Page 3, 28/11/2026): Official Authentication Seal — Place: Prayagraj, UP • Date: 28/11/2026 • Signed by Governing Body, Kiran Singh Foundation.",
+        officerName: "Governing Body, Kiran Singh Foundation",
+        roleBadge: "Prayagraj • 28/11/2026",
+      },
       {
         url: "/images/events/winter-2026-27/final-list-upcoming-internship-decree.jpg",
         caption: "Official Notification Decree: Final List for Upcoming Internship Program signed by Secretary Shri Anuj Kumar Singh on 05/11/26 at Prayagraj (Handwritten order form deploying 26 scholars across 4 HSM teams)",
@@ -3376,6 +3437,143 @@ export const WINTER_INTERNSHIP_2026_27_SETUP_DECLARATION: WinterInternshipSetupD
       strength: 5,
       scholars: ["Ms. Stuti Dwivedi", "Ms. Luvleen Kaur Puri", "Ms. Yashi Singh", "Ms. Vaibhavi Kushwaha"],
     },
+  ],
+};
+
+// ============================================================================
+// 14C. FINAL CERTIFICATE LIST ISSUED FROM 5 RAJPUT REGIMENT, INDIAN ARMY
+// Dated 28/11/2026 (Prayagraj, UP) • Governing Body, Kiran Singh Foundation
+// Authorized Student Welfare Wing Strength: 30 (#3–#32) • Total Certificates: 32
+// ============================================================================
+
+export const RAJPUT_REGIMENT_FINAL_CERTIFICATE_LIST_2026_27: RajputRegimentCertificateList = {
+  title: "Final List in favor of whom Certificate will be issued from 5 Rajput Regiment, Indian Army",
+  programTitle: "2nd Winter Internship Program (2026-27)",
+  session: "2026-27",
+  motto: "A Journey from Struggle to Enlightenment",
+  programDates: "1st of August 2026 – 31st of December 2026",
+  theme: "Falling is necessary too, for it reveals one’s true worth",
+  issuingAuthority: "5 Rajput Regiment, Indian Army",
+  commandingOfficer: "Colonel Prasoon Singh (Sena Medal)",
+  authorizedStudentStrength: 30,
+  totalCertificateCount: 32,
+  finalityClause: "List is final and subject to no change or alteration.",
+  valediction: "Jai Hind",
+  place: "Prayagraj, UP",
+  decreeDate: "2026-11-28",
+  decreeDateFormatted: "28/11/2026 (28th November 2026)",
+  signatory: "Governing Body, Kiran Singh Foundation",
+  pdfUrl: "/docs/KSF-5-Rajput-Regiment-Final-Certificate-List-2026-27.pdf",
+  pages: [
+    {
+      pageNumber: 1,
+      title: "Controller, Institutional Certificate, Directorate & HSMs (#1–#8)",
+      description:
+        "2nd Winter Internship Program (2026-27) • Theme: “Falling is necessary too, for it reveals one’s true worth” • Certificates issued under Colonel Prasoon Singh (Sena Medal) for #1 Ms. Akansha Singh, #2 Kiran Singh Foundation, and Executive/HSM leads #3–#8.",
+      imageUrl: "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-1.jpg",
+    },
+    {
+      pageNumber: 2,
+      title: "Designing Head & Authorized 30-Student Wing Roll (#9–#32)",
+      description:
+        "Serial #9 Ms. Stuti Dwivedi (Designing Head) through #32 Ms. Aasheersha Tiwari. Authorized strength of Kiran Singh Foundation (Student Welfare) Wing: 30. List is final and subject to no change or alteration. Jai Hind.",
+      imageUrl: "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-2.jpg",
+    },
+    {
+      pageNumber: 3,
+      title: "Governing Body Seal & Verification (Prayagraj, 28/11/2026)",
+      description:
+        "Place: Prayagraj, UP • Date: 28/11/2026 • Thanks, and regards, Governing Body, Kiran Singh Foundation.",
+      imageUrl: "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-3.jpg",
+    },
+  ],
+  recipients: [
+    {
+      serialNumber: 1,
+      name: "Ms. Akansha Singh",
+      designation: "Treasurer and Internship Controller, Kiran Singh Foundation",
+      category: "governance_controller",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 2,
+      name: "KIRAN SINGH FOUNDATION",
+      designation: "Certificate in favor of KIRAN SINGH FOUNDATION",
+      category: "institutional",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 3,
+      name: "Ms. Shiksha Jaiswal",
+      designation: "Registrar, Kiran Singh Foundation",
+      category: "executive_directorate",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 4,
+      name: "Ms. Vaishnavi",
+      designation: "Head Superintendent Manager, Kiran Singh Foundation",
+      category: "hsm",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 5,
+      name: "Ms. Prateeksha Pandey",
+      designation: "Head Superintendent Manager, Kiran Singh Foundation",
+      category: "hsm",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 6,
+      name: "Ms. Navyanshi Dwivedi",
+      designation: "Deputy Registrar, Kiran Singh Foundation",
+      category: "executive_directorate",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 7,
+      name: "Mr. Vedant Agarwal",
+      designation: "Head Superintendent Manager, Kiran Singh Foundation",
+      category: "hsm",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 8,
+      name: "Ms. Shubhangi Singh",
+      designation: "Head Superintendent Manager, Kiran Singh Foundation",
+      category: "hsm",
+      isHighlighted: true,
+    },
+    {
+      serialNumber: 9,
+      name: "Ms. Stuti Dwivedi",
+      designation: "Designing Head, Kiran Singh Foundation",
+      category: "wing_head",
+      isHighlighted: true,
+    },
+    { serialNumber: 10, name: "Ms. Luvleen Kaur Puri", category: "student_scholar" },
+    { serialNumber: 11, name: "Ms. Navleen Kaur Puri", category: "student_scholar" },
+    { serialNumber: 12, name: "Ms. Bhavya Singh", category: "student_scholar" },
+    { serialNumber: 13, name: "Ms. Swarnima Singh", category: "student_scholar" },
+    { serialNumber: 14, name: "Ms. Anwesha Sinha", category: "student_scholar" },
+    { serialNumber: 15, name: "Ms. Yashi Singh", category: "student_scholar" },
+    { serialNumber: 16, name: "Ms. Shubhi Singh", category: "student_scholar" },
+    { serialNumber: 17, name: "Ms. Vanya Singh", category: "student_scholar" },
+    { serialNumber: 18, name: "Ms. Varnika Mishra", category: "student_scholar" },
+    { serialNumber: 19, name: "Ms. Aarya Srivastava", category: "student_scholar" },
+    { serialNumber: 20, name: "Ms. Stuti Singh", category: "student_scholar" },
+    { serialNumber: 21, name: "Ms. Parinita Bhushan", category: "student_scholar" },
+    { serialNumber: 22, name: "Ms. Mansi Raj Purwar", category: "student_scholar" },
+    { serialNumber: 23, name: "Ms. Annanya Arora", category: "student_scholar" },
+    { serialNumber: 24, name: "Ms. Aleen Chaurasia", category: "student_scholar" },
+    { serialNumber: 25, name: "Mr. Saksham Agrawal", category: "student_scholar" },
+    { serialNumber: 26, name: "Mr. Heramb Mishra", category: "student_scholar" },
+    { serialNumber: 27, name: "Mr. Karan Pal", category: "student_scholar" },
+    { serialNumber: 28, name: "Mr. Vasav Mishra", category: "student_scholar" },
+    { serialNumber: 29, name: "Mr. Anadi Ratan Srivastava", category: "student_scholar" },
+    { serialNumber: 30, name: "Mr. Yashaswa Singh", category: "student_scholar" },
+    { serialNumber: 31, name: "Mr. Shaurya Pratap Singh", category: "student_scholar" },
+    { serialNumber: 32, name: "Ms. Aasheersha Tiwari", category: "student_scholar" },
   ],
 };
 

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { FoundationEvent, EventGalleryImage } from "@/lib/data/foundation-data";
 import EventExpenseReport from "@/components/events/EventExpenseReport";
+import RajputRegimentCertificateListSection from "@/components/events/RajputRegimentCertificateListSection";
 import MediaAndPublicationsShowcase from "@/components/press/MediaAndPublicationsShowcase";
 
 export default function EventsListClient({
@@ -368,6 +369,9 @@ export default function EventsListClient({
 
         {/* Embedded Full Luxury Sanctioned Expense Report Component */}
         <EventExpenseReport />
+
+        {/* Official Final Certificate List Issued From 5 Rajput Regiment, Indian Army (28/11/2026) */}
+        <RajputRegimentCertificateListSection />
       </section>
 
       {/* 5. Additional Upcoming Gatherings & Field Drives Section */}

@@ -109,4 +109,76 @@ test("2nd Winter Internship Announcement & Audited Sanctioned Expense Report", a
     assert.ok(rosterContent.includes("WINTER_INTERNSHIP_2026_27_SETUP_DECLARATION"), "Students roster must import WINTER_INTERNSHIP_2026_27_SETUP_DECLARATION");
     assert.ok(rosterContent.includes("WINTER_INTERNSHIP_2026_27_SETUP_DECLARATION.pdfUrl"), "Students roster must provide download link to PDF dossier");
   });
+
+  await t.test("Final Certificate List from 5 Rajput Regiment, Indian Army (28/11/2026)", () => {
+    const certPdfPath = path.resolve("public/docs/KSF-5-Rajput-Regiment-Final-Certificate-List-2026-27.pdf");
+    assert.ok(fs.existsSync(certPdfPath), "5 Rajput Regiment Final Certificate List PDF must exist");
+    assert.ok(fs.statSync(certPdfPath).size > 200000, "Certificate List PDF must be > 200KB");
+
+    for (let i = 1; i <= 3; i++) {
+      const pageImgPath = path.resolve(`public/images/events/winter-2026-27/rajput-regiment-certificate-list-page-${i}.jpg`);
+      assert.ok(fs.existsSync(pageImgPath), `Certificate List Page ${i} JPG must exist`);
+      assert.ok(fs.statSync(pageImgPath).size > 40000, `Certificate List Page ${i} JPG must be > 40KB`);
+    }
+
+    assert.ok(dataContent.includes("export const RAJPUT_REGIMENT_FINAL_CERTIFICATE_LIST_2026_27"), "Must export RAJPUT_REGIMENT_FINAL_CERTIFICATE_LIST_2026_27");
+    assert.ok(dataContent.includes('issuingAuthority: "5 Rajput Regiment, Indian Army"'), "Must specify 5 Rajput Regiment, Indian Army");
+    assert.ok(dataContent.includes("Falling is necessary too, for it reveals one’s true worth"), "Must include exact Internship Theme");
+    assert.ok(dataContent.includes("authorizedStudentStrength: 30"), "Must assert authorized Student Welfare Wing strength of 30");
+    assert.ok(dataContent.includes("totalCertificateCount: 32"), "Must assert 32 total certificate recipients");
+
+    const expectedNames = [
+      "Ms. Akansha Singh",
+      "KIRAN SINGH FOUNDATION",
+      "Ms. Shiksha Jaiswal",
+      "Ms. Vaishnavi",
+      "Ms. Prateeksha Pandey",
+      "Ms. Navyanshi Dwivedi",
+      "Mr. Vedant Agarwal",
+      "Ms. Shubhangi Singh",
+      "Ms. Stuti Dwivedi",
+      "Ms. Luvleen Kaur Puri",
+      "Ms. Navleen Kaur Puri",
+      "Ms. Bhavya Singh",
+      "Ms. Swarnima Singh",
+      "Ms. Anwesha Sinha",
+      "Ms. Yashi Singh",
+      "Ms. Shubhi Singh",
+      "Ms. Vanya Singh",
+      "Ms. Varnika Mishra",
+      "Ms. Aarya Srivastava",
+      "Ms. Stuti Singh",
+      "Ms. Parinita Bhushan",
+      "Ms. Mansi Raj Purwar",
+      "Ms. Annanya Arora",
+      "Ms. Aleen Chaurasia",
+      "Mr. Saksham Agrawal",
+      "Mr. Heramb Mishra",
+      "Mr. Karan Pal",
+      "Mr. Vasav Mishra",
+      "Mr. Anadi Ratan Srivastava",
+      "Mr. Yashaswa Singh",
+      "Mr. Shaurya Pratap Singh",
+      "Ms. Aasheersha Tiwari",
+    ];
+    assert.equal(expectedNames.length, 32, "Must list all 32 certificate recipients");
+    for (const recipientName of expectedNames) {
+      assert.ok(dataContent.includes(recipientName), `foundation-data.ts must include certificate recipient ${recipientName}`);
+    }
+
+    const sectionComponentContent = fs.readFileSync(path.resolve("src/components/events/RajputRegimentCertificateListSection.tsx"), "utf8");
+    assert.ok(sectionComponentContent.includes("RAJPUT_REGIMENT_FINAL_CERTIFICATE_LIST_2026_27"), "Component must render dataset");
+
+    const eventDetailContent = fs.readFileSync(path.resolve("src/app/events/[slug]/page.tsx"), "utf8");
+    assert.ok(eventDetailContent.includes("RajputRegimentCertificateListSection"), "Event detail page must mount RajputRegimentCertificateListSection");
+
+    const rosterContent = fs.readFileSync(path.resolve("src/components/wings/StudentsRosterClient.tsx"), "utf8");
+    assert.ok(rosterContent.includes("RajputRegimentCertificateListSection"), "Students roster must mount RajputRegimentCertificateListSection");
+
+    const eventsListContent = fs.readFileSync(path.resolve("src/components/events/EventsListClient.tsx"), "utf8");
+    assert.ok(eventsListContent.includes("RajputRegimentCertificateListSection"), "Events list page must mount RajputRegimentCertificateListSection");
+
+    const blogsDataContent = fs.readFileSync(path.resolve("src/lib/data/research-blogs-data.ts"), "utf8");
+    assert.ok(blogsDataContent.includes("final-certificate-list-5-rajput-regiment-winter-internship-2026-27"), "Dispatches/Blogs must publish 5 Rajput Regiment Final Certificate List");
+  });
 });

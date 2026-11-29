@@ -1875,7 +1875,7 @@ Success is measured not solely by external prizes acquired, but by the character
     title:
       "Featured in Amar Ujala (Prayagraj City): Kiran Singh Foundation Celebrates Constitution Day 2026",
     summary:
-      "Official print press coverage published in Amar Ujala Prayagraj City edition on 27 November 2026 (epaper.amarujala.com). Highlights Secretary Anuj Kumar Singh's lecture on the Preamble & constitutional history, student felicitation of Anagha Singh, and memento presentation to Principal & Administrator Alpana Dey.",
+      "Official print press coverage published in Amar Ujala Prayagraj City edition on 27 November 2026 (epaper.amarujala.com). Highlights Secretary Anuj Kumar Singh's lecture on the Preamble & constitutional history, student felicitation of Anagha Singh, and memento presentation to Principal & Administrator Ms. Alpona Dey.",
     authorName: "Kiran Singh Foundation Press & Secretariat Desk",
     coverImageUrl:
       "/images/press/constitution-day-2026-anuj-kumar-singh-alpana-dey.jpg",
@@ -1915,7 +1915,7 @@ On **Thursday, 26 November 2026**, the **Kiran Singh Foundation** organized **Co
 | **Keynote Lecture** | **Shri Anuj Kumar Singh** (Secretary, KSF & Ph.D. Law Scholar) | Delivered an in-depth lecture on the **historical background and Preamble** of the Indian Constitution, clarifying the vision, values, and foundational objectives of the Constitution's framers. |
 | **Constitutional Examination** | Quiz / Exam on the Constitution of India | Evaluated student comprehension of Fundamental Rights, Fundamental Duties (Article 51A), and constitutional morality. |
 | **Student Felicitation** | **Ms. Anagha Singh** | Honored with a **Certificate of Appreciation (प्रशंसा पत्र)** for excellence in the Constitution Day examination. |
-| **Institutional Honour** | **Ms. Alpana Dey** (Principal & Administrator) | Presented a framed **commemorative memento (स्मृति चिह्न)** in appreciation of academic leadership and civic partnership. |
+| **Institutional Honour** | **Ms. Alpona Dey** (Principal & Administrator) | Presented a framed **commemorative memento (स्मृति चिह्न)** in appreciation of academic leadership and civic partnership. |
 | **Distinguished Attendee** | **Ms. Geetika Joshi** | Attended and supported the Constitution Day civic commemoration. |
 
 ---
@@ -1936,5 +1936,86 @@ Constitution Day literacy lies directly at the heart of the Kiran Singh Foundati
 ### Verify the Original Print Publication
 - **Direct ePaper Archive Link:** [Amar Ujala Allahabad / Prayagraj City ePaper (27 Nov 2026)](https://epaper.amarujala.com/allahabad-city/2026-11-27/01.html?format=img&ed_code=allahabad-city)
 - **Foundation Portal Links:** Explore our [Homepage Press Showcase](/), [International Publications](/wings/students#international-publications), and [Scholar Endowments (/donate)](/donate).`,
+  },
+
+  // --------------------------------------------------------------------------
+  // 15. OFFICIAL DECREE: FINAL CERTIFICATE LIST FROM 5 RAJPUT REGIMENT (28 NOV 2026)
+  // --------------------------------------------------------------------------
+  {
+    id: "blog-decree-5-rajput-regiment-certificate-list-2026",
+    slug: "final-certificate-list-5-rajput-regiment-winter-internship-2026-27",
+    title:
+      "Final Certificate List: 5 Rajput Regiment, Indian Army Honors 30 Scholars & KSF Directorate (28 Nov 2026)",
+    summary:
+      "Official Governing Body Decree dated 28/11/2026 confirming the final list of 32 certificates (Treasurer & Internship Controller Ms. Akansha Singh, Institutional Certificate for Kiran Singh Foundation, and all 30 Student Welfare Wing scholars) to be issued from 5 Rajput Regiment, Indian Army under Colonel Prasoon Singh (Sena Medal).",
+    authorName: "Governing Body, Kiran Singh Foundation",
+    coverImageUrl:
+      "/images/events/winter-2026-27/rajput-regiment-certificate-list-page-1.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-11-28T18:00:00+05:30",
+    isPublished: true,
+    category: "editorial_dispatch",
+    badge: "5 Rajput Regiment • 28 Nov 2026",
+    readTime: "4 min read",
+    documentRef: "KSF/5RR/CERT/2026-27/FINAL",
+    pdfDownloadUrl:
+      "/docs/KSF-5-Rajput-Regiment-Final-Certificate-List-2026-27.pdf",
+    contentMarkdown: `## Official Executive Decree • 5 Rajput Regiment Certificate Roll
+
+**Institution:** Kiran Singh Foundation (*“A Journey from Struggle to Enlightenment”*)  
+**Program:** 2nd Winter Internship Program (2026–27)  
+**Tenure Stated on Decree:** 1st of August 2026 – 31st of December 2026  
+**Theme of the Internship:** *“Falling is necessary too, for it reveals one’s true worth”*  
+**Issuing Military Authority:** **5 Rajput Regiment, Indian Army** under the leadership of **Colonel Prasoon Singh (Sena Medal)**  
+**Place & Date:** Prayagraj, UP • 28/11/2026  
+
+---
+
+## Final List of Certificate Recipients (1 to 32)
+
+> *“List is final and subject to no change or alteration. Jai Hind”*  
+> — **Governing Body, Kiran Singh Foundation**
+
+### A. Foundation Controller & Institutional Honour (Serial #1 – #2)
+
+| S.No. | Recipient | Official Designation / Citation |
+| :---: | :--- | :--- |
+| **1** | **Ms. Akansha Singh** | Treasurer and Internship Controller, Kiran Singh Foundation |
+| **2** | **KIRAN SINGH FOUNDATION** | Institutional Certificate in favor of Kiran Singh Foundation |
+
+### B. Executive Directorate, HSMs & Designing Head (Serial #3 – #9)
+
+| S.No. | Student Officer | Official Appointment |
+| :---: | :--- | :--- |
+| **3** | **Ms. Shiksha Jaiswal** | Registrar, Kiran Singh Foundation |
+| **4** | **Ms. Vaishnavi** | Head Superintendent Manager, Kiran Singh Foundation |
+| **5** | **Ms. Prateeksha Pandey** | Head Superintendent Manager, Kiran Singh Foundation |
+| **6** | **Ms. Navyanshi Dwivedi** | Deputy Registrar, Kiran Singh Foundation |
+| **7** | **Mr. Vedant Agarwal** | Head Superintendent Manager, Kiran Singh Foundation |
+| **8** | **Ms. Shubhangi Singh** | Head Superintendent Manager, Kiran Singh Foundation |
+| **9** | **Ms. Stuti Dwivedi** | Designing Head, Kiran Singh Foundation |
+
+### C. Authorized 30-Student Wing Certificate Scholars (Serial #10 – #32)
+
+| S.No. | Certified Scholar | S.No. | Certified Scholar |
+| :---: | :--- | :---: | :--- |
+| **10** | **Ms. Luvleen Kaur Puri** | **22** | **Ms. Mansi Raj Purwar** |
+| **11** | **Ms. Navleen Kaur Puri** | **23** | **Ms. Annanya Arora** |
+| **12** | **Ms. Bhavya Singh** | **24** | **Ms. Aleen Chaurasia** |
+| **13** | **Ms. Swarnima Singh** | **25** | **Mr. Saksham Agrawal** |
+| **14** | **Ms. Anwesha Sinha** | **26** | **Mr. Heramb Mishra** |
+| **15** | **Ms. Yashi Singh** | **27** | **Mr. Karan Pal** |
+| **16** | **Ms. Shubhi Singh** | **28** | **Mr. Vasav Mishra** |
+| **17** | **Ms. Vanya Singh** | **29** | **Mr. Anadi Ratan Srivastava** |
+| **18** | **Ms. Varnika Mishra** | **30** | **Mr. Yashaswa Singh** |
+| **19** | **Ms. Aarya Srivastava** | **31** | **Mr. Shaurya Pratap Singh** |
+| **20** | **Ms. Stuti Singh** | **32** | **Ms. Aasheersha Tiwari** |
+| **21** | **Ms. Parinita Bhushan** | — | *Total Student Wing Strength: **30** (#3–#32)* |
+
+---
+
+### Statutory Verification & Downloads
+- **Authorized Strength of Kiran Singh Foundation (Student Welfare) Wing:** **30** (Serial Numbers #3 through #32)
+- **Official Decree Dossier:** Inspect the full scanned 3-page document on the [2nd Winter Internship Program Dossier](/events/upcoming-winter-internship-program-2026-27#rajput-regiment-certificate-list) and the [KSF (Student Welfare) Wing Roster](/wings/students#rajput-regiment-certificate-list).`,
   },
 ];

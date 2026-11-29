@@ -113,7 +113,7 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
       content.includes("https://epaper.amarujala.com/allahabad-city/2026-11-27/01.html?format=img&ed_code=allahabad-city"),
       "Amar Ujala official ePaper URL must be linked."
     );
-    assert.ok(content.includes("अल्पना डे") || content.includes("Alpana Dey"), "Alpana Dey must be credited.");
+    assert.ok(content.includes("Ms. Alpona Dey"), "Ms. Alpona Dey must be credited.");
     assert.ok(content.includes("अनघा सिंह") || content.includes("Anagha Singh"), "Anagha Singh must be credited.");
   });
 

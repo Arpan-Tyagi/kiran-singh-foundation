@@ -30,6 +30,7 @@ import {
 } from "@/lib/data/foundation-data";
 import EventExpenseReport from "@/components/events/EventExpenseReport";
 import StudentResearchTopicsDossier from "@/components/events/StudentResearchTopicsDossier";
+import RajputRegimentCertificateListSection from "@/components/events/RajputRegimentCertificateListSection";
 import ScholarTestimonialsSection from "@/components/testimonials/ScholarTestimonialsSection";
 import OfficialHierarchyPostersViewer from "@/components/hierarchy/OfficialHierarchyPostersViewer";
 
@@ -297,6 +298,11 @@ export default async function EventDetailPage({ params }: Props) {
           </div>
         )}
       </section>
+
+      {/* Official 5 Rajput Regiment Final Certificate List (28/11/2026) */}
+      {event.slug === "upcoming-winter-internship-program-2026-27" && (
+        <RajputRegimentCertificateListSection />
+      )}
 
       {/* Official 4 Student Research Topics Dossier (Decrees KSF/DISC/2026/093 - 096) */}
       {event.slug === "upcoming-winter-internship-program-2026-27" && (

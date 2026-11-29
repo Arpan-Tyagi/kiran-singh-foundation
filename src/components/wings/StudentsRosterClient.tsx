@@ -34,6 +34,7 @@ import OperationalHierarchy from "@/components/OperationalHierarchy";
 import ScholarTestimonialsSection from "@/components/testimonials/ScholarTestimonialsSection";
 import OfficialHierarchyPostersViewer from "@/components/hierarchy/OfficialHierarchyPostersViewer";
 import InternationalPublicationsSection from "@/components/publications/InternationalPublicationsSection";
+import RajputRegimentCertificateListSection from "@/components/events/RajputRegimentCertificateListSection";
 
 export default function StudentsRosterClient({
   scholars,
@@ -427,6 +428,14 @@ export default function StudentsRosterClient({
               >
                 <Download className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
                 <span>5-Page Declaration (PDF)</span>
+              </a>
+
+              <a
+                href="#rajput-regiment-certificate-list"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-botanical-emerald/10 border border-botanical-emerald/35 text-botanical-emerald text-xs font-mono font-semibold tracking-wider hover:bg-botanical-emerald/20 transition-colors inline-flex items-center justify-center gap-1.5 shadow-2xs min-h-[44px]"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>5 Rajput Regt. Final List (28/11)</span>
               </a>
 
               <Link
@@ -1206,6 +1215,11 @@ export default function StudentsRosterClient({
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Official 5 Rajput Regiment, Indian Army Final Certificate Roll (28/11/2026) */}
+      <div className="pt-8 sm:pt-10 border-t border-border">
+        <RajputRegimentCertificateListSection />
       </div>
 
       {/* Official International Peer-Reviewed Journal Publications */}
