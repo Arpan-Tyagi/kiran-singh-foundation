@@ -391,103 +391,118 @@ export default function StudentsRosterClient({
         </div>
       </div>
 
-      {/* Official Cohort View Switcher & Letterhead Decree Notification */}
-      <div className="bg-gradient-to-r from-stone-100 via-lion-gold/15 to-stone-100 p-1.5 sm:p-2.5 rounded-2xl sm:rounded-3xl border border-lion-gold/30 shadow-elevation-1">
-        <div className="rounded-xl sm:rounded-2xl bg-white p-4 sm:p-6 md:p-8 border border-stone-200/80 space-y-5 sm:space-y-6">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 border-b border-border/80 pb-5 sm:pb-6">
-            <div className="space-y-2 min-w-0">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-lion-gold/10 border border-lion-gold/30 text-lion-gold-dark text-[10px] font-mono tracking-wider uppercase font-semibold max-w-full">
-                <FileText className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
-                <span className="truncate sm:overflow-visible sm:whitespace-normal">
-                  Official Decree Executed &bull; Date: 05/11/2026
-                </span>
-              </div>
-              <h2 className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-obsidian tracking-tight break-words">
-                Active Batch: 26 Selected Scholars Across 4 Teams &bull; Ratified 30-Student Cohort Setup
-              </h2>
-              <p className="text-xs sm:text-sm text-slate font-sans max-w-2xl leading-relaxed break-words">
-                Decreed on 05/11/26 by Secretary Shri Anuj Kumar Singh at Prayagraj and ratified under Unique Id UP/2026/0987361 by the Governing Body of KSF (Colonel Prasoon Singh, Sena Medal &amp; Shri Anil Kumar Singh, President) comprising 30 students across the Executive Directorate (Registrar Ms. Shiksha Jaiswal, Dy. Registrar Ms. Navyanshi Dwivedi) and 4 HSM Teams. Summer Internship scholars from earlier sessions have completed their separate summer convocation.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0 w-full lg:w-auto">
-              <button
-                type="button"
-                onClick={() => setIsDecreeModalOpen(true)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-white border border-lion-gold/40 text-obsidian text-xs font-mono font-semibold tracking-wider hover:bg-stone-50 transition-colors inline-flex items-center justify-center gap-1.5 shadow-2xs min-h-[44px]"
-              >
-                <Eye className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
-                <span>View Certified Decree</span>
-              </button>
-
-              <a
-                href={WINTER_INTERNSHIP_2026_27_SETUP_DECLARATION.pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-lion-gold/15 border border-lion-gold/40 text-lion-gold-dark text-xs font-mono font-semibold tracking-wider hover:bg-lion-gold/25 transition-colors inline-flex items-center justify-center gap-1.5 shadow-2xs min-h-[44px]"
-              >
-                <Download className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
-                <span>5-Page Declaration (PDF)</span>
-              </a>
-
-              <a
-                href="#rajput-regiment-certificate-list"
-                className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-botanical-emerald/10 border border-botanical-emerald/35 text-botanical-emerald text-xs font-mono font-semibold tracking-wider hover:bg-botanical-emerald/20 transition-colors inline-flex items-center justify-center gap-1.5 shadow-2xs min-h-[44px]"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span>5 Rajput Regt. Final List (28/11)</span>
-              </a>
-
-              <Link
-                href="/events/upcoming-winter-internship-program-2026-27"
-                className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-obsidian text-white text-xs font-mono font-semibold tracking-wider hover:bg-stone-800 transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm min-h-[44px]"
-              >
-                <span>Winter Event Dossier</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-lion-gold shrink-0" />
-              </Link>
-            </div>
+      {/* Official Cohort Decree Ledger & View Switcher */}
+      <section
+        aria-label="Official Winter Internship Governance & Decrees"
+        className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 border border-lion-gold/35 shadow-elevation-1 space-y-6"
+      >
+        {/* Top Row: Chronological Decree Status & Editorial Heading */}
+        <div className="space-y-4 border-b border-border/80 pb-6">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-porcelain border border-border text-slate font-medium">
+              <FileText className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
+              <span>05/11/26 Mobilization</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-porcelain border border-border text-slate font-medium">
+              <span>12/11/26 Setup UP/2026/0987361 (30 Seats)</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-botanical-emerald/10 border border-botanical-emerald/35 text-botanical-emerald font-bold">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>28/11/26 5 Rajput Regt. Final List (Active)</span>
+            </span>
           </div>
 
-          {/* View Mode Switcher Pills */}
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4 pt-1">
-            <div className="flex items-center space-x-2 text-xs font-mono text-obsidian font-semibold">
-              <Sparkles className="w-4 h-4 text-lion-gold-dark shrink-0" />
-              <span>Select Student Roster View:</span>
-            </div>
+          <div className="space-y-2.5">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-obsidian tracking-tight leading-snug">
+              2nd Winter Internship Governance: Ratified 30-Scholar Cohort &amp; Final Certificate Roll
+            </h2>
+            <p className="text-xs sm:text-sm text-slate font-sans max-w-3xl leading-relaxed">
+              Initiated on <strong className="text-obsidian font-semibold">05/11/2026</strong> by Secretary Shri Anuj Kumar Singh at Prayagraj, ratified under Unique Id{" "}
+              <span className="font-mono text-obsidian font-medium">UP/2026/0987361</span> by{" "}
+              <strong className="text-obsidian font-semibold">Colonel Prasoon Singh (Sena Medal)</strong> &amp; President Shri Anil Kumar Singh across the Executive Directorate (Registrar Ms. Shiksha Jaiswal, Dy. Registrar Ms. Navyanshi Dwivedi) and 4 HSM Teams, and finalized on{" "}
+              <strong className="text-obsidian font-semibold">28/11/2026</strong> by the Governing Body for{" "}
+              <strong className="text-obsidian font-semibold">5 Rajput Regiment, Indian Army</strong> certification. Prior Summer Internship alumni have completed their separate summer convocation.
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 p-1 bg-stone-100 rounded-xl sm:rounded-full border border-border w-full lg:w-auto gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setRosterViewMode("winter_2026_27");
-                  setTeamFilter("all");
-                }}
-                className={`px-3.5 sm:px-4 py-2.5 rounded-lg sm:rounded-full text-xs font-mono transition-all font-semibold text-center min-h-[44px] flex items-center justify-center leading-snug ${
-                  rosterViewMode === "winter_2026_27"
-                    ? "bg-obsidian text-white shadow-sm"
-                    : "text-slate hover:text-obsidian"
-                }`}
-              >
-                Active Enrolled Roster (26 Scholars across 4 Teams)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setRosterViewMode("session_2026_27");
-                  setTeamFilter("all");
-                }}
-                className={`px-3.5 sm:px-4 py-2.5 rounded-lg sm:rounded-full text-xs font-mono transition-all font-semibold text-center min-h-[44px] flex items-center justify-center leading-snug ${
-                  rosterViewMode === "session_2026_27"
-                    ? "bg-obsidian text-white shadow-sm"
-                    : "text-slate hover:text-obsidian"
-                }`}
-              >
-                Graduated Summer Batch (11 Alumni &bull; Concluded)
-              </button>
-            </div>
+          {/* Wrapping Multi-Breakpoint Action Toolbar (Prevents Overflow & Clipping) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-stretch lg:items-center gap-2.5 pt-2">
+            <a
+              href="#rajput-regiment-certificate-list"
+              className="px-4 py-2.5 rounded-full bg-botanical-emerald text-white text-xs font-mono font-semibold tracking-wide hover:bg-botanical-emerald/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botanical-emerald focus-visible:ring-offset-2 transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm min-h-[44px]"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>5 Rajput Regt. Final List (28/11)</span>
+            </a>
+
+            <Link
+              href="/events/upcoming-winter-internship-program-2026-27"
+              className="px-5 py-2.5 rounded-full bg-obsidian text-white text-xs font-mono font-semibold tracking-wide hover:bg-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-obsidian focus-visible:ring-offset-2 transition-colors inline-flex items-center justify-center gap-1.5 shadow-sm min-h-[44px]"
+            >
+              <span>Winter Event Dossier</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-lion-gold shrink-0" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsDecreeModalOpen(true)}
+              className="px-4 py-2.5 rounded-full bg-white border border-lion-gold/50 text-obsidian text-xs font-mono font-semibold tracking-wide hover:bg-porcelain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lion-gold-dark focus-visible:ring-offset-2 transition-colors inline-flex items-center justify-center gap-1.5 min-h-[44px]"
+            >
+              <Eye className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
+              <span>View Certified Decree (05/11)</span>
+            </button>
+
+            <a
+              href={WINTER_INTERNSHIP_2026_27_SETUP_DECLARATION.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-full bg-lion-gold/12 border border-lion-gold/45 text-lion-gold-dark text-xs font-mono font-semibold tracking-wide hover:bg-lion-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lion-gold-dark focus-visible:ring-offset-2 transition-colors inline-flex items-center justify-center gap-1.5 min-h-[44px]"
+            >
+              <Download className="w-3.5 h-3.5 text-lion-gold-dark shrink-0" />
+              <span>5-Page Declaration (PDF)</span>
+            </a>
           </div>
         </div>
-      </div>
+
+        {/* View Mode Switcher Pills */}
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center space-x-2 text-xs font-mono text-obsidian font-semibold">
+            <Sparkles className="w-4 h-4 text-lion-gold-dark shrink-0" />
+            <span>Select Student Roster View:</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 p-1 bg-stone-100 rounded-xl sm:rounded-full border border-border w-full lg:w-auto gap-1">
+            <button
+              type="button"
+              onClick={() => {
+                setRosterViewMode("winter_2026_27");
+                setTeamFilter("all");
+              }}
+              className={`px-3.5 sm:px-4 py-2.5 rounded-lg sm:rounded-full text-xs font-mono transition-all font-semibold text-center min-h-[44px] flex items-center justify-center leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lion-gold-dark ${
+                rosterViewMode === "winter_2026_27"
+                  ? "bg-obsidian text-white shadow-sm"
+                  : "text-slate hover:text-obsidian"
+              }`}
+            >
+              Team Deployment View (4 HSM Teams)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setRosterViewMode("session_2026_27");
+                setTeamFilter("all");
+              }}
+              className={`px-3.5 sm:px-4 py-2.5 rounded-lg sm:rounded-full text-xs font-mono transition-all font-semibold text-center min-h-[44px] flex items-center justify-center leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lion-gold-dark ${
+                rosterViewMode === "session_2026_27"
+                  ? "bg-obsidian text-white shadow-sm"
+                  : "text-slate hover:text-obsidian"
+              }`}
+            >
+              Graduated Summer Batch (11 Alumni &bull; Concluded)
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Team-Wise Directory & Interactive Filter */}
       <div className="space-y-8 sm:space-y-10">
