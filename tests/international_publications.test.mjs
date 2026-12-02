@@ -6,8 +6,9 @@ import path from "node:path";
 test("International Journal Publications Integration Verification", async (t) => {
   const root = process.cwd();
 
-  await t.test("1. Verify all 6 publication certificate files exist and are > 50KB", () => {
+  await t.test("1. Verify all 10 publication certificate files and 4 PDF manuscripts exist and meet size thresholds", () => {
     const certDir = path.resolve(root, "public/images/publications/certificates");
+    const docsDir = path.resolve(root, "public/docs/publications");
     assert.ok(fs.existsSync(certDir), "Certificates directory must exist.");
 
     const expectedCerts = [
@@ -17,6 +18,10 @@ test("International Journal Publications Integration Verification", async (t) =>
       "cert-shiksha-jaiswal-campus-governance.jpg",
       "cert-prateeksha-pandey-election-commission.jpg",
       "cert-rohini-agarwal-election-commission.jpg",
+      "cert-anuj-kumar-singh-experiential-learning.jpg",
+      "cert-akansha-singh-experiential-learning.jpg",
+      "cert-yashaswa-singh-experiential-learning.jpg",
+      "cert-vedant-agarwal-experiential-learning.jpg",
     ];
 
     for (const cert of expectedCerts) {
@@ -28,6 +33,10 @@ test("International Journal Publications Integration Verification", async (t) =>
         `Certificate file ${cert} must be genuine high-res (> 50KB), got ${stats.size} bytes.`
       );
     }
+
+    const expPdf = path.join(docsDir, "industry-academia-collaboration-experiential-learning-paper.pdf");
+    assert.ok(fs.existsSync(expPdf), "Experiential Learning paper PDF must exist.");
+    assert.ok(fs.statSync(expPdf).size > 100000, "Experiential Learning PDF must be > 100KB.");
   });
 
   await t.test("2. Verify international-publications-data.ts dataset integrity", () => {
@@ -65,7 +74,7 @@ test("International Journal Publications Integration Verification", async (t) =>
       "Publication date 2026-10-31 must be present."
     );
 
-    // Check 3 published papers
+    // Check 4 published papers
     assert.ok(
       content.includes("policy-perspectives-case-studies-advancing-literacy-nep-2020"),
       "NEP 2020 paper slug must be present."
@@ -78,14 +87,22 @@ test("International Journal Publications Integration Verification", async (t) =>
       content.includes("election-commission-of-india-special-intensive-revision-sir"),
       "Election Commission paper slug must be present."
     );
+    assert.ok(
+      content.includes("collaboration-between-industry-and-academic-institutions-experiential-learning"),
+      "Experiential Learning paper slug must be present."
+    );
+    assert.ok(content.includes("No. 08"), "Issue 08 must be declared.");
+    assert.ok(content.includes("2026-08-30"), "Publication date 2026-08-30 must be present.");
 
-    // Check all 6 authors
+    // Check authors
     assert.ok(content.includes("Ms. Akansha Singh"), "Akansha Singh must be credited.");
     assert.ok(content.includes("Ms. Navyanshi Dwivedi"), "Navyanshi Dwivedi must be credited.");
     assert.ok(content.includes("Mr. Anuj Kumar Singh"), "Anuj Kumar Singh must be credited.");
     assert.ok(content.includes("Ms. Shiksha Jaiswal"), "Shiksha Jaiswal must be credited.");
     assert.ok(content.includes("Ms. Prateeksha Pandey"), "Prateeksha Pandey must be credited.");
     assert.ok(content.includes("Ms. Rohini Agarwal"), "Rohini Agarwal must be credited.");
+    assert.ok(content.includes("Mr. Yashaswa Singh"), "Yashaswa Singh must be credited.");
+    assert.ok(content.includes("Mr. Vedant Agarwal"), "Vedant Agarwal must be credited.");
 
     // Check citations
     assert.ok(content.includes("apaCitation:"), "APA citation must be defined.");
@@ -130,8 +147,9 @@ test("International Journal Publications Integration Verification", async (t) =>
     assert.ok(modalContent.includes("download"), "Modal must provide certificate download.");
 
     const sectionContent = fs.readFileSync(sectionPath, "utf-8");
-    assert.ok(sectionContent.includes("3 Papers"), "Section must highlight 3 papers metric.");
-    assert.ok(sectionContent.includes("6 Scholars"), "Section must highlight 6 scholars metric.");
+    assert.ok(sectionContent.includes("4 Papers"), "Section must highlight 4 papers metric.");
+    assert.ok(sectionContent.includes("10 Authors"), "Section must highlight 10 authors metric.");
+    assert.ok(sectionContent.includes("8 Scholars"), "Section must highlight 8 scholars metric.");
     assert.ok(sectionContent.includes("ISSN: 2583-6633"), "Section must highlight ISSN metric.");
     assert.ok(sectionContent.includes("SAFE Society"), "Section must highlight SAFE Society metric.");
   });

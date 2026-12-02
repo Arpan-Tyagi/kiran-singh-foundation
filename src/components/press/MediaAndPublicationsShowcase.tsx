@@ -257,12 +257,12 @@ export default function MediaAndPublicationsShowcase() {
                 Peer-Reviewed Journal &amp; Scholar Publications
               </h3>
               <p className="text-xs text-slate font-sans leading-relaxed">
-                Alongside regional press recognition, 8 KSF authors have published empirical socio-legal papers in{" "}
-                <strong className="text-obsidian">Knowledgeable Research</strong> (Vol. 5, No. 10 &bull; Oct 2026 &bull; SAFE Society).
+                Alongside regional press recognition, 10 KSF authors (8 scholars &amp; 2 trustees) have published 4 empirical papers in{" "}
+                <strong className="text-obsidian">Knowledgeable Research</strong> (Vol. 5, No. 08 &amp; No. 10 &bull; Aug&ndash;Oct 2026 &bull; SAFE Society).
               </p>
             </div>
 
-            {/* List of All 3 Published International Journal Papers */}
+            {/* List of All Published International Journal Papers */}
             <div className="space-y-3.5">
               {INTERNATIONAL_JOURNAL_PUBLICATIONS.map((pub, idx) => (
                 <div
@@ -320,7 +320,7 @@ export default function MediaAndPublicationsShowcase() {
                 <span>Complete Academic Library</span>
               </div>
               <p className="text-xs text-stone-300 font-sans leading-relaxed">
-                Explore our 3 ISSN journal papers, student team research decrees (KSF/DISC/2026/093–097), and 5 independent scholar monographs.
+                Explore our 4 ISSN journal papers, student team research decrees (KSF/DISC/2026/093–097), and 5 independent scholar monographs.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link

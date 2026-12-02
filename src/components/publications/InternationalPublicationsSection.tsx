@@ -66,13 +66,13 @@ export default function InternationalPublicationsSection() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl bg-white border border-border shadow-elevation-1">
         <div className="space-y-1">
           <span className="font-mono text-[10px] uppercase text-slate tracking-wider">Peer-Reviewed Papers</span>
-          <div className="font-serif text-2xl font-bold text-obsidian">3 Papers</div>
-          <div className="text-[11px] text-slate font-sans">24 Pages Verbatim Digitized</div>
+          <div className="font-serif text-2xl font-bold text-obsidian">4 Papers</div>
+          <div className="text-[11px] text-slate font-sans">35 Pages Verbatim Digitized</div>
         </div>
         <div className="space-y-1">
           <span className="font-mono text-[10px] uppercase text-slate tracking-wider">Published Authors</span>
-          <div className="font-serif text-2xl font-bold text-lion-gold-dark">8 Authors</div>
-          <div className="text-[11px] text-slate font-sans">6 Scholars &bull; 2 Trustees</div>
+          <div className="font-serif text-2xl font-bold text-lion-gold-dark">10 Authors</div>
+          <div className="text-[11px] text-slate font-sans">8 Scholars &bull; 2 Trustees</div>
         </div>
         <div className="space-y-1">
           <span className="font-mono text-[10px] uppercase text-slate tracking-wider">Journal Registry</span>
@@ -82,12 +82,12 @@ export default function InternationalPublicationsSection() {
         <div className="space-y-1">
           <span className="font-mono text-[10px] uppercase text-slate tracking-wider">Issuing Authority</span>
           <div className="font-serif text-lg font-bold text-obsidian truncate">SAFE Society</div>
-          <div className="text-[11px] text-slate font-sans">Vol. 5 No. 10 (Oct 2026)</div>
+          <div className="text-[11px] text-slate font-sans">Vol. 5 No. 08 &amp; No. 10 (2026)</div>
         </div>
       </div>
 
       {/* Publications Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {INTERNATIONAL_JOURNAL_PUBLICATIONS.map((pub) => (
           <div
             key={pub.id}
@@ -103,7 +103,7 @@ export default function InternationalPublicationsSection() {
                   src={pub.coverImageUrl}
                   alt={pub.title}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors" />
@@ -112,7 +112,7 @@ export default function InternationalPublicationsSection() {
                   <span>ISSN: {pub.issn}</span>
                 </div>
                 <div className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-obsidian/90 backdrop-blur-md text-white text-[9px] font-mono uppercase tracking-wider flex items-center space-x-1.5">
-                  <span>Vol. 5 No. 10</span>
+                  <span>{pub.volume} {pub.issue}</span>
                   <span>&bull;</span>
                   <span className="text-lion-gold">{pub.pages || "Refereed"}</span>
                 </div>

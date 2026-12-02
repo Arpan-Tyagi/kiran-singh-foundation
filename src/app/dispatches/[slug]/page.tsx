@@ -383,7 +383,7 @@ export default async function DispatchDetailPage({ params }: Props) {
                   International Peer-Reviewed &amp; Refereed Publication
                 </span>
                 <span className="font-sans text-xs text-slate">
-                  Knowledgeable Research &bull; ISSN: 2583-6633 &bull; CODEN: KRABAU &bull; Vol. 5, No. 10 (October 2026)
+                  Knowledgeable Research &bull; ISSN: {matchingPublication?.issn || "2583-6633"} &bull; CODEN: {matchingPublication?.coden || "KRABAU"} &bull; {matchingPublication ? `${matchingPublication.volume}, ${matchingPublication.issue} (${matchingPublication.publicationMonthYear})` : "Vol. 5 (2026)"}
                 </span>
               </div>
             </div>
@@ -421,7 +421,9 @@ export default async function DispatchDetailPage({ params }: Props) {
             </div>
             <div className="p-3 rounded-xl bg-white border border-border">
               <span className="text-[10px] text-slate uppercase block">Registry Validation</span>
-              <span className="font-semibold text-botanical-emerald-dark">Published &amp; Certified (31/10/2026)</span>
+              <span className="font-semibold text-botanical-emerald-dark">
+                Published &amp; Certified ({matchingPublication?.publicationDate === "2026-08-30" ? "30/08/2026" : "31/10/2026"})
+              </span>
             </div>
           </div>
         </div>

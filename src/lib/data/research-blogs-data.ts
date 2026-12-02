@@ -1437,7 +1437,7 @@ In parallel with animal rescue, the foundation sponsors **40 undergraduate and p
 | **Conveyance & Internship Stipend** | Field travel allowances for surveys, stationary, and conference registration mementos. | ₹700 / student |
 | **TOTAL SCHOLAR SPONSORSHIP** | **Empowering 1 student to become a peer-reviewed author & leader** | **₹2,500 / month** |
 
-Our scholars have authored 3 international journal papers published under **ISSN 2583-6633** and defended landmark monographs on constitutional law, youth decision-making, and cyber rights.
+Our scholars have authored 4 international journal papers published under **ISSN 2583-6633** and defended landmark monographs on constitutional law, youth decision-making, and cyber rights.
 
 ---
 

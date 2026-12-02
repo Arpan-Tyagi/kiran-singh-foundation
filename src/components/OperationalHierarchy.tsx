@@ -266,7 +266,7 @@ export default function OperationalHierarchy({
                         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-obsidian tracking-tight">
                           {officer.name}
                         </h3>
-                        {["Navyanshi Dwivedi", "Prateeksha Pandey", "Shiksha Jaiswal", "Rohini Agarwal", "Anuj Kumar Singh", "Akansha Singh"].some(
+                        {["Navyanshi Dwivedi", "Prateeksha Pandey", "Shiksha Jaiswal", "Rohini Agarwal", "Anuj Kumar Singh", "Akansha Singh", "Vedant Agarwal", "Vedant Agrawal", "Yashaswa Singh"].some(
                           (author) => officer.name.toLowerCase().includes(author.toLowerCase())
                         ) && (
                           <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-lion-gold/15 border border-lion-gold/40 text-lion-gold-dark text-[10px] font-mono font-semibold" title="Published in International Peer-Reviewed Journal (ISSN: 2583-6633)">

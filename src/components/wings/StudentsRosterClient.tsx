@@ -1029,7 +1029,7 @@ export default function StudentsRosterClient({
                                 <h4 className="font-serif text-base sm:text-lg font-bold text-obsidian leading-snug break-words">
                                   {scholar.fullName}
                                 </h4>
-                                {["Navyanshi Dwivedi", "Prateeksha Pandey", "Shiksha Jaiswal", "Rohini Agarwal", "Anuj Kumar Singh", "Akansha Singh"].some(
+                                {["Navyanshi Dwivedi", "Prateeksha Pandey", "Shiksha Jaiswal", "Rohini Agarwal", "Anuj Kumar Singh", "Akansha Singh", "Vedant Agarwal", "Vedant Agrawal", "Yashaswa Singh"].some(
                                   (author) => scholar.fullName.toLowerCase().includes(author.toLowerCase())
                                 ) && (
                                   <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-lion-gold/15 border border-lion-gold/40 text-lion-gold-dark text-[9px] font-mono font-semibold" title="Published in International Peer-Reviewed Journal (ISSN: 2583-6633)">
