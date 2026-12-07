@@ -109,6 +109,15 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
       content.includes("amar-ujala-prayagraj-constitution-day-celebration-2026"),
       "Amar Ujala Constitution Day press dispatch slug must be present."
     );
+
+    // Check Parinita Bhushan Monograph: The Morphing Menace
+    assert.ok(
+      content.includes("the-morphing-menace-deepfakes-digital-morphing-legal-defenses-india"),
+      "Parinita Bhushan Morphing Menace slug must be present."
+    );
+    assert.ok(content.includes("KSF-STU-032"), "Parinita Bhushan scholar ID KSF-STU-032 must be credited.");
+    assert.ok(content.includes("Bharatiya Nyaya Sanhita"), "Indian BNS 2023 countermeasures must be documented.");
+    assert.ok(content.includes("C2PA"), "C2PA provenance recommendations must be included.");
     assert.ok(
       content.includes("https://epaper.amarujala.com/allahabad-city/2026-11-27/01.html?format=img&ed_code=allahabad-city"),
       "Amar Ujala official ePaper URL must be linked."

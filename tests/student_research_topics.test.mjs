@@ -117,6 +117,8 @@ test("Student Research Topics & Responsive Audit Verification", async (t) => {
     assert.ok(paperContent.includes("THE POWER OF CONSISTENCY: CAN IT OVERPOWER TALENT?"), "Must include Annanya Arora report title");
     assert.ok(paperContent.includes("Ms. Annanya Arora"), "Must credit Annanya Arora");
     assert.ok(paperContent.includes("SACRIFICES ARE DIRECTLY PROPORTIONAL TO SUCCESS"), "Must include Sacrifices & Success monograph title");
+    assert.ok(paperContent.includes("THE MORPHING MENACE: SHAPING OUR PAST, PRESENT & FUTURE"), "Must include Parinita Bhushan Morphing Menace title");
+    assert.ok(paperContent.includes("Ms. Parinita Bhushan") && paperContent.includes("KSF-STU-032"), "Must credit Parinita Bhushan (KSF-STU-032)");
   });
 
   await t.test("All new monograph cover images and original submission files must exist on disk", () => {
@@ -124,6 +126,7 @@ test("Student Research Topics & Responsive Audit Verification", async (t) => {
       "public/images/publications/monographs/luvleen-stuti-dont-speak-angry.jpg",
       "public/images/publications/monographs/annanya-arora-consistency-talent.jpg",
       "public/images/publications/monographs/ksf-sacrifices-success.jpg",
+      "public/images/publications/monographs/parinita-bhushan-morphing-menace.jpg",
     ];
     for (const c of coverFiles) {
       const p = path.resolve(c);
@@ -135,6 +138,7 @@ test("Student Research Topics & Responsive Audit Verification", async (t) => {
       "public/docs/monographs/dont-speak-when-angry-luvleen-stuti.pptx",
       "public/docs/monographs/power-of-consistency-annanya-arora.pdf",
       "public/docs/monographs/sacrifices-directly-proportional-to-success.pdf",
+      "public/docs/monographs/the-morphing-menace-parinita-bhushan.pdf",
     ];
     for (const d of docFiles) {
       const p = path.resolve(d);

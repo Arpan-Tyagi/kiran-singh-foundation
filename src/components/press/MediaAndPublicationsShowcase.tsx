@@ -320,7 +320,7 @@ export default function MediaAndPublicationsShowcase() {
                 <span>Complete Academic Library</span>
               </div>
               <p className="text-xs text-stone-300 font-sans leading-relaxed">
-                Explore our 4 ISSN journal papers, student team research decrees (KSF/DISC/2026/093–097), and 5 independent scholar monographs.
+                Explore our 4 ISSN journal papers, student team research decrees (KSF/DISC/2026/093–097), and 6 independent scholar monographs.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link
