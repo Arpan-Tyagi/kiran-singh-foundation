@@ -118,6 +118,16 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
     assert.ok(content.includes("KSF-STU-032"), "Parinita Bhushan scholar ID KSF-STU-032 must be credited.");
     assert.ok(content.includes("Bharatiya Nyaya Sanhita"), "Indian BNS 2023 countermeasures must be documented.");
     assert.ok(content.includes("C2PA"), "C2PA provenance recommendations must be included.");
+
+    // Check President's Leadership Case Study: Gautam Gambhir Press Conference
+    assert.ok(
+      content.includes("fiery-gautam-gambhir-press-conference-leadership-resilience-case-study"),
+      "Gautam Gambhir leadership case study slug must be present."
+    );
+    assert.ok(
+      fs.existsSync(path.resolve(root, "public/docs/monographs/gautam-gambhir-press-conference-leadership-case-study.pdf")),
+      "Gautam Gambhir case study PDF must exist on disk."
+    );
     assert.ok(
       content.includes("https://epaper.amarujala.com/allahabad-city/2026-11-27/01.html?format=img&ed_code=allahabad-city"),
       "Amar Ujala official ePaper URL must be linked."

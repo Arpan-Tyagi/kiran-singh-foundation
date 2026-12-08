@@ -2156,4 +2156,74 @@ Mitigating the morphing menace requires a **three-layer defense architecture** r
 4. Deloitte Center for Financial Services. *Generative AI & Financial Fraud Forecast ($40B by 2027)* & Hong Kong Police / Arup Case Records (HK$200M / US$25.6M Deepfake Video Heist, 2024).
 5. Sumsub. *Identity Fraud Reports* (Biometric KYC & Deepfake Attack Trends) & Coalition for Content Provenance and Authenticity (C2PA).`,
   },
+
+  // --------------------------------------------------------------------------
+  // 17. PRESIDENT'S LEADERSHIP CASE STUDY: GAUTAM GAMBHIR PRESS CONFERENCE
+  // --------------------------------------------------------------------------
+  {
+    id: "blog-president-gautam-gambhir-leadership-case-study",
+    slug: "fiery-gautam-gambhir-press-conference-leadership-resilience-case-study",
+    title:
+      "Fiery Gautam Gambhir Tears Into Critics: A Leadership & Crisis Resilience Case Study",
+    summary:
+      "Prepared by KSF President Shri Anil Kumar Singh & 7 Student Directorate leads: analyzing Gautam Gambhir's press conference, public accountability, and Colonel Prasoon Singh's resilience principle.",
+    authorName:
+      "Shri Anil Kumar Singh (President, KSF) • Assisted by KSF Student Directorate",
+    coverImageUrl:
+      "/images/publications/monographs/anil-kumar-singh-gautam-gambhir-leadership.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-08T10:15:00+05:30",
+    isPublished: true,
+    category: "editorial_dispatch",
+    badge: "Leadership Case Study • Dec 2026",
+    readTime: "7 min read",
+    documentRef: "KSF/PRES/2026/GAMBHIR-CASE-STUDY",
+    pdfDownloadUrl:
+      "/docs/monographs/gautam-gambhir-press-conference-leadership-case-study.pdf",
+    contentMarkdown: `## Executive Overview: Public Accountability, Restraint & Results Over Rhetoric
+
+> **Key Takeaway:** Public leadership demands absorbing criticism with composure rather than weaponizing official press platforms. Whether steering the Indian Cricket Team toward **World Cup 2027** or leading an institutional R&D wing, lasting credibility comes from **replacing verbal justification with measurable results**.
+
+Prepared by **Shri Anil Kumar Singh** (*President, Kiran Singh Foundation*) and assisted by **Ms. Shiksha Jaiswal** (*Registrar*), **Ms. Vaishnavi** (*HSM*), **Ms. Prateeksha Pandey** (*HSM*), **Ms. Navyanshi Dwivedi** (*Dy. Registrar*), **Ms. Shubhangi Singh** (*HSM*), **Mr. Vedant Agarwal** (*HSM*), and **Ms. Stuti Dwivedi** (*Designing Head*), this case study examines **Gautam Gambhir's press conference** through three analytical lenses: *what led to the situation, what is happening, and what will shape the future outcome.*
+
+---
+
+## 1. Public Privilege vs. Citizen Accountability
+
+In high-visibility public roles, personal and professional criticism is unavoidable. As Head Coach of the Indian Cricket Team—backed by BCCI infrastructure and public/taxpayer investment—every tactical call is open to scrutiny from citizens, former players, and media analysts.
+
+An official press conference is an institutional **privilege**, not a personal weapon. Maintaining decency, sportsmanship, and a clear boundary between constructive critique and personal retaliation preserves public trust in the game.
+
+---
+
+## 2. What Led to the Controversy?
+
+1. **Transition & High Expectations:** Appointed Head Coach on **9 July 2024**, succeeding Rahul Dravid (celebrated for patience, grit, and craft), Gautam Gambhir inherited intense scrutiny during a squad transition phase toward upcoming ICC tournaments.
+2. **Tactical & Selection Questions:** Media questioned bowling-lineup choices (such as omissions of Mohammed Siraj and Ravindra Jadeja) and criticized his remark equating a Test series draw in New Zealand to a victory.
+3. **Personal Retorts Over Composure:** Rather than answering calmly or letting on-field execution speak, his sharp remarks targeting former cricketers, ex-captains, and commentators escalated internal and public friction.
+
+*As the maxim cited in the report affirms: **"When in anger, remain silent."***
+
+---
+
+## 3. The Kiran Singh Foundation Case Study: Colonel Prasoon Singh's Turning Point
+
+To answer *"How to proceed further?"*, President **Shri Anil Kumar Singh** draws directly from Kiran Singh Foundation's own organizational crucible:
+
+- When KSF expanded its **Research & Development Wing**, internal skepticism and student uncertainty briefly led several scholars to consider quitting.
+- At that decisive juncture, **Colonel Prasoon Singh (Sena Medal)** intervened with a foundational leadership truth: **"A person is known for the battles he fought and the way he recovered from setbacks."**
+- KSF leadership stopped offering verbal justifications and shifted 100% of its energy toward **delivering workable results**—producing plagiarism-audited papers, international ISSN publications, and structured mentorship—restoring institutional stability.
+
+*(Explore companion KSF leadership & emotional-regulation research in [Don't Speak When You're Angry](/blogs/dont-speak-when-angry-emotional-regulation-luvleen-stuti) and [Mind of a Politician in Crisis](/blogs/ksf-disc-2026-096-mind-of-a-politician-in-a-crisis-situation).)*
+
+---
+
+## 4. Conclusion: Looking Toward World Cup 2027
+
+The central question is not whether a coach or leader is liked in a single press conference, but whether they can **bounce back from setbacks through disciplined performance**. By focusing on team unity and winning upcoming series toward **World Cup 2027**, results will speak louder than any press-conference exchange.
+
+### Explore Further
+- **Download Original 6-Page PDF Report:** [Download Case Study PDF](/docs/monographs/gautam-gambhir-press-conference-leadership-case-study.pdf)
+- **Student Welfare Directorate:** Meet the 7 assisting KSF student leaders on the [Students Wing Roster](/wings/students) and the [Winter Internship Dossier](/events/upcoming-winter-internship-program-2026-27).`,
+  },
 ];
