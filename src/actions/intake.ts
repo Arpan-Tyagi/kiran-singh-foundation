@@ -1,6 +1,6 @@
 "use server";
 
-import { submitSupportApplication, SupportApplication } from "@/lib/supabase";
+import { submitSupportApplication, type SupportApplication } from "@/lib/supabase";
 import { buildEmergencyWhatsAppUrl, buildMutualAidWhatsAppUrl } from "@/lib/whatsapp";
 import { sendIntakeConfirmationEmail, sendEmergencyAdminAlertEmail } from "@/lib/email";
 

@@ -1,7 +1,7 @@
 // Kiran Singh Foundation - Supabase Client & Data Access Layer
 // Configured with Row Level Security (RLS) support, snake_case <-> camelCase mappers, and robust local fallback.
 
-import { createClient, SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import {
   d1DeleteAnnouncementOrAd,
   d1FetchAnnouncementsAndAds,
@@ -20,11 +20,11 @@ import {
   d1UpdateDonationInvoiceStatus,
   d1UpsertDog,
   d1UpsertStudent,
-  AnnouncementAdRecord,
-  D1BlogRow,
-  D1DogRow,
-  D1StudentRow,
-  DonationInvoiceRecord,
+  type AnnouncementAdRecord,
+  type D1BlogRow,
+  type D1DogRow,
+  type D1StudentRow,
+  type DonationInvoiceRecord,
 } from "./d1";
 import {
   SCHOLARS_COHORT,
@@ -32,11 +32,11 @@ import {
   MEMORIAL_RECORDS,
   FOUNDATION_EVENTS,
   FOUNDATION_BLOGS,
-  StudentScholar,
-  RescuedDog,
-  MemorialRecord,
-  FoundationEvent,
-  BlogPost,
+  type StudentScholar,
+  type RescuedDog,
+  type MemorialRecord,
+  type FoundationEvent,
+  type BlogPost,
 } from "./data/foundation-data";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -228,6 +228,7 @@ export default function DogsRosterClient({ dogs }: DogsRosterClientProps) {
                   alt={`${activeDog.name} (${activeDog.tagNumber}) - Rescued Canine at Kiran Singh Foundation`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
+                  unoptimized={activeDog.photoUrl.startsWith("data:")}
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                   priority
                 />
@@ -379,6 +380,7 @@ export default function DogsRosterClient({ dogs }: DogsRosterClientProps) {
                     alt={dog.name}
                     fill
                     sizes="(max-width: 640px) 50vw, 20vw"
+                    unoptimized={dog.photoUrl.startsWith("data:")}
                     className="object-cover"
                   />
                   <div className="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-white/95 text-[10px] font-mono font-bold flex items-center justify-center text-obsidian uppercase shadow-sm">
@@ -806,6 +808,7 @@ export default function DogsRosterClient({ dogs }: DogsRosterClientProps) {
                       alt={`${dog.name} - ${dog.tagNumber}`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      unoptimized={dog.photoUrl.startsWith("data:")}
                       className="object-cover hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-3 left-3 flex items-center space-x-1.5">

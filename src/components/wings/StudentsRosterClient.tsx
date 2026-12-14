@@ -1016,6 +1016,7 @@ export default function StudentsRosterClient({
                                   alt={scholar.fullName}
                                   fill
                                   sizes="48px"
+                                  unoptimized={scholar.photoUrl.startsWith("data:")}
                                   className="object-cover object-top"
                                 />
                               </div>
