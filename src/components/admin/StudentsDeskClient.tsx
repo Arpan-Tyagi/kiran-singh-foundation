@@ -208,7 +208,7 @@ export default function StudentsDeskClient({
                   </td>
                   <td className="py-3 px-3 font-semibold text-obsidian">{s.fullName}</td>
                   <td className="py-3 px-3">
-                    <span className="font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-gray-100 text-obsidian border border-border font-semibold">
+                    <span className="whitespace-nowrap font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-gray-100 text-obsidian border border-border font-semibold">
                       {s.teamRole || "Member"}
                     </span>
                     <div className="text-[10px] text-slate mt-1">{s.internshipStatus.replace("_", " ")}</div>

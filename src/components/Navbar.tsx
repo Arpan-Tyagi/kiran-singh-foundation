@@ -39,8 +39,8 @@ export default function Navbar() {
         }`}
       >
         {/* Emblem & Brand Identity */}
-        <Link href="/" className="flex items-center space-x-3 group">
-          <div className="relative w-10 h-10 md:w-11 md:h-11 rounded-xl overflow-hidden border border-border p-1 bg-white group-hover:border-lion-gold transition-colors duration-300 shadow-sm">
+        <Link href="/" className="flex items-center space-x-2.5 sm:space-x-3 group min-w-0 flex-1 lg:flex-initial mr-2">
+          <div className="relative w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl overflow-hidden border border-border p-1 bg-white group-hover:border-lion-gold transition-colors duration-300 shadow-sm shrink-0">
             <Image
               src="/images/logo.png"
               alt="Kiran Singh Foundation Emblem - Roaring Lion Seal"
@@ -50,25 +50,25 @@ export default function Navbar() {
               priority
             />
           </div>
-          <div className="flex flex-col">
-            <span className="font-serif text-sm md:text-base font-bold tracking-wider text-obsidian uppercase leading-tight group-hover:text-lion-gold-dark transition-colors">
+          <div className="flex flex-col min-w-0">
+            <span className="font-serif text-xs sm:text-sm md:text-base font-bold tracking-wider text-obsidian uppercase leading-tight group-hover:text-lion-gold-dark transition-colors truncate">
               Kiran Singh Foundation
             </span>
-            <span className="text-[11px] text-slate font-mono tracking-widest uppercase font-medium hidden sm:block">
+            <span className="text-[11px] text-slate font-mono tracking-widest uppercase font-medium hidden sm:block truncate">
               A Journey from struggle to Enlightenment
             </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center space-x-1 xl:space-x-1.5">
+        <nav className="hidden lg:flex items-center space-x-1 xl:space-x-1.5 shrink-0">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 active:scale-95 ${
+                className={`relative whitespace-nowrap px-3 xl:px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 active:scale-95 ${
                   isActive
                     ? "bg-lion-gold/15 text-lion-gold-dark border border-lion-gold/40 font-semibold shadow-sm"
                     : "text-slate hover:text-obsidian hover:bg-slate-100/70"
@@ -81,28 +81,28 @@ export default function Navbar() {
         </nav>
 
         {/* Action Controls: Emergency & Mobile Toggle */}
-        <div className="flex items-center space-x-2 md:space-x-3">
+        <div className="flex items-center space-x-1.5 sm:space-x-2 md:space-x-3 shrink-0">
           <Link
             href="/emergency"
-            className="group relative inline-flex items-center space-x-2 px-3 md:px-4 py-2 min-h-[48px] rounded-full bg-crimson-alert/10 border border-crimson-alert/30 text-crimson-alert text-xs font-medium hover:bg-crimson-alert/15 hover:border-crimson-alert active:scale-[0.97] transition-all duration-200"
+            className="group relative inline-flex items-center space-x-1.5 sm:space-x-2 px-2.5 sm:px-4 py-1.5 sm:py-2 min-h-[40px] sm:min-h-[48px] rounded-full bg-crimson-alert/10 border border-crimson-alert/30 text-crimson-alert text-xs font-medium hover:bg-crimson-alert/15 hover:border-crimson-alert active:scale-[0.97] transition-all duration-200 whitespace-nowrap"
           >
-            <span className="relative flex h-2 w-2">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" aria-hidden="true"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" aria-hidden="true"></span>
             </span>
-            <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">
-              <span className="inline sm:hidden">Emergency</span>
+            <span className="font-mono uppercase tracking-wider text-[10px] sm:text-[11px] font-semibold">
+              <span className="inline sm:hidden">SOS</span>
               <span className="hidden sm:inline">Emergency Grid</span>
             </span>
-            <div className="w-5 h-5 rounded-full bg-crimson-alert/15 flex items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
+            <div className="hidden sm:flex w-5 h-5 rounded-full bg-crimson-alert/15 items-center justify-center group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200">
               <ArrowUpRight className="w-3 h-3 text-crimson-alert" aria-hidden="true" strokeWidth={1.5} />
             </div>
           </Link>
 
-          {/* Mobile Menu Trigger with >= 48px Touch Target */}
+          {/* Mobile Menu Trigger with >= 44px Touch Target */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden w-12 h-12 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full bg-slate-100 border border-border text-obsidian hover:text-lion-gold-dark active:scale-95 transition-all"
+            className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-slate-100 border border-border text-obsidian hover:text-lion-gold-dark active:scale-95 transition-all shrink-0"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? (
