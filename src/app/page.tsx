@@ -7,7 +7,8 @@ import MutualAidForm from "@/components/MutualAidForm";
 import MediaAndPublicationsShowcase from "@/components/press/MediaAndPublicationsShowcase";
 import Link from "next/link";
 import { ArrowUpRight, Calendar, Newspaper, HeartPulse } from "lucide-react";
-import { fetchEvents, fetchBlogPosts } from "@/lib/supabase";
+import { fetchEvents, fetchBlogPosts, fetchAnnouncementsAndAds } from "@/lib/supabase";
+import AnnouncementsAndAdsBanner from "@/components/AnnouncementsAndAdsBanner";
 
 export const revalidate = 60;
 
@@ -43,6 +44,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const events = await fetchEvents();
   const blogs = await fetchBlogPosts();
+  const announcements = await fetchAnnouncementsAndAds(true);
 
   const upcomingEvents = events.slice(0, 3);
   const recentBlogs = blogs.slice(0, 3);
@@ -51,6 +53,9 @@ export default async function HomePage() {
     <div className="flex flex-col space-y-0 bg-porcelain">
       {/* 1. Hero Header */}
       <Hero />
+
+      {/* 1.5 Live Admin Announcements & Sponsored Ads */}
+      <AnnouncementsAndAdsBanner items={announcements} />
 
       {/* 2. Interactive Memorial Section (Late Kiran Singh ji, AAZP Vandalur, CM J. Jayalalithaa) */}
       <MemorialSection />

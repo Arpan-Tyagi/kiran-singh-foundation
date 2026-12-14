@@ -2,12 +2,19 @@
 
 import { cookies } from "next/headers";
 import {
+  createAnnouncementOrAdRecord,
   createBlogPostRecord,
   createEventRecord,
+  deleteAnnouncementOrAdRecord,
+  removeDogRosterRecord,
+  removeStudentRosterRecord,
+  toggleAnnouncementOrAdRecord,
   updateApplicationStatus,
   updateDonationInvoiceStatusRecord,
+  upsertDogRosterRecord,
+  upsertStudentRosterRecord,
 } from "@/lib/supabase";
-import { BlogPost } from "@/lib/data/foundation-data";
+import { BlogPost, RescuedDog, StudentScholar } from "@/lib/data/foundation-data";
 import {
   ADMIN_SESSION_COOKIE,
   createSignedAdminToken,
@@ -150,6 +157,98 @@ export async function verifyDonationInvoiceAction(
   );
   revalidatePath("/admin/donations");
   return { success };
+}
+
+export async function upsertStudentAction(student: StudentScholar) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  if (!student.fullName?.trim() || !student.scholarId?.trim()) {
+    return { success: false, error: "Scholar ID and Full Name are required." };
+  }
+  const saved = await upsertStudentRosterRecord(student);
+  revalidatePath("/admin/students");
+  revalidatePath("/wings/students");
+  revalidatePath("/");
+  return { success: true, student: saved };
+}
+
+export async function removeStudentAction(scholarId: string) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  await removeStudentRosterRecord(scholarId);
+  revalidatePath("/admin/students");
+  revalidatePath("/wings/students");
+  revalidatePath("/");
+  return { success: true };
+}
+
+export async function upsertDogAction(dog: RescuedDog) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  if (!dog.name?.trim() || !dog.tagNumber?.trim()) {
+    return { success: false, error: "Tag Number and Dog Name are required." };
+  }
+  const saved = await upsertDogRosterRecord(dog);
+  revalidatePath("/admin/dogs");
+  revalidatePath("/wings/dogs");
+  revalidatePath("/");
+  return { success: true, dog: saved };
+}
+
+export async function removeDogAction(tagNumber: string) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  await removeDogRosterRecord(tagNumber);
+  revalidatePath("/admin/dogs");
+  revalidatePath("/wings/dogs");
+  revalidatePath("/");
+  return { success: true };
+}
+
+export async function createAnnouncementOrAdAction(input: {
+  kind: "announcement" | "ad";
+  title: string;
+  body: string;
+  image_url?: string | null;
+  cta_label?: string | null;
+  cta_href?: string | null;
+  is_published: boolean;
+}) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  if (!input.title?.trim() || !input.body?.trim()) {
+    return { success: false, error: "Title and message body are required." };
+  }
+  const created = await createAnnouncementOrAdRecord({
+    kind: input.kind,
+    title: input.title.trim(),
+    body: input.body.trim(),
+    image_url: input.image_url?.trim() || null,
+    cta_label: input.cta_label?.trim() || null,
+    cta_href: input.cta_href?.trim() || null,
+    is_published: input.is_published,
+  });
+  revalidatePath("/admin/announcements");
+  revalidatePath("/");
+  return { success: true, item: created };
+}
+
+export async function toggleAnnouncementOrAdAction(id: string, isPublished: boolean) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  await toggleAnnouncementOrAdRecord(id, isPublished);
+  revalidatePath("/admin/announcements");
+  revalidatePath("/");
+  return { success: true };
+}
+
+export async function deleteAnnouncementOrAdAction(id: string) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) return { success: false, error: "Unauthorized" };
+  await deleteAnnouncementOrAdRecord(id);
+  revalidatePath("/admin/announcements");
+  revalidatePath("/");
+  return { success: true };
 }
 
 export async function authenticateDirectorateSession(

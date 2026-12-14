@@ -77,4 +77,31 @@ test("Admin Dashboard Security, D1 Persistence, 80G Verification & Gemini Live B
     const blogSlugPage = fs.readFileSync(path.resolve(root, "src/app/blogs/[slug]/page.tsx"), "utf8");
     assert.ok(blogSlugPage.includes("dynamicParams = true"), "/blogs/[slug] must allow dynamicParams = true for newly published posts");
   });
+
+  await t.test("Student Team, Dogs & Photo Upload CRUD + Announcements/Ads Studio", () => {
+    const adminActions = fs.readFileSync(path.resolve(root, "src/actions/admin.ts"), "utf8");
+    for (const fn of [
+      "upsertStudentAction",
+      "removeStudentAction",
+      "upsertDogAction",
+      "removeDogAction",
+      "createAnnouncementOrAdAction",
+      "toggleAnnouncementOrAdAction",
+      "deleteAnnouncementOrAdAction",
+    ]) {
+      assert.ok(adminActions.includes(fn), `actions/admin.ts must export ${fn}`);
+    }
+
+    const studentsDesk = fs.readFileSync(path.resolve(root, "src/components/admin/StudentsDeskClient.tsx"), "utf8");
+    assert.ok(studentsDesk.includes("Add Member / Intern"), "StudentsDeskClient must support adding members/interns");
+    assert.ok(studentsDesk.includes("Upload Photo"), "StudentsDeskClient must support photo upload");
+
+    const dogsDesk = fs.readFileSync(path.resolve(root, "src/components/admin/DogsDeskClient.tsx"), "utf8");
+    assert.ok(dogsDesk.includes("Add Dog"), "DogsDeskClient must support adding dogs");
+    assert.ok(dogsDesk.includes("Upload Photo"), "DogsDeskClient must support dog photo upload");
+
+    assert.ok(fs.existsSync(path.resolve(root, "src/app/admin/announcements/page.tsx")), "/admin/announcements must exist");
+    const homePage = fs.readFileSync(path.resolve(root, "src/app/page.tsx"), "utf8");
+    assert.ok(homePage.includes("AnnouncementsAndAdsBanner"), "Homepage must render live AnnouncementsAndAdsBanner");
+  });
 });

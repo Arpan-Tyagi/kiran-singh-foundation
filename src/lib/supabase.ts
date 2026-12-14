@@ -3,16 +3,27 @@
 
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import {
+  d1DeleteAnnouncementOrAd,
+  d1FetchAnnouncementsAndAds,
   d1FetchBlogPostBySlug,
   d1FetchBlogPosts,
+  d1FetchDogsRoster,
   d1FetchDonationInvoices,
+  d1FetchStudentsRoster,
   d1FetchSupportApplications,
+  d1InsertAnnouncementOrAd,
   d1InsertBlogPost,
   d1InsertDonationInvoice,
   d1InsertSupportApplication,
+  d1ToggleAnnouncementOrAd,
   d1UpdateApplicationStatus,
   d1UpdateDonationInvoiceStatus,
+  d1UpsertDog,
+  d1UpsertStudent,
+  AnnouncementAdRecord,
   D1BlogRow,
+  D1DogRow,
+  D1StudentRow,
   DonationInvoiceRecord,
 } from "./d1";
 import {
@@ -264,7 +275,50 @@ export async function fetchMemorialRecords(): Promise<MemorialRecord[]> {
   return MEMORIAL_RECORDS;
 }
 
+let memoryStudentOverrides: D1StudentRow[] = [];
+let memoryDogOverrides: D1DogRow[] = [];
+let memoryAnnouncementsAds: AnnouncementAdRecord[] = [];
+
+function mapD1Student(row: D1StudentRow): StudentScholar {
+  return {
+    id: row.id,
+    scholarId: row.scholar_id,
+    fullName: row.full_name,
+    teamNumber: (row.team_number as 1 | 2 | 3 | 4) || 1,
+    teamName: row.team_name,
+    teamRole: (row.team_role as StudentScholar["teamRole"]) || "Member",
+    teamRank: row.team_rank || 1,
+    photoUrl: row.photo_url || undefined,
+    academicDiscipline: row.academic_discipline,
+    institution: row.institution,
+    cohortYear: row.cohort_year,
+    softSkillsTrack: ["Executive Communication", "Public Discourse", "Analytical Reasoning"],
+    internshipStatus: (row.internship_status as StudentScholar["internshipStatus"]) || "winter_intern",
+    internshipTerm: row.internship_term,
+    internshipPlacement: row.internship_placement,
+    expensesAndStipendCovered: true,
+    attendanceRate: row.attendance_rate,
+    emergencyContactPhone: row.emergency_contact_phone,
+    notes: row.notes,
+    isVacant: false,
+  };
+}
+
+function mergeStudentsWithOverrides(base: StudentScholar[], overrides: D1StudentRow[]): StudentScholar[] {
+  const byId = new Map<string, StudentScholar>();
+  for (const s of base) byId.set(s.scholarId, s);
+  for (const row of overrides) {
+    if (row.is_deleted) {
+      byId.delete(row.scholar_id);
+    } else {
+      byId.set(row.scholar_id, mapD1Student(row));
+    }
+  }
+  return Array.from(byId.values());
+}
+
 export async function fetchStudents(): Promise<StudentScholar[]> {
+  let base = SCHOLARS_COHORT;
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -273,16 +327,25 @@ export async function fetchStudents(): Promise<StudentScholar[]> {
         .select("*")
         .order("scholar_id", { ascending: true });
       if (!error && data && data.length > 0) {
-        return data.map(mapDbStudentToStudent);
+        base = data.map(mapDbStudentToStudent);
       }
     } catch (e) {
       console.warn("fetchStudents db error:", e);
     }
   }
-  return SCHOLARS_COHORT;
+  try {
+    const d1Rows = await d1FetchStudentsRoster();
+    if (d1Rows !== null) {
+      return mergeStudentsWithOverrides(base, d1Rows);
+    }
+  } catch (e) {
+    console.warn("D1 fetchStudents notice:", e);
+  }
+  return mergeStudentsWithOverrides(base, memoryStudentOverrides);
 }
 
 export async function fetchStudentsAdmin(): Promise<StudentScholar[]> {
+  let base = SCHOLARS_COHORT;
   const client = getSupabaseAdminClient() || getSupabaseClient();
   if (client) {
     try {
@@ -291,16 +354,59 @@ export async function fetchStudentsAdmin(): Promise<StudentScholar[]> {
         .select("*")
         .order("scholar_id", { ascending: true });
       if (!error && data && data.length > 0) {
-        return data.map(mapDbStudentToStudent);
+        base = data.map(mapDbStudentToStudent);
       }
     } catch (e) {
       console.warn("fetchStudentsAdmin db error:", e);
     }
   }
-  return SCHOLARS_COHORT;
+  try {
+    const d1Rows = await d1FetchStudentsRoster();
+    if (d1Rows !== null) {
+      return mergeStudentsWithOverrides(base, d1Rows);
+    }
+  } catch (e) {
+    console.warn("D1 fetchStudentsAdmin notice:", e);
+  }
+  return mergeStudentsWithOverrides(base, memoryStudentOverrides);
+}
+
+function mapD1Dog(row: D1DogRow): RescuedDog {
+  return {
+    id: row.id,
+    tagNumber: row.tag_number,
+    name: row.name,
+    breedMix: row.breed_mix,
+    estimatedAge: row.estimated_age,
+    gender: (row.gender as "Male" | "Female") || "Male",
+    rescueLocation: row.rescue_location,
+    rescueDate: row.rescue_date,
+    zoneIdentifier: row.zone_identifier as RescuedDog["zoneIdentifier"],
+    isVaccinatedRabies: Boolean(row.is_vaccinated_rabies),
+    rabiesVaccinationDate: row.rabies_vaccination_date,
+    boosterDueDate: row.booster_due_date,
+    isSterilized: Boolean(row.is_sterilized),
+    dietaryNeeds: row.dietary_needs,
+    medicalNotes: row.medical_notes,
+    photoUrl: row.photo_url || "/images/dogs-wing.jpg",
+  };
+}
+
+function mergeDogsWithOverrides(base: RescuedDog[], overrides: D1DogRow[]): RescuedDog[] {
+  const byTag = new Map<string, RescuedDog>();
+  for (const d of base) byTag.set(d.tagNumber, d);
+  for (const row of overrides) {
+    if (row.is_deleted) {
+      byTag.delete(row.tag_number);
+    } else {
+      byTag.set(row.tag_number, mapD1Dog(row));
+    }
+  }
+  return Array.from(byTag.values());
 }
 
 export async function fetchDogs(): Promise<RescuedDog[]> {
+  let base = RESCUED_DOGS_ROSTER;
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -309,13 +415,167 @@ export async function fetchDogs(): Promise<RescuedDog[]> {
         .select("*")
         .order("tag_number", { ascending: true });
       if (!error && data && data.length > 0) {
-        return data.map(mapDbDogToDog);
+        base = data.map(mapDbDogToDog);
       }
     } catch (e) {
       console.warn("fetchDogs db error:", e);
     }
   }
-  return RESCUED_DOGS_ROSTER;
+  try {
+    const d1Rows = await d1FetchDogsRoster();
+    if (d1Rows !== null) {
+      return mergeDogsWithOverrides(base, d1Rows);
+    }
+  } catch (e) {
+    console.warn("D1 fetchDogs notice:", e);
+  }
+  return mergeDogsWithOverrides(base, memoryDogOverrides);
+}
+
+export async function upsertStudentRosterRecord(student: StudentScholar): Promise<StudentScholar> {
+  const row: D1StudentRow = {
+    id: student.id || `stu-${crypto.randomUUID()}`,
+    scholar_id: student.scholarId,
+    full_name: student.fullName,
+    team_number: student.teamNumber || 1,
+    team_name: student.teamName || `Team ${student.teamNumber || 1}`,
+    team_role: student.teamRole || "Member",
+    team_rank: student.teamRank || 1,
+    photo_url: student.photoUrl || null,
+    academic_discipline: student.academicDiscipline,
+    institution: student.institution,
+    cohort_year: student.cohortYear || 2026,
+    internship_status: student.internshipStatus || "winter_intern",
+    internship_term: student.internshipTerm || "2nd Winter Internship (2026-27)",
+    internship_placement: student.internshipPlacement || "KSF Research Wing",
+    attendance_rate: student.attendanceRate ?? 100,
+    emergency_contact_phone: student.emergencyContactPhone || "+91 96709 70750",
+    notes: student.notes || "",
+    is_deleted: 0,
+  };
+  await d1UpsertStudent(row).catch((e) => console.warn("D1 upsertStudent notice:", e));
+  const idx = memoryStudentOverrides.findIndex((s) => s.scholar_id === row.scholar_id);
+  if (idx >= 0) memoryStudentOverrides[idx] = row;
+  else memoryStudentOverrides.unshift(row);
+  return mapD1Student(row);
+}
+
+export async function removeStudentRosterRecord(scholarId: string): Promise<boolean> {
+  const row: D1StudentRow = {
+    id: `stu-del-${scholarId}`,
+    scholar_id: scholarId,
+    full_name: "Removed",
+    team_number: 1,
+    team_name: "Team 1",
+    team_role: "Member",
+    team_rank: 1,
+    photo_url: null,
+    academic_discipline: "",
+    institution: "",
+    cohort_year: 2026,
+    internship_status: "completed",
+    internship_term: "",
+    internship_placement: "",
+    attendance_rate: 0,
+    emergency_contact_phone: "",
+    notes: "",
+    is_deleted: 1,
+  };
+  await d1UpsertStudent(row).catch((e) => console.warn("D1 removeStudent notice:", e));
+  const idx = memoryStudentOverrides.findIndex((s) => s.scholar_id === scholarId);
+  if (idx >= 0) memoryStudentOverrides[idx] = row;
+  else memoryStudentOverrides.unshift(row);
+  return true;
+}
+
+export async function upsertDogRosterRecord(dog: RescuedDog): Promise<RescuedDog> {
+  const row: D1DogRow = {
+    id: dog.id || `dog-${crypto.randomUUID()}`,
+    tag_number: dog.tagNumber,
+    name: dog.name,
+    breed_mix: dog.breedMix || "Indian Pariah Dog (Desi)",
+    estimated_age: dog.estimatedAge || "2 Years",
+    gender: dog.gender || "Male",
+    rescue_location: dog.rescueLocation || "Prayagraj",
+    rescue_date: dog.rescueDate || "2026-01-01",
+    zone_identifier: dog.zoneIdentifier || "Zone Beta - Main Pack Sanctuary",
+    is_vaccinated_rabies: dog.isVaccinatedRabies ? 1 : 0,
+    rabies_vaccination_date: dog.rabiesVaccinationDate || "2026-01-15",
+    booster_due_date: dog.boosterDueDate || "2027-01-15",
+    is_sterilized: dog.isSterilized ? 1 : 0,
+    dietary_needs: dog.dietaryNeeds || "Balanced kibble & protein",
+    medical_notes: dog.medicalNotes || "",
+    photo_url: dog.photoUrl || "/images/dogs-wing.jpg",
+    is_deleted: 0,
+  };
+  await d1UpsertDog(row).catch((e) => console.warn("D1 upsertDog notice:", e));
+  const idx = memoryDogOverrides.findIndex((d) => d.tag_number === row.tag_number);
+  if (idx >= 0) memoryDogOverrides[idx] = row;
+  else memoryDogOverrides.unshift(row);
+  return mapD1Dog(row);
+}
+
+export async function removeDogRosterRecord(tagNumber: string): Promise<boolean> {
+  const row: D1DogRow = {
+    id: `dog-del-${tagNumber}`,
+    tag_number: tagNumber,
+    name: "Removed",
+    breed_mix: "",
+    estimated_age: "",
+    gender: "Male",
+    rescue_location: "",
+    rescue_date: "",
+    zone_identifier: "Zone Beta - Main Pack Sanctuary",
+    is_vaccinated_rabies: 0,
+    rabies_vaccination_date: "",
+    booster_due_date: "",
+    is_sterilized: 0,
+    dietary_needs: "",
+    medical_notes: "",
+    photo_url: "/images/dogs-wing.jpg",
+    is_deleted: 1,
+  };
+  await d1UpsertDog(row).catch((e) => console.warn("D1 removeDog notice:", e));
+  const idx = memoryDogOverrides.findIndex((d) => d.tag_number === tagNumber);
+  if (idx >= 0) memoryDogOverrides[idx] = row;
+  else memoryDogOverrides.unshift(row);
+  return true;
+}
+
+export async function fetchAnnouncementsAndAds(onlyPublished = false): Promise<AnnouncementAdRecord[]> {
+  try {
+    const rows = await d1FetchAnnouncementsAndAds(onlyPublished);
+    if (rows !== null) return rows;
+  } catch (e) {
+    console.warn("D1 fetchAnnouncementsAndAds notice:", e);
+  }
+  return onlyPublished ? memoryAnnouncementsAds.filter((a) => a.is_published) : memoryAnnouncementsAds;
+}
+
+export async function createAnnouncementOrAdRecord(
+  input: Omit<AnnouncementAdRecord, "id" | "created_at">
+): Promise<AnnouncementAdRecord> {
+  const item: AnnouncementAdRecord = {
+    ...input,
+    id: `ann-${crypto.randomUUID()}`,
+    created_at: new Date().toISOString(),
+  };
+  await d1InsertAnnouncementOrAd(item).catch((e) => console.warn("D1 insertAnnouncement notice:", e));
+  memoryAnnouncementsAds.unshift(item);
+  return item;
+}
+
+export async function toggleAnnouncementOrAdRecord(id: string, isPublished: boolean): Promise<boolean> {
+  await d1ToggleAnnouncementOrAd(id, isPublished).catch((e) => console.warn("D1 toggleAnnouncement notice:", e));
+  const found = memoryAnnouncementsAds.find((a) => a.id === id);
+  if (found) found.is_published = isPublished;
+  return true;
+}
+
+export async function deleteAnnouncementOrAdRecord(id: string): Promise<boolean> {
+  await d1DeleteAnnouncementOrAd(id).catch((e) => console.warn("D1 deleteAnnouncement notice:", e));
+  memoryAnnouncementsAds = memoryAnnouncementsAds.filter((a) => a.id !== id);
+  return true;
 }
 
 export async function fetchEvents(): Promise<FoundationEvent[]> {
