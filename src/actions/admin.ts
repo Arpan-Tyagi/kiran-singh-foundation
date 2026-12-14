@@ -251,25 +251,37 @@ export async function deleteAnnouncementOrAdAction(id: string) {
   return { success: true };
 }
 
+function timingSafeStringEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < a.length; i++) {
+    mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
 export async function authenticateDirectorateSession(
   secretOrPassphrase?: string,
-  role: string = "super_admin"
+  role: string = "super_admin",
+  emailInput?: string
 ): Promise<{ success: boolean; error?: string }> {
   try {
+    const validEmail = process.env.ADMIN_LOGIN_EMAIL?.trim().toLowerCase();
     const validSecret = process.env.ADMIN_PORTAL_SECRET?.trim();
-    if (!validSecret) {
-      return { success: false, error: "Directorate portal secret is not configured on this server." };
+    if (!validSecret || !validEmail) {
+      return { success: false, error: "Directorate login credentials are not configured on this server." };
     }
-    const provided = (secretOrPassphrase || "").trim();
-    if (!provided || provided.length !== validSecret.length) {
-      return { success: false, error: "Invalid directorate authorization key or passphrase." };
+
+    const providedEmail = (emailInput || "").trim().toLowerCase();
+    const providedSecret = (secretOrPassphrase || "").trim();
+    if (!providedEmail || !providedSecret) {
+      return { success: false, error: "Email ID and authorization password are required." };
     }
-    let mismatch = 0;
-    for (let i = 0; i < validSecret.length; i++) {
-      mismatch |= provided.charCodeAt(i) ^ validSecret.charCodeAt(i);
-    }
-    if (mismatch !== 0) {
-      return { success: false, error: "Invalid directorate authorization key or passphrase." };
+
+    const emailOk = timingSafeStringEqual(providedEmail, validEmail);
+    const secretOk = timingSafeStringEqual(providedSecret, validSecret);
+    if (!emailOk || !secretOk) {
+      return { success: false, error: "Invalid directorate email ID or authorization password." };
     }
 
     const signedToken = await createSignedAdminToken(role);

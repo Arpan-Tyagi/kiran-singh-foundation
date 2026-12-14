@@ -4,7 +4,7 @@ import React, { useState, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ShieldCheck, Lock, ArrowRight, AlertCircle } from "lucide-react";
+import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
 import { authenticateDirectorateSession } from "@/actions/admin";
 
 function AdminLoginForm() {
@@ -12,6 +12,7 @@ function AdminLoginForm() {
   const searchParams = useSearchParams();
   const from = searchParams.get("from") || "/admin";
 
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +24,7 @@ function AdminLoginForm() {
 
     try {
       // Set secure HttpOnly cookie on the server for administration session
-      const res = await authenticateDirectorateSession(password, "super_admin");
+      const res = await authenticateDirectorateSession(password, "super_admin", email);
       if (res.success) {
         router.push(from);
         router.refresh();
@@ -74,6 +75,24 @@ function AdminLoginForm() {
           )}
 
           <form onSubmit={handleLogin} className="space-y-4 text-left">
+            <div>
+              <label className="block text-[11px] font-mono uppercase text-slate-muted mb-1 font-medium">
+                Directorate Email ID
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-muted absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" strokeWidth={1.5} />
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-porcelain border border-border rounded-xl pl-10 pr-4 py-2.5 text-xs text-obsidian placeholder:text-slate-muted focus:outline-none focus:border-lion-gold focus:bg-white transition-colors"
+                  placeholder="Enter directorate email"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-[11px] font-mono uppercase text-slate-muted mb-1 font-medium">
                 Authorization Key / Password
