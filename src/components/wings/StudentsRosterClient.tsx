@@ -175,7 +175,7 @@ export default function StudentsRosterClient({
   };
 
   return (
-    <div className="py-10 sm:py-16 px-3.5 sm:px-6 md:px-8 max-w-7xl mx-auto space-y-12 sm:space-y-16 bg-porcelain overflow-x-clip">
+    <div className="py-8 sm:py-12 px-3.5 sm:px-6 md:px-8 max-w-7xl mx-auto space-y-10 sm:space-y-14 bg-porcelain overflow-x-clip">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center space-x-2 px-3 sm:px-3.5 py-1 rounded-full bg-lion-gold/10 border border-lion-gold/30 text-lion-gold-dark text-[10px] sm:text-[11px] font-mono tracking-wider sm:tracking-widest uppercase font-semibold max-w-full">
@@ -187,17 +187,27 @@ export default function StudentsRosterClient({
         <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-obsidian uppercase leading-tight font-normal break-words">
           KSF (Student Welfare) <span className="italic text-lion-gold-dark font-light">Wing</span>
         </h1>
-        <div className="space-y-1.5">
+        <div className="space-y-3">
           <p className="font-serif text-base sm:text-lg text-lion-gold-dark italic font-semibold break-words">
             &ldquo;A Journey from struggle to Enlightenment&rdquo;
           </p>
-          <p className="font-mono text-xs sm:text-sm text-slate tracking-normal sm:tracking-wider md:tracking-widest uppercase font-semibold break-words">
-            Active Roster (2026&ndash;27) &bull; 26 Selected Scholars Across 4 Teams &bull; 4 HSM Commanders &bull; Allotted Strength: 40
-          </p>
-          <div className="inline-block mt-1">
-            <span className="font-mono text-[11px] text-amber-800 bg-amber-50/90 px-3 py-1 rounded-full border border-amber-300">
-              Notice: The 11 scholars of the Summer Internship Batch have concluded their tenure &amp; graduated (Historical Current Strength: 37 &bull; Allotted Strength: 40 &bull; Vacancy: 03)
-            </span>
+          <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-obsidian">
+            {[
+              "Active Roster (2026–27)",
+              "26 Selected Scholars",
+              "4 Teams & 4 HSM Commanders",
+              "Allotted Strength: 40",
+            ].map((item) => (
+              <span
+                key={item}
+                className="whitespace-nowrap px-3 py-1 rounded-full bg-white border border-border font-semibold shadow-sm"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+          <div className="max-w-2xl mx-auto rounded-2xl bg-amber-50/90 border border-amber-300/80 px-4 py-2.5 text-[11px] font-mono text-amber-900 leading-relaxed">
+            <strong>Batch Notice:</strong> The 11 scholars of the Summer Internship Batch have concluded their tenure &amp; graduated (Historical Current Strength: 37 &bull; Allotted Strength: 40 &bull; Vacancy: 03).
           </div>
         </div>
         <p className="text-xs sm:text-sm md:text-base text-slate leading-relaxed max-w-2xl mx-auto font-sans break-words">
