@@ -38,9 +38,13 @@ function fromBase64Url(str: string): Uint8Array {
 
 async function importHmacKey(secret: string): Promise<CryptoKey> {
   const enc = new TextEncoder();
+  const derivedKeyMaterial = await crypto.subtle.digest(
+    "SHA-256",
+    enc.encode(`ksf-session-v1:${secret}`)
+  );
   return crypto.subtle.importKey(
     "raw",
-    enc.encode(secret),
+    derivedKeyMaterial,
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"]

@@ -92,7 +92,7 @@ export default function MutualAidForm() {
           <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-crimson-alert/10 border-2 border-crimson-alert/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center space-x-3.5 text-left">
               <div className="w-10 h-10 rounded-full bg-crimson-alert flex items-center justify-center shrink-0 shadow-sm text-white">
-                <Phone className="w-5 h-5 animate-pulse" aria-hidden="true" strokeWidth={1.5} />
+                <Phone className="w-5 h-5" aria-hidden="true" strokeWidth={1.5} />
               </div>
               <div>
                 <div className="flex items-center space-x-2">
@@ -366,6 +366,13 @@ export default function MutualAidForm() {
                     : "Transmit Mutual-Aid Intake"}
                 </span>
               </button>
+              <p className="text-[11px] text-center text-slate font-mono pt-1">
+                Protected under our{" "}
+                <a href="/privacy-policy" className="text-lion-gold-dark hover:underline">
+                  DPDP Act 2023 Privacy Policy
+                </a>{" "}
+                &amp; used solely for coordination.
+              </p>
             </form>
           )}
         </div>

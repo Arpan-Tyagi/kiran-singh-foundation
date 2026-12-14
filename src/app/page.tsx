@@ -204,7 +204,7 @@ export default async function HomePage() {
       <section className="bg-crimson-alert/5 border-y border-crimson-alert/20 py-8 px-4 md:px-8 text-center">
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-3 text-left">
-            <HeartPulse className="w-6 h-6 text-crimson-alert shrink-0 animate-pulse" />
+            <HeartPulse className="w-6 h-6 text-crimson-alert shrink-0" />
             <div>
               <h4 className="font-serif text-base font-bold text-obsidian">
                 Witnessing Street Canine Trauma or Acute Community Crisis?

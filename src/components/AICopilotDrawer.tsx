@@ -138,7 +138,7 @@ export default function AICopilotDrawer() {
               Archive &amp; Welfare Desk
             </span>
           </div>
-          <div className="w-2 h-2 rounded-full bg-botanical-emerald animate-pulse ml-1" />
+          <div className="w-2 h-2 rounded-full bg-botanical-emerald ml-1" />
         </button>
       </div>
 

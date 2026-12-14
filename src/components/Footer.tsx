@@ -5,7 +5,7 @@ import { ShieldCheck, Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-white border-t border-border pt-20 pb-24 md:pb-12 overflow-hidden">
+    <footer className="relative bg-white border-t border-border pt-20 pb-28 md:pb-12 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-border">
           {/* Institutional Anchor & Founder Tribute */}
@@ -130,7 +130,7 @@ export default function Footer() {
                   href="/emergency"
                   className="flex items-center space-x-2 text-crimson-alert hover:text-red-700 font-semibold"
                 >
-                  <span className="w-2 h-2 rounded-full bg-crimson-alert animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-crimson-alert" />
                   <span>24/7 Distress Response Desk</span>
                 </Link>
               </li>
@@ -210,6 +210,15 @@ export default function Footer() {
               >
                 <span>&rarr; Directorate Admin Portal</span>
               </Link>
+              <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                <Link href="/privacy-policy" className="text-slate hover:text-obsidian underline underline-offset-4">
+                  Privacy Policy (DPDP)
+                </Link>
+                <span className="text-border">&bull;</span>
+                <Link href="/terms" className="text-slate hover:text-obsidian underline underline-offset-4">
+                  Terms &amp; 80G Policy
+                </Link>
+              </div>
             </div>
           </div>
         </div>

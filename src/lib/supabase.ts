@@ -317,6 +317,14 @@ function mergeStudentsWithOverrides(base: StudentScholar[], overrides: D1Student
   return Array.from(byId.values());
 }
 
+function sanitizePublicStudent(s: StudentScholar): StudentScholar {
+  return {
+    ...s,
+    emergencyContactPhone: "",
+    notes: "",
+  };
+}
+
 export async function fetchStudents(): Promise<StudentScholar[]> {
   let base = SCHOLARS_COHORT;
   const client = getSupabaseClient();
@@ -336,12 +344,12 @@ export async function fetchStudents(): Promise<StudentScholar[]> {
   try {
     const d1Rows = await d1FetchStudentsRoster();
     if (d1Rows !== null) {
-      return mergeStudentsWithOverrides(base, d1Rows);
+      return mergeStudentsWithOverrides(base, d1Rows).map(sanitizePublicStudent);
     }
   } catch (e) {
     console.warn("D1 fetchStudents notice:", e);
   }
-  return mergeStudentsWithOverrides(base, memoryStudentOverrides);
+  return mergeStudentsWithOverrides(base, memoryStudentOverrides).map(sanitizePublicStudent);
 }
 
 export async function fetchStudentsAdmin(): Promise<StudentScholar[]> {

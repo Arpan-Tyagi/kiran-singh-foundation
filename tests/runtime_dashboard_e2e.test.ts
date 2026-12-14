@@ -156,7 +156,10 @@ test("Runtime E2E Verification of Every Dashboard Function", async (t) => {
     const publicList = await fetchStudents();
     const adminList = await fetchStudentsAdmin();
     assert.ok(publicList.some((s) => s.scholarId === "KSF-STU-999" && s.photoUrl?.startsWith("data:")));
+    assert.equal(publicList.find((s) => s.scholarId === "KSF-STU-999")?.emergencyContactPhone, "");
+    assert.equal(publicList.find((s) => s.scholarId === "KSF-STU-999")?.notes, "");
     assert.ok(adminList.some((s) => s.scholarId === "KSF-STU-999"));
+    assert.equal(adminList.find((s) => s.scholarId === "KSF-STU-999")?.emergencyContactPhone, "+91 96709 70750");
 
     await upsertStudentRosterRecord({ ...newStu, teamNumber: 3, teamName: "Team 3", teamRole: "Team Leader" });
     const updatedList = await fetchStudentsAdmin();

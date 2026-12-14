@@ -133,7 +133,7 @@ export default function Hero() {
             href="/emergency"
             className="group relative inline-flex items-center space-x-2.5 px-5 py-3 rounded-full bg-crimson-alert/10 border border-crimson-alert/30 text-crimson-alert font-mono text-xs uppercase tracking-wider font-semibold hover:bg-crimson-alert/15 active:scale-[0.97] transition-all duration-160 ease-out shadow-sm"
           >
-            <span className="w-2 h-2 rounded-full bg-crimson-alert animate-ping" aria-hidden="true" />
+            <span className="w-2 h-2 rounded-full bg-crimson-alert" aria-hidden="true" />
             <span>24/7 Emergency Dispatch</span>
           </Link>
         </div>

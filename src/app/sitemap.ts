@@ -58,6 +58,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/privacy-policy`,
+      lastModified: new Date("2026-12-15T00:00:00+05:30"),
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date("2026-12-15T00:00:00+05:30"),
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
   ];
 
   const blogEntries: MetadataRoute.Sitemap = posts.map((post) => {

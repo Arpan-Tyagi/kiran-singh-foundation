@@ -104,7 +104,7 @@ export default function SplitWings() {
               {/* Header Badge */}
               <div className="flex items-center justify-between border-b border-border pb-3.5">
                 <div className="flex items-center space-x-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-lion-gold-dark animate-pulse" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-lion-gold-dark" />
                   <span className="font-mono text-xs uppercase tracking-widest text-obsidian font-bold">
                     Institutional Agenda
                   </span>

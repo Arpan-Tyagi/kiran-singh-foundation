@@ -19,7 +19,7 @@ export default function MobileEmergencyBar() {
         className="inline-flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 text-obsidian text-xs font-mono font-semibold min-h-[48px] shrink-0 border border-border transition-all"
         aria-label="Call 24/7 Hotline"
       >
-        <Phone className="w-4 h-4 text-crimson-alert animate-bounce" />
+        <Phone className="w-4 h-4 text-crimson-alert" />
         <span>Hotline</span>
       </a>
 
@@ -32,7 +32,6 @@ export default function MobileEmergencyBar() {
         aria-label="Trigger WhatsApp Emergency SOS"
       >
         <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
         </span>
         <HeartPulse className="w-4 h-4 text-white" />
