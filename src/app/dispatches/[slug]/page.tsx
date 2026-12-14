@@ -69,7 +69,8 @@ function renderFormattedText(text: string): React.ReactNode {
     if (!part) return null;
     const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
     if (linkMatch) {
-      const [, label, url] = linkMatch;
+      const [, label, rawUrl] = linkMatch;
+      const url = /^(https?:\/\/|\/|#)/i.test(rawUrl.trim()) ? rawUrl.trim() : "#";
       const isExternal = url.startsWith("http://") || url.startsWith("https://");
       return (
         <a

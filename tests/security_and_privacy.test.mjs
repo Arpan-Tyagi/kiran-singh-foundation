@@ -54,4 +54,16 @@ test("Whole-Site Security Headers, DPDP Privacy Compliance & Anti-AI-Slop Polish
     const mobileBar = fs.readFileSync(path.resolve(root, "src/components/MobileEmergencyBar.tsx"), "utf8");
     assert.equal(mobileBar.includes("animate-bounce"), false, "MobileEmergencyBar must not use animate-bounce");
   });
+
+  await t.test("Zero hardcoded password fallbacks & zero unverified cookie-presence auth bypasses", () => {
+    const adminActions = fs.readFileSync(path.resolve(root, "src/actions/admin.ts"), "utf8");
+    const adminAuth = fs.readFileSync(path.resolve(root, "src/lib/admin-auth.ts"), "utf8");
+    const mw = fs.readFileSync(path.resolve(root, "src/middleware.ts"), "utf8");
+    const draftRoute = fs.readFileSync(path.resolve(root, "src/app/api/ai/draft/route.ts"), "utf8");
+
+    assert.equal(adminActions.includes("KSF@Directorate2026!"), false, "actions/admin.ts must not contain hardcoded password");
+    assert.equal(adminAuth.includes("KSF@Directorate2026!"), false, "admin-auth.ts must not contain hardcoded secret");
+    assert.equal(mw.includes("sb-access-token"), false, "middleware.ts must not allow unverified sb-access-token bypass");
+    assert.equal(draftRoute.includes("sb-access-token"), false, "/api/ai/draft must not allow unverified sb-access-token bypass");
+  });
 });

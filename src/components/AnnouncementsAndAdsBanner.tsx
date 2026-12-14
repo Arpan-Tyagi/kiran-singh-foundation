@@ -38,9 +38,9 @@ export default function AnnouncementsAndAdsBanner({
               <p className="text-xs text-slate font-sans">{item.body}</p>
             </div>
 
-            {item.cta_label && item.cta_href && (
+            {item.cta_label && item.cta_href && /^(https?:\/\/|\/|#)/i.test(item.cta_href.trim()) && (
               <Link
-                href={item.cta_href}
+                href={item.cta_href.trim()}
                 className="px-4 py-2 rounded-full bg-lion-gold hover:bg-lion-gold-light text-white text-xs font-mono font-semibold inline-flex items-center gap-1 shrink-0 transition-all"
               >
                 <span>{item.cta_label}</span>

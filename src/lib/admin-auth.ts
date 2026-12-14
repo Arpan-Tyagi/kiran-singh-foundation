@@ -9,13 +9,14 @@ export interface AdminSessionPayload {
   exp: number;
 }
 
-function getSigningSecret(overrideSecret?: string): string {
-  return (
+function getSigningSecret(overrideSecret?: string): string | null {
+  const secret = (
     overrideSecret ||
     process.env.ADMIN_SESSION_SECRET ||
     process.env.ADMIN_PORTAL_SECRET ||
-    "KSF@Directorate2026!"
+    ""
   ).trim();
+  return secret.length > 0 ? secret : null;
 }
 
 function toBase64Url(bytes: Uint8Array): string {
@@ -65,13 +66,17 @@ export async function createSignedAdminToken(
   overrideSecret?: string,
   nowMs: number = Date.now()
 ): Promise<string> {
+  const secret = getSigningSecret(overrideSecret);
+  if (!secret) {
+    throw new Error("Admin session signing secret is not configured.");
+  }
   const payload: AdminSessionPayload = {
     role,
     iat: nowMs,
     exp: nowMs + SESSION_TTL_MS,
   };
   const payloadB64 = toBase64Url(new TextEncoder().encode(JSON.stringify(payload)));
-  const key = await importHmacKey(getSigningSecret(overrideSecret));
+  const key = await importHmacKey(secret);
   const sigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
   const sigB64 = toBase64Url(new Uint8Array(sigBuf));
   return `${payloadB64}.${sigB64}`;
@@ -82,6 +87,8 @@ export async function verifySignedAdminToken(
   overrideSecret?: string,
   nowMs: number = Date.now()
 ): Promise<AdminSessionPayload | null> {
+  const secret = getSigningSecret(overrideSecret);
+  if (!secret) return null;
   if (!token || typeof token !== "string") return null;
   const parts = token.split(".");
   if (parts.length !== 2) return null;
@@ -89,7 +96,7 @@ export async function verifySignedAdminToken(
   if (!payloadB64 || !sigB64) return null;
 
   try {
-    const key = await importHmacKey(getSigningSecret(overrideSecret));
+    const key = await importHmacKey(secret);
     const expectedSigBuf = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payloadB64));
     const expectedSigB64 = toBase64Url(new Uint8Array(expectedSigBuf));
     if (!constantTimeEqual(sigB64, expectedSigB64)) {
@@ -108,4 +115,16 @@ export async function verifySignedAdminToken(
   } catch {
     return null;
   }
+}
+
+export async function requireAdminServerSession(): Promise<AdminSessionPayload> {
+  const { cookies } = await import("next/headers");
+  const { redirect } = await import("next/navigation");
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+  const session = await verifySignedAdminToken(token);
+  if (!session) {
+    return redirect("/admin/login");
+  }
+  return session;
 }

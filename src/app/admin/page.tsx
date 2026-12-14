@@ -17,9 +17,12 @@ import {
 } from "@/lib/supabase";
 import { sanitizeWhatsAppPhone } from "@/lib/whatsapp";
 
+import { requireAdminServerSession } from "@/lib/admin-auth";
+
 export const revalidate = 0;
 
 export default async function AdminOverviewPage() {
+  await requireAdminServerSession();
   const students = await fetchStudentsAdmin();
   const dogs = await fetchDogs();
   const applications = await fetchSupportApplications();

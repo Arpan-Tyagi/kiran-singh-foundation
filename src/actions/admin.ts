@@ -256,8 +256,19 @@ export async function authenticateDirectorateSession(
   role: string = "super_admin"
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const validSecret = process.env.ADMIN_PORTAL_SECRET || "KSF@Directorate2026!";
-    if (!secretOrPassphrase || secretOrPassphrase.trim() !== validSecret.trim()) {
+    const validSecret = process.env.ADMIN_PORTAL_SECRET?.trim();
+    if (!validSecret) {
+      return { success: false, error: "Directorate portal secret is not configured on this server." };
+    }
+    const provided = (secretOrPassphrase || "").trim();
+    if (!provided || provided.length !== validSecret.length) {
+      return { success: false, error: "Invalid directorate authorization key or passphrase." };
+    }
+    let mismatch = 0;
+    for (let i = 0; i < validSecret.length; i++) {
+      mismatch |= provided.charCodeAt(i) ^ validSecret.charCodeAt(i);
+    }
+    if (mismatch !== 0) {
       return { success: false, error: "Invalid directorate authorization key or passphrase." };
     }
 

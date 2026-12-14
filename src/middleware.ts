@@ -4,17 +4,13 @@ import { ADMIN_SESSION_COOKIE, verifySignedAdminToken } from "@/lib/admin-auth";
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Protect /admin routes
+  // Protect /admin routes strictly via HMAC-SHA256 verified session
   if (pathname.startsWith("/admin")) {
     const rawAdminCookie = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
     const verifiedSession = await verifySignedAdminToken(rawAdminCookie);
-    const hasSupabaseSession = Boolean(
-      request.cookies.get("sb-access-token")?.value ||
-        request.cookies.get("supabase-auth-token")?.value
-    );
 
     if (pathname === "/admin/login") {
-      if (verifiedSession || hasSupabaseSession) {
+      if (verifiedSession) {
         return NextResponse.redirect(new URL("/admin", request.url));
       }
       const loginResponse = NextResponse.next();
@@ -22,12 +18,11 @@ export async function middleware(request: NextRequest) {
       return loginResponse;
     }
 
-    if (!verifiedSession && !hasSupabaseSession) {
+    if (!verifiedSession) {
       const loginUrl = new URL("/admin/login", request.url);
       loginUrl.searchParams.set("from", pathname);
       const redirectRes = NextResponse.redirect(loginUrl);
       if (rawAdminCookie) {
-        // Clear forged/expired admin cookie
         redirectRes.cookies.delete(ADMIN_SESSION_COOKIE);
       }
       return redirectRes;
@@ -36,7 +31,7 @@ export async function middleware(request: NextRequest) {
     const response = NextResponse.next();
     response.headers.set(
       "x-ksf-rbac-role",
-      verifiedSession?.role === "super_admin" ? "super_admin" : "trustee"
+      verifiedSession.role === "super_admin" ? "super_admin" : "trustee"
     );
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     return response;
