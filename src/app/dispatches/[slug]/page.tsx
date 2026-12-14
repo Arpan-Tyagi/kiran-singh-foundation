@@ -28,15 +28,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kiransinghfoundation.org";
   const postUrl = `${siteUrl}/blogs/${post.slug}`;
+  const metaTitle = post.seoTitle || `${post.title} | Kiran Singh Foundation`;
+  const metaDescription = post.seoDescription || post.summary;
   return {
-    title: `${post.title} | Kiran Singh Foundation`,
-    description: post.summary,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: postUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.summary,
+      title: metaTitle,
+      description: metaDescription,
       url: postUrl,
       type: "article",
       publishedTime: post.publishedAt,
@@ -50,8 +52,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.summary,
+      title: metaTitle,
+      description: metaDescription,
       images: [post.coverImageUrl],
     },
   };

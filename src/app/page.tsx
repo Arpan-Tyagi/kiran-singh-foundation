@@ -12,14 +12,14 @@ import { fetchEvents, fetchBlogPosts } from "@/lib/supabase";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Kiran Singh Foundation | "A Journey from struggle to Enlightenment"',
+  title: "Kiran Singh Foundation | Youth Research & Dog Rescue Prayagraj",
   description:
     "Registered trust in Prayagraj sponsoring 40 scholars, sheltering 34 rescued dogs across 4 homes, and operating a 24/7 stray animal rescue grid.",
   alternates: {
     canonical: "https://kiransinghfoundation.org",
   },
   openGraph: {
-    title: 'Kiran Singh Foundation | "A Journey from struggle to Enlightenment"',
+    title: "Kiran Singh Foundation | Youth Research & Dog Rescue Prayagraj",
     description:
       "Prayagraj charitable trust operating 4 wings: Student Welfare (40 Scholars), Dog Welfare (34 Canines), Village Development, and Women Empowerment.",
     url: "https://kiransinghfoundation.org",

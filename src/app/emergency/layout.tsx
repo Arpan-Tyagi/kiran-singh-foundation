@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import React from "react";
 
 export const metadata: Metadata = {
-  title: "24/7 Stray Dog Rescue Helpline Prayagraj | Emergency Triage | Kiran Singh Foundation",
+  title: "24/7 Stray Dog Rescue Helpline Prayagraj | KSF",
   description:
-    "24/7 emergency rescue helpline and ambulance triage for injured, sick, or accident-struck street dogs in Prayagraj (Allahabad). Direct WhatsApp dispatch: +91 9670970750. Shelter for 34 rescued canines.",
+    "24/7 emergency rescue helpline for injured or accident-struck street dogs in Prayagraj. Call or WhatsApp +91 9670970750 for immediate medical triage.",
   keywords: [
     "dog rescue helpline prayagraj",
     "injured stray dog emergency allahabad",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: "https://kiransinghfoundation.org/emergency",
   },
   openGraph: {
-    title: "24/7 Stray Dog Rescue Helpline Prayagraj | Kiran Singh Foundation",
+    title: "24/7 Stray Dog Rescue Helpline Prayagraj | KSF",
     description:
       "Rapid emergency medical response and sanctuary admission for injured street animals in Prayagraj. Call or WhatsApp +91 9670970750.",
     url: "https://kiransinghfoundation.org/emergency",

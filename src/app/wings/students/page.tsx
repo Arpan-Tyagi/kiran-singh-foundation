@@ -5,9 +5,9 @@ import StudentsRosterClient from "@/components/wings/StudentsRosterClient";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Student Welfare Wing | NGO Internship & 40 Scholars Cohort | Kiran Singh Foundation",
+  title: "KSF Student Wing | 40 Scholars & NGO Internship Prayagraj",
   description:
-    "Flagship student welfare wing sponsoring 40 scholars in Prayagraj. Summer & winter research internships, executive soft skills incubation, and peer-reviewed international publications.",
+    "Explore KSF's 40 sponsored scholars in Prayagraj: Winter & Summer research internships, UPES School for Life MoU, and peer-reviewed ISSN papers.",
   keywords: [
     "ngo internship in prayagraj",
     "student research internship UP",
@@ -18,6 +18,26 @@ export const metadata = {
   ],
   alternates: {
     canonical: "https://kiransinghfoundation.org/wings/students",
+  },
+  openGraph: {
+    title: "KSF Student Wing | 40 Scholars & NGO Internship Prayagraj",
+    description:
+      "Explore KSF's 40 sponsored scholars in Prayagraj: Winter & Summer research internships, UPES School for Life MoU, and peer-reviewed ISSN papers.",
+    url: "https://kiransinghfoundation.org/wings/students",
+    type: "website",
+    images: [
+      {
+        url: "/images/students-wing.jpg",
+        alt: "Kiran Singh Foundation Student Welfare Wing - 40 Scholars",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KSF Student Wing | 40 Scholars & NGO Internship Prayagraj",
+    description:
+      "40 sponsored scholars in Prayagraj, research internships, and peer-reviewed ISSN 2583-6633 publications.",
+    images: ["/images/students-wing.jpg"],
   },
 };
 

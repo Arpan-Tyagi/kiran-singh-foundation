@@ -129,6 +129,22 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
       "Gautam Gambhir case study PDF must exist on disk."
     );
     assert.ok(
+      content.includes("eyes-only-see-what-mind-is-prepared-to-comprehend"),
+      "Eye-Mind research monograph slug must be present."
+    );
+    assert.ok(
+      fs.existsSync(path.resolve(root, "public/docs/monographs/eyes-only-see-what-mind-is-prepared-to-comprehend.pdf")),
+      "Eye-Mind research monograph PDF must exist on disk."
+    );
+    assert.ok(
+      content.includes("the-greats-do-things-when-they-dont-always-want-to"),
+      "Shubhangi Singh self-discipline monograph slug must be present."
+    );
+    assert.ok(
+      fs.existsSync(path.resolve(root, "public/docs/monographs/the-greats-do-things-when-they-dont-always-want-to.pdf")),
+      "Shubhangi Singh self-discipline monograph PDF must exist on disk."
+    );
+    assert.ok(
       content.includes("https://epaper.amarujala.com/allahabad-city/2026-11-27/01.html?format=img&ed_code=allahabad-city"),
       "Amar Ujala official ePaper URL must be linked."
     );

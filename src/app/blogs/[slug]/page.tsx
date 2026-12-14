@@ -44,15 +44,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kiransinghfoundation.org";
   const postUrl = `${siteUrl}/blogs/${post.slug}`;
+  const metaTitle = post.seoTitle || `${post.title} | Kiran Singh Foundation`;
+  const metaDescription = post.seoDescription || post.summary;
   return {
-    title: `${post.title} | Kiran Singh Foundation`,
-    description: post.summary,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: postUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.summary,
+      title: metaTitle,
+      description: metaDescription,
       url: postUrl,
       type: "article",
       publishedTime: post.publishedAt,
@@ -66,8 +68,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.summary,
+      title: metaTitle,
+      description: metaDescription,
       images: [post.coverImageUrl],
     },
   };
@@ -257,11 +259,40 @@ export default async function BlogDetailPage({ params }: Props) {
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://kiransinghfoundation.org",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blogs & Research",
+        item: "https://kiransinghfoundation.org/blogs",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: postUrl,
+      },
+    ],
+  };
+
   return (
     <article className="py-12 md:py-16 px-4 md:px-8 max-w-4xl mx-auto space-y-10 bg-porcelain">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Navigation Header */}

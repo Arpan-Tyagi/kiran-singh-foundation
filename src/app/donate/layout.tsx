@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import React from "react";
 
 export const metadata: Metadata = {
-  title: "Donate & Claim Section 80G Tax Exemption | Kiran Singh Foundation",
+  title: "Donate (80G Tax Exempt) | Kiran Singh Foundation",
   description:
-    "Make 100% direct impact donations to Kiran Singh Foundation (PAN: AAGTK3961N, CSR: CSR00110895, URN: AAGTK3961NE20261). Support 34 rescued street dogs and 40 sponsored scholars. Instant 80G tax receipt generation via UPI or HDFC Bank.",
+    "Support 34 rescued dogs and 40 scholars in Prayagraj. Claim 50% Section 80G tax exemption with instant digital receipt via UPI or HDFC Bank.",
   keywords: [
     "donate to animal shelter prayagraj 80G",
     "sponsor stray dog food medicine india",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: "https://kiransinghfoundation.org/donate",
   },
   openGraph: {
-    title: "Donate with Section 80G Tax Exemption | Kiran Singh Foundation",
+    title: "Donate (80G Tax Exempt) | Kiran Singh Foundation",
     description:
       "Support 34 rescued street dogs and 40 scholars in Prayagraj. 50% tax-exempt under Section 80G. UPI & instant official receipt generator.",
     url: "https://kiransinghfoundation.org/donate",

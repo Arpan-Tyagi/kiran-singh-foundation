@@ -172,6 +172,8 @@ export interface BlogPost {
   readTime?: string;
   documentRef?: string;
   pdfDownloadUrl?: string;
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export interface AcademicPartnership {
