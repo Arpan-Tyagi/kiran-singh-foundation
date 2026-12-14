@@ -13,6 +13,9 @@ export interface D1DatabaseLike {
 }
 
 export async function getCloudflareD1(): Promise<D1DatabaseLike | null> {
+  if (process.env.NEXT_PHASE === "phase-production-build") {
+    return null;
+  }
   try {
     const mod = await import("@opennextjs/cloudflare");
     if (typeof mod.getCloudflareContext === "function") {
