@@ -3,6 +3,19 @@
 
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import {
+  d1FetchBlogPostBySlug,
+  d1FetchBlogPosts,
+  d1FetchDonationInvoices,
+  d1FetchSupportApplications,
+  d1InsertBlogPost,
+  d1InsertDonationInvoice,
+  d1InsertSupportApplication,
+  d1UpdateApplicationStatus,
+  d1UpdateDonationInvoiceStatus,
+  D1BlogRow,
+  DonationInvoiceRecord,
+} from "./d1";
+import {
   SCHOLARS_COHORT,
   RESCUED_DOGS_ROSTER,
   MEMORIAL_RECORDS,
@@ -410,9 +423,56 @@ export async function createEventRecord(event: Omit<FoundationEvent, "id">): Pro
   return newEvent;
 }
 
+let memoryDonationInvoices: DonationInvoiceRecord[] = [];
+
+function mapD1BlogToBlogPost(row: D1BlogRow): BlogPost {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    summary: row.summary,
+    contentMarkdown: row.content_markdown,
+    authorName: row.author_name,
+    coverImageUrl: row.cover_image_url,
+    isAiDrafted: Boolean(row.is_ai_drafted),
+    publishedAt: row.published_at,
+    isPublished: Boolean(row.is_published),
+    category: (row.category as BlogPost["category"]) || "editorial_dispatch",
+    badge: row.badge || undefined,
+    readTime: row.read_time || undefined,
+    seoTitle: row.seo_title || undefined,
+    seoDescription: row.seo_description || undefined,
+  };
+}
+
+export function mergeBlogsBySlug(primary: BlogPost[], fallback: BlogPost[]): BlogPost[] {
+  const seen = new Set<string>();
+  const merged: BlogPost[] = [];
+  for (const post of [...primary, ...fallback]) {
+    if (!seen.has(post.slug)) {
+      seen.add(post.slug);
+      merged.push(post);
+    }
+  }
+  return merged.sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+}
+
 export async function fetchBlogPosts(): Promise<BlogPost[]> {
+  let dbPosts: BlogPost[] = [];
+
+  try {
+    const d1Rows = await d1FetchBlogPosts(false);
+    if (d1Rows && d1Rows.length > 0) {
+      dbPosts = d1Rows.map(mapD1BlogToBlogPost);
+    }
+  } catch (e) {
+    console.warn("D1 fetchBlogPosts notice:", e);
+  }
+
   const client = getSupabaseClient();
-  if (client) {
+  if (client && dbPosts.length === 0) {
     try {
       const { data, error } = await client
         .from("blog_posts")
@@ -420,34 +480,56 @@ export async function fetchBlogPosts(): Promise<BlogPost[]> {
         .eq("is_published", true)
         .order("published_at", { ascending: false });
       if (!error && data && data.length > 0) {
-        return data.map(mapDbBlogPostToBlogPost);
+        dbPosts = data.map(mapDbBlogPostToBlogPost);
       }
     } catch (e) {
       console.warn("fetchBlogPosts db error:", e);
     }
   }
-  return memoryBlogs;
+
+  return mergeBlogsBySlug(dbPosts, memoryBlogs);
 }
 
 export async function fetchAllBlogPostsAdmin(): Promise<BlogPost[]> {
+  let dbPosts: BlogPost[] = [];
+
+  try {
+    const d1Rows = await d1FetchBlogPosts(true);
+    if (d1Rows && d1Rows.length > 0) {
+      dbPosts = d1Rows.map(mapD1BlogToBlogPost);
+    }
+  } catch (e) {
+    console.warn("D1 fetchAllBlogPostsAdmin notice:", e);
+  }
+
   const client = getSupabaseAdminClient() || getSupabaseClient();
-  if (client) {
+  if (client && dbPosts.length === 0) {
     try {
       const { data, error } = await client
         .from("blog_posts")
         .select("*")
         .order("created_at", { ascending: false });
       if (!error && data && data.length > 0) {
-        return data.map(mapDbBlogPostToBlogPost);
+        dbPosts = data.map(mapDbBlogPostToBlogPost);
       }
     } catch (e) {
       console.warn("fetchAllBlogPostsAdmin db error:", e);
     }
   }
-  return memoryBlogs;
+
+  return mergeBlogsBySlug(dbPosts, memoryBlogs);
 }
 
 export async function fetchBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  try {
+    const d1Row = await d1FetchBlogPostBySlug(slug);
+    if (d1Row) {
+      return mapD1BlogToBlogPost(d1Row);
+    }
+  } catch (e) {
+    console.warn("D1 fetchBlogPostBySlug notice:", e);
+  }
+
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -472,8 +554,34 @@ export async function fetchBlogPostBySlug(slug: string): Promise<BlogPost | null
 export async function createBlogPostRecord(post: Omit<BlogPost, "id">): Promise<BlogPost> {
   const newPost: BlogPost = {
     ...post,
-    id: `blog-${Date.now()}`,
+    id: `blog-${crypto.randomUUID()}`,
   };
+
+  try {
+    const insertedD1 = await d1InsertBlogPost({
+      id: newPost.id,
+      slug: newPost.slug,
+      title: newPost.title,
+      summary: newPost.summary,
+      content_markdown: newPost.contentMarkdown,
+      author_name: newPost.authorName,
+      cover_image_url: newPost.coverImageUrl,
+      is_ai_drafted: newPost.isAiDrafted ? 1 : 0,
+      is_published: newPost.isPublished ? 1 : 0,
+      published_at: newPost.publishedAt,
+      category: newPost.category || "editorial_dispatch",
+      badge: newPost.badge || null,
+      read_time: newPost.readTime || null,
+      seo_title: newPost.seoTitle || null,
+      seo_description: newPost.seoDescription || null,
+    });
+    if (insertedD1) {
+      memoryBlogs.unshift(newPost);
+      return newPost;
+    }
+  } catch (e) {
+    console.warn("D1 createBlogPostRecord notice:", e);
+  }
 
   const client = getSupabaseAdminClient() || getSupabaseClient();
   if (client) {
@@ -522,6 +630,16 @@ export async function submitSupportApplication(
     created_at: new Date().toISOString(),
   };
 
+  try {
+    const insertedD1 = await d1InsertSupportApplication(newEntry);
+    if (insertedD1) {
+      memoryApplications.unshift(newEntry);
+      return newEntry;
+    }
+  } catch (e) {
+    console.warn("D1 submitSupportApplication notice:", e);
+  }
+
   if (client) {
     try {
       const { error } = await client
@@ -542,6 +660,15 @@ export async function submitSupportApplication(
 }
 
 export async function fetchSupportApplications(): Promise<SupportApplication[]> {
+  try {
+    const d1Rows = await d1FetchSupportApplications<SupportApplication>();
+    if (d1Rows !== null) {
+      return d1Rows.length > 0 ? d1Rows : memoryApplications;
+    }
+  } catch (e) {
+    console.warn("D1 fetchSupportApplications notice:", e);
+  }
+
   const client = getSupabaseAdminClient() || getSupabaseClient();
   if (client) {
     try {
@@ -563,9 +690,16 @@ export async function updateApplicationStatus(
   id: string,
   newStatus: SupportApplication["status"]
 ): Promise<boolean> {
-  const client = getSupabaseAdminClient() || getSupabaseClient();
   let dbSuccess = false;
-  if (client) {
+  try {
+    const updatedD1 = await d1UpdateApplicationStatus(id, newStatus);
+    if (updatedD1) dbSuccess = true;
+  } catch (e) {
+    console.warn("D1 updateApplicationStatus notice:", e);
+  }
+
+  const client = getSupabaseAdminClient() || getSupabaseClient();
+  if (client && !dbSuccess) {
     try {
       const { error } = await client
         .from("support_applications")
@@ -584,6 +718,70 @@ export async function updateApplicationStatus(
   const found = memoryApplications.find((a) => a.id === id);
   if (found) {
     found.status = newStatus;
+    return true;
+  }
+  return dbSuccess;
+}
+
+export async function createDonationInvoiceRecord(
+  invoice: Omit<DonationInvoiceRecord, "id" | "verification_status" | "created_at">
+): Promise<DonationInvoiceRecord> {
+  const newInvoice: DonationInvoiceRecord = {
+    ...invoice,
+    id: `inv-${crypto.randomUUID()}`,
+    verification_status: "pending_verification",
+    verified_by: null,
+    verified_at: null,
+    admin_notes: null,
+    created_at: new Date().toISOString(),
+  };
+
+  try {
+    const insertedD1 = await d1InsertDonationInvoice(newInvoice);
+    if (insertedD1) {
+      memoryDonationInvoices.unshift(newInvoice);
+      return newInvoice;
+    }
+  } catch (e) {
+    console.warn("D1 createDonationInvoiceRecord notice:", e);
+  }
+
+  memoryDonationInvoices.unshift(newInvoice);
+  return newInvoice;
+}
+
+export async function fetchDonationInvoicesAdmin(): Promise<DonationInvoiceRecord[]> {
+  try {
+    const d1Rows = await d1FetchDonationInvoices();
+    if (d1Rows !== null) {
+      return d1Rows.length > 0 ? d1Rows : memoryDonationInvoices;
+    }
+  } catch (e) {
+    console.warn("D1 fetchDonationInvoicesAdmin notice:", e);
+  }
+  return memoryDonationInvoices;
+}
+
+export async function updateDonationInvoiceStatusRecord(
+  id: string,
+  status: DonationInvoiceRecord["verification_status"],
+  verifiedBy: string,
+  adminNotes?: string
+): Promise<boolean> {
+  let dbSuccess = false;
+  try {
+    const updatedD1 = await d1UpdateDonationInvoiceStatus(id, status, verifiedBy, adminNotes);
+    if (updatedD1) dbSuccess = true;
+  } catch (e) {
+    console.warn("D1 updateDonationInvoiceStatus notice:", e);
+  }
+
+  const found = memoryDonationInvoices.find((inv) => inv.id === id);
+  if (found) {
+    found.verification_status = status;
+    found.verified_by = verifiedBy;
+    found.verified_at = status === "verified" ? new Date().toISOString() : null;
+    found.admin_notes = adminNotes || null;
     return true;
   }
   return dbSuccess;

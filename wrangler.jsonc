@@ -8,6 +8,13 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ksf-production-db",
+      "database_id": "fc74c055-ad87-4219-8e65-091ef6ccfaab"
+    }
+  ],
   "vars": {
     "GEMINI_MODEL": "gemini-flash-latest"
   }

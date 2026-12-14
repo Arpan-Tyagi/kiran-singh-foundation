@@ -5,8 +5,21 @@ import {
   createBlogPostRecord,
   createEventRecord,
   updateApplicationStatus,
+  updateDonationInvoiceStatusRecord,
 } from "@/lib/supabase";
+import { BlogPost } from "@/lib/data/foundation-data";
+import {
+  ADMIN_SESSION_COOKIE,
+  createSignedAdminToken,
+  verifySignedAdminToken,
+} from "@/lib/admin-auth";
 import { revalidatePath } from "next/cache";
+
+async function getAuthorizedAdminSession() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("ksf-admin-session")?.value;
+  return verifySignedAdminToken(token);
+}
 
 export async function createBlogPostAction(formData: {
   title: string;
@@ -15,11 +28,19 @@ export async function createBlogPostAction(formData: {
   authorName?: string;
   coverImageUrl?: string;
   isAiDrafted?: boolean;
+  category?: BlogPost["category"];
+  badge?: string;
+  readTime?: string;
+  seoTitle?: string;
+  seoDescription?: string;
 }) {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("ksf-admin-session")?.value;
+  const session = await getAuthorizedAdminSession();
   if (!session) {
     return { success: false, error: "Unauthorized" };
+  }
+
+  if (!formData.title?.trim() || !formData.contentMarkdown?.trim()) {
+    return { success: false, error: "Title and Markdown body are required." };
   }
 
   const baseSlug =
@@ -31,20 +52,28 @@ export async function createBlogPostAction(formData: {
 
   const created = await createBlogPostRecord({
     slug,
-    title: formData.title,
-    summary: formData.summary,
-    contentMarkdown: formData.contentMarkdown,
-    authorName: formData.authorName || "Foundation Directorate",
-    coverImageUrl: formData.coverImageUrl || "/images/dispatches/felid-ethology-archive.jpg",
+    title: formData.title.trim(),
+    summary: (formData.summary || formData.title).trim(),
+    contentMarkdown: formData.contentMarkdown.trim(),
+    authorName: formData.authorName?.trim() || "Foundation Directorate",
+    coverImageUrl:
+      formData.coverImageUrl?.trim() || "/images/dispatches/felid-ethology-archive.jpg",
     isAiDrafted: !!formData.isAiDrafted,
     publishedAt: new Date().toISOString(),
     isPublished: true,
+    category: formData.category || "editorial_dispatch",
+    badge: formData.badge?.trim() || undefined,
+    readTime: formData.readTime?.trim() || "4 min read",
+    seoTitle: formData.seoTitle?.trim() || undefined,
+    seoDescription: formData.seoDescription?.trim() || undefined,
   });
 
   revalidatePath("/dispatches");
   revalidatePath("/blogs");
+  revalidatePath(`/blogs/${created.slug}`);
   revalidatePath("/research");
   revalidatePath("/admin/blogs");
+  revalidatePath("/");
   return { success: true, post: created };
 }
 
@@ -56,8 +85,7 @@ export async function createEventAction(formData: {
   scheduledAt: string;
   capacity?: number;
 }) {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("ksf-admin-session")?.value;
+  const session = await getAuthorizedAdminSession();
   if (!session) {
     return { success: false, error: "Unauthorized" };
   }
@@ -69,7 +97,9 @@ export async function createEventAction(formData: {
       .replace(/^-+|-+$/g, "") || "event";
   const slug = `${baseSlug}-${Date.now().toString().slice(-4)}`;
 
-  const whatsappRsvpLink = `https://wa.me/919670970750?text=${encodeURIComponent(`RSVP for ${formData.title}`)}`;
+  const whatsappRsvpLink = `https://wa.me/919670970750?text=${encodeURIComponent(
+    `RSVP for ${formData.title}`
+  )}`;
 
   const created = await createEventRecord({
     slug,
@@ -88,15 +118,37 @@ export async function createEventAction(formData: {
   return { success: true, event: created };
 }
 
-export async function updateApplicationStatusAction(id: string, status: "pending" | "triaged" | "in_progress" | "resolved") {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("ksf-admin-session")?.value;
+export async function updateApplicationStatusAction(
+  id: string,
+  status: "pending" | "triaged" | "in_progress" | "resolved"
+) {
+  const session = await getAuthorizedAdminSession();
   if (!session) {
     return { success: false, error: "Unauthorized" };
   }
 
   const success = await updateApplicationStatus(id, status);
   revalidatePath("/admin/applications");
+  return { success };
+}
+
+export async function verifyDonationInvoiceAction(
+  id: string,
+  status: "pending_verification" | "verified" | "flagged",
+  adminNotes?: string
+) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) {
+    return { success: false, error: "Unauthorized" };
+  }
+
+  const success = await updateDonationInvoiceStatusRecord(
+    id,
+    status,
+    session.role,
+    adminNotes?.trim()
+  );
+  revalidatePath("/admin/donations");
   return { success };
 }
 
@@ -110,10 +162,11 @@ export async function authenticateDirectorateSession(
       return { success: false, error: "Invalid directorate authorization key or passphrase." };
     }
 
+    const signedToken = await createSignedAdminToken(role);
     const cookieStore = await cookies();
     cookieStore.set({
-      name: "ksf-admin-session",
-      value: role,
+      name: ADMIN_SESSION_COOKIE,
+      value: signedToken,
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
@@ -130,7 +183,7 @@ export async function signOutDirectorateSession(): Promise<{ success: boolean }>
   try {
     const cookieStore = await cookies();
     cookieStore.set({
-      name: "ksf-admin-session",
+      name: ADMIN_SESSION_COOKIE,
       value: "",
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -138,10 +191,8 @@ export async function signOutDirectorateSession(): Promise<{ success: boolean }>
       path: "/",
       maxAge: 0,
     });
-    cookieStore.delete("ksf-admin-session");
     return { success: true };
   } catch {
     return { success: false };
   }
 }
-

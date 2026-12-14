@@ -1,16 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateEditorialDraft, EditorialDraftRequest } from "@/lib/gemini";
+import { ADMIN_SESSION_COOKIE, verifySignedAdminToken } from "@/lib/admin-auth";
 
 export async function POST(req: NextRequest) {
   try {
-    const adminSession =
-      req.cookies.get("ksf-admin-session")?.value ||
+    const rawCookie = req.cookies.get("ksf-admin-session")?.value;
+    const verifiedSession = await verifySignedAdminToken(rawCookie);
+    const hasSupabaseSession = Boolean(
       req.cookies.get("sb-access-token")?.value ||
-      req.cookies.get("supabase-auth-token")?.value;
+        req.cookies.get("supabase-auth-token")?.value
+    );
 
-    if (!adminSession) {
+    if (!verifiedSession && !hasSupabaseSession) {
       return NextResponse.json(
-        { error: "Unauthorized: Administrator session required." },
+        { error: "Unauthorized: Valid signed administrator session required." },
         { status: 401 }
       );
     }

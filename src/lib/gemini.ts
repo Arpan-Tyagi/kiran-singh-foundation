@@ -188,8 +188,30 @@ export interface EditorialDraftResponse {
   summary: string;
   contentMarkdown: string;
   suggestedTags: string[];
+  category: "editorial_dispatch" | "student_research" | "scholar_monograph" | "canine_welfare" | "international_journal";
+  badge: string;
+  readTime: string;
+  seoTitle: string;
+  seoDescription: string;
+  coverImageUrl: string;
   isAiDrafted: true;
 }
+
+const VALID_DRAFT_CATEGORIES = [
+  "editorial_dispatch",
+  "student_research",
+  "scholar_monograph",
+  "canine_welfare",
+  "international_journal",
+] as const;
+
+const COVER_PRESET_MAP: Record<(typeof VALID_DRAFT_CATEGORIES)[number], string> = {
+  editorial_dispatch: "/images/dispatches/felid-ethology-archive.jpg",
+  student_research: "/images/dispatches/forty-scholars-cohort-graduation.jpg",
+  scholar_monograph: "/images/students-wing.jpg",
+  canine_welfare: "/images/dispatches/stray-dog-veterinary-triage-protocol.jpg",
+  international_journal: "/images/dispatches/forty-scholars-cohort-graduation.jpg",
+};
 
 /**
  * Editorial Assistant Pipeline:
@@ -213,8 +235,13 @@ Requirements:
 - Return output strictly as valid JSON with keys:
   "title": string (crisp, dignified headline)
   "summary": string (1-2 sentence executive summary)
-  "contentMarkdown": string (comprehensive, well-structured markdown content with subheadings)
+  "contentMarkdown": string (comprehensive, well-structured markdown content with subheadings and internal links to /wings/students, /wings/dogs, /donate, /blogs)
   "suggestedTags": array of strings (3-5 relevant keywords)
+  "category": one of "editorial_dispatch" | "student_research" | "scholar_monograph" | "canine_welfare" | "international_journal"
+  "badge": string (short pill label, e.g. "Student Research • 2026" or "Canine Welfare Dispatch")
+  "readTime": string (e.g. "4 min read")
+  "seoTitle": string (strictly <= 60 characters including " | KSF")
+  "seoDescription": string (strictly 125-155 characters with clear summary and call to action)
 `;
 
   if (client) {
@@ -256,11 +283,31 @@ Requirements:
           .replace(/```\s*$/, "")
           .trim();
         const parsed = JSON.parse(cleaned);
+        const cat = VALID_DRAFT_CATEGORIES.includes(parsed.category)
+          ? (parsed.category as EditorialDraftResponse["category"])
+          : "editorial_dispatch";
+        const titleStr = String(parsed.title || "Foundation Institutional Dispatch").trim();
+        const summaryStr = String(
+          parsed.summary || "Official field report from the Kiran Singh Foundation Directorate."
+        ).trim();
+        const rawSeoTitle = String(parsed.seoTitle || `${titleStr.slice(0, 52)} | KSF`).trim();
+        const seoTitle = rawSeoTitle.length <= 60 ? rawSeoTitle : `${rawSeoTitle.slice(0, 54).trim()} | KSF`;
+        const rawSeoDesc = String(parsed.seoDescription || summaryStr).trim();
+        const seoDescription =
+          rawSeoDesc.length >= 120 && rawSeoDesc.length <= 160
+            ? rawSeoDesc
+            : `${rawSeoDesc.slice(0, 130).trim()} — Kiran Singh Foundation, Prayagraj.`.slice(0, 158);
         return {
-          title: parsed.title || "Foundation Institutional Dispatch",
-          summary: parsed.summary || "Official field report from the Kiran Singh Foundation Directorate.",
+          title: titleStr,
+          summary: summaryStr,
           contentMarkdown: parsed.contentMarkdown || request.rawNotes,
           suggestedTags: Array.isArray(parsed.suggestedTags) ? parsed.suggestedTags : ["Foundation", "Dispatches"],
+          category: cat,
+          badge: String(parsed.badge || "Foundation Dispatch • 2026").trim(),
+          readTime: String(parsed.readTime || "4 min read").trim(),
+          seoTitle,
+          seoDescription,
+          coverImageUrl: COVER_PRESET_MAP[cat],
           isAiDrafted: true,
         };
       } catch (error: any) {
@@ -278,12 +325,32 @@ Requirements:
   // High-fidelity fallback generator if API key is not configured
   const cleanedTitle = request.rawNotes.split("\n")[0]?.replace(/^[#\-\*\s]+/, "").slice(0, 70) ||
     (request.type === "blog_post" ? "Foundation Field Dispatch" : "Upcoming Foundation Gathering");
+  const lower = request.rawNotes.toLowerCase();
+  const inferredCat: EditorialDraftResponse["category"] =
+    lower.includes("dog") || lower.includes("canine") || lower.includes("rabies")
+      ? "canine_welfare"
+      : lower.includes("student") || lower.includes("intern") || lower.includes("scholar")
+      ? "student_research"
+      : "editorial_dispatch";
+  const seoTitle = `${cleanedTitle.slice(0, 52).trim()} | KSF`;
+  const seoDescription = `Read this Kiran Singh Foundation dispatch on ${cleanedTitle.slice(0, 65).trim()} — Prayagraj Student & Canine Welfare.`.slice(0, 158);
 
   return {
     title: cleanedTitle,
     summary: `Official ${request.type.replace("_", " ")} structured by the Foundation Intelligence Copilot based on field notes.`,
-    contentMarkdown: `## Executive Overview\n\n${request.rawNotes}\n\n### Operational Alignment\n\nIn accordance with the foundational ethos of **Late Kiran Singh ji** and our motto *"Working towards Change"*, this initiative advances our dual commitments: fostering our **40 active sponsored scholars** through pro bono incubation and protecting our **34 resident canine companions** across our sanctuary zones.\n\n### Next Steps\n\nField coordinators and community partners may coordinate via our dedicated WhatsApp channel or through the emergency mutual-aid desk.`,
+    contentMarkdown: `## Executive Overview\n\n${request.rawNotes}\n\n### Operational Alignment\n\nIn accordance with the foundational ethos of **Late Kiran Singh ji** and our motto *"Working towards Change"*, this initiative advances our dual commitments: fostering our **40 active sponsored scholars** through pro bono incubation and protecting our **34 resident canine companions** across our sanctuary zones.\n\n### Explore Further\n\n- [Students Wing Roster](/wings/students)\n- [Prayagraj Dog Sanctuary](/wings/dogs)\n- [Section 80G Support Portal](/donate)`,
     suggestedTags: ["Kiran Singh Foundation", "Community Welfare", "Ethological Care"],
+    category: inferredCat,
+    badge:
+      inferredCat === "canine_welfare"
+        ? "Canine Welfare Dispatch"
+        : inferredCat === "student_research"
+        ? "Student Research Dispatch"
+        : "Institutional Dispatch",
+    readTime: "4 min read",
+    seoTitle,
+    seoDescription,
+    coverImageUrl: COVER_PRESET_MAP[inferredCat],
     isAiDrafted: true,
   };
 }

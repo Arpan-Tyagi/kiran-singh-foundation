@@ -33,8 +33,16 @@ export default function BlogsDeskClient({
   const [generatedSummary, setGeneratedSummary] = useState("");
   const [generatedContent, setGeneratedContent] = useState("");
   const [authorName, setAuthorName] = useState("Foundation Directorate");
+  const [category, setCategory] = useState<NonNullable<BlogPost["category"]>>("editorial_dispatch");
+  const [badge, setBadge] = useState("Institutional Dispatch");
+  const [readTime, setReadTime] = useState("4 min read");
+  const [coverImageUrl, setCoverImageUrl] = useState("/images/dispatches/felid-ethology-archive.jpg");
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoDescription, setSeoDescription] = useState("");
   const [isAiDrafted, setIsAiDrafted] = useState(false);
   const [draftError, setDraftError] = useState<string | null>(null);
+  const [publishError, setPublishError] = useState<string | null>(null);
+  const [publishedLiveSlug, setPublishedLiveSlug] = useState<string | null>(null);
 
   const handleGenerateDraft = async () => {
     if (!rawNotes.trim()) return;
@@ -54,9 +62,15 @@ export default function BlogsDeskClient({
 
       if (res.ok) {
         const data = await res.json();
-        setGeneratedTitle(data.title);
-        setGeneratedSummary(data.summary);
-        setGeneratedContent(data.contentMarkdown);
+        setGeneratedTitle(data.title || "");
+        setGeneratedSummary(data.summary || "");
+        setGeneratedContent(data.contentMarkdown || "");
+        if (data.category) setCategory(data.category);
+        if (data.badge) setBadge(data.badge);
+        if (data.readTime) setReadTime(data.readTime);
+        if (data.coverImageUrl) setCoverImageUrl(data.coverImageUrl);
+        if (data.seoTitle) setSeoTitle(data.seoTitle);
+        if (data.seoDescription) setSeoDescription(data.seoDescription);
         setIsAiDrafted(true);
       } else {
         const errData = await res.json().catch(() => ({}));
@@ -75,26 +89,39 @@ export default function BlogsDeskClient({
     if (!generatedTitle || !generatedContent) return;
 
     setIsSubmitting(true);
+    setPublishError(null);
     try {
       const result = await createBlogPostAction({
         title: generatedTitle,
         summary: generatedSummary,
         contentMarkdown: generatedContent,
         authorName,
+        coverImageUrl,
         isAiDrafted,
+        category,
+        badge,
+        readTime,
+        seoTitle,
+        seoDescription,
       });
 
       if (result.success && result.post) {
         setBlogs([result.post, ...blogs]);
+        setPublishedLiveSlug(result.post.slug);
         setIsModalOpen(false);
         setRawNotes("");
         setGeneratedTitle("");
         setGeneratedSummary("");
         setGeneratedContent("");
+        setSeoTitle("");
+        setSeoDescription("");
         setIsAiDrafted(false);
+      } else {
+        setPublishError(result.error || "Failed to publish blog post.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      setPublishError(err?.message || "Unexpected error while publishing.");
     } finally {
       setIsSubmitting(false);
     }
@@ -118,9 +145,27 @@ export default function BlogsDeskClient({
           className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-lion-gold hover:bg-lion-gold-light text-white font-sans font-semibold text-xs transition-all shadow-md"
         >
           <Sparkles className="w-4 h-4" />
-          <span>New Dispatch with Gemini 2.5 Flash</span>
+          <span>New Blog / Auto-Fill with Gemini</span>
         </button>
       </div>
+
+      {publishedLiveSlug && (
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-botanical-emerald">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>Blog published to Cloudflare D1 &amp; live on the website!</span>
+          </div>
+          <a
+            href={`/blogs/${publishedLiveSlug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-bold underline"
+          >
+            <span>View Live Post</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      )}
 
       {/* Blogs List */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -252,52 +297,172 @@ export default function BlogsDeskClient({
               )}
             </div>
 
-            {/* Generated Draft Review & Refinement */}
-            {generatedTitle && (
-              <form onSubmit={handlePublish} className="pt-4 border-t border-border space-y-4">
-                <div className="flex items-center space-x-2 text-botanical-emerald text-xs font-mono font-medium">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Draft Generated Successfully</span>
+            {/* Generated Draft Review & Refinement (or Manual Entry) */}
+            <form onSubmit={handlePublish} className="pt-4 border-t border-border space-y-4">
+                {generatedTitle && isAiDrafted && (
+                  <div className="flex items-center space-x-2 text-botanical-emerald text-xs font-mono font-medium">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>All Required Sections Auto-Filled by Gemini</span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                      Category *
+                    </label>
+                    <select
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value as NonNullable<BlogPost["category"]>)}
+                      className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    >
+                      <option value="editorial_dispatch">Editorial Dispatch</option>
+                      <option value="student_research">Student Research</option>
+                      <option value="scholar_monograph">Scholar Monograph</option>
+                      <option value="canine_welfare">Canine Welfare</option>
+                      <option value="international_journal">International Journal</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                      Author / Directorate *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={authorName}
+                      onChange={(e) => setAuthorName(e.target.value)}
+                      className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    />
+                  </div>
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
-                    Headline
+                    Headline *
                   </label>
                   <input
                     type="text"
                     required
                     value={generatedTitle}
                     onChange={(e) => setGeneratedTitle(e.target.value)}
+                    placeholder="Enter headline or click Transform above to auto-fill"
                     className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
-                    Executive Summary
+                    Executive Summary *
                   </label>
                   <input
                     type="text"
                     required
                     value={generatedSummary}
                     onChange={(e) => setGeneratedSummary(e.target.value)}
+                    placeholder="Concise 1-2 sentence summary for cards"
                     className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
                   />
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                      Badge Pill
+                    </label>
+                    <input
+                      type="text"
+                      value={badge}
+                      onChange={(e) => setBadge(e.target.value)}
+                      className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                      Read Time
+                    </label>
+                    <input
+                      type="text"
+                      value={readTime}
+                      onChange={(e) => setReadTime(e.target.value)}
+                      className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
-                    Formatted Markdown Content
+                    Cover Image (Preset or Custom URL)
+                  </label>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <select
+                      value={coverImageUrl}
+                      onChange={(e) => setCoverImageUrl(e.target.value)}
+                      className="bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    >
+                      <option value="/images/dispatches/felid-ethology-archive.jpg">Ethology Archive</option>
+                      <option value="/images/dispatches/forty-scholars-cohort-graduation.jpg">40 Scholars Cohort</option>
+                      <option value="/images/dispatches/stray-dog-veterinary-triage-protocol.jpg">Canine Triage Protocol</option>
+                      <option value="/images/dispatches/village-development-community-aid.jpg">Village &amp; Community Aid</option>
+                      <option value="/images/students-wing.jpg">Students Wing</option>
+                      <option value="/images/dogs-wing.jpg">Dogs Wing Sanctuary</option>
+                    </select>
+                    <input
+                      type="text"
+                      value={coverImageUrl}
+                      onChange={(e) => setCoverImageUrl(e.target.value)}
+                      className="flex-1 bg-porcelain border border-border rounded-xl px-3 py-2 text-xs font-mono text-obsidian focus:bg-white focus:border-lion-gold"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                      SEO Title ({seoTitle.length}/60)
+                    </label>
+                    <input
+                      type="text"
+                      value={seoTitle}
+                      onChange={(e) => setSeoTitle(e.target.value)}
+                      placeholder="Auto-filled ≤60 char SERP title"
+                      className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                      SEO Description ({seoDescription.length}/160)
+                    </label>
+                    <input
+                      type="text"
+                      value={seoDescription}
+                      onChange={(e) => setSeoDescription(e.target.value)}
+                      placeholder="Auto-filled 120–160 char meta description"
+                      className="w-full bg-porcelain border border-border rounded-xl px-3 py-2 text-xs text-obsidian focus:bg-white focus:border-lion-gold"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono uppercase text-slate-muted mb-1 font-medium">
+                    Formatted Markdown Content *
                   </label>
                   <textarea
                     rows={8}
                     required
                     value={generatedContent}
                     onChange={(e) => setGeneratedContent(e.target.value)}
+                    placeholder="Write or auto-fill Markdown article body..."
                     className="w-full bg-porcelain border border-border rounded-xl p-3 text-xs text-obsidian font-mono focus:bg-white focus:border-lion-gold"
                   />
                 </div>
+
+                {publishError && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-crimson-alert text-xs font-mono">
+                    {publishError}
+                  </div>
+                )}
 
                 <div className="flex items-center justify-end space-x-3 pt-2">
                   <button
@@ -309,15 +474,14 @@ export default function BlogsDeskClient({
                   </button>
                   <button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !generatedTitle.trim() || !generatedContent.trim()}
                     className="px-6 py-2.5 rounded-full bg-botanical-emerald hover:bg-emerald-800 text-white font-sans font-semibold text-xs flex items-center space-x-2 shadow-md disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{isSubmitting ? "Publishing..." : "Publish Dispatch to Registry"}</span>
+                    <span>{isSubmitting ? "Publishing Live..." : "Publish Live to Website"}</span>
                   </button>
                 </div>
               </form>
-            )}
           </div>
         </div>
       )}

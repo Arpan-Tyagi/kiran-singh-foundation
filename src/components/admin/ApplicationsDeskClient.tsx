@@ -9,6 +9,10 @@ import {
   Clock,
   Filter,
   ArrowUpRight,
+  Search,
+  GraduationCap,
+  HeartPulse,
+  Users,
 } from "lucide-react";
 import { updateApplicationStatusAction } from "@/actions/admin";
 import { SupportApplication } from "@/lib/supabase";
@@ -20,22 +24,40 @@ export default function ApplicationsDeskClient({
   initialApplications: SupportApplication[];
 }) {
   const [applications, setApplications] = useState<SupportApplication[]>(initialApplications);
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [priorityFilter, setPriorityFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const filtered = applications.filter((app) => {
+    const matchesCategory =
+      categoryFilter === "all" || app.category === categoryFilter;
     const matchesPriority =
       priorityFilter === "all" || app.priority === priorityFilter;
     const matchesStatus =
       statusFilter === "all" || app.status === statusFilter;
-    return matchesPriority && matchesStatus;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      app.applicant_name.toLowerCase().includes(q) ||
+      app.contact_phone.toLowerCase().includes(q) ||
+      app.subject.toLowerCase().includes(q) ||
+      app.message_details.toLowerCase().includes(q) ||
+      (app.location_data || "").toLowerCase().includes(q);
+    return matchesCategory && matchesPriority && matchesStatus && matchesSearch;
   });
 
   const handleStatusChange = async (
     id: string,
     newStatus: SupportApplication["status"]
   ) => {
-    await updateApplicationStatusAction(id, newStatus);
+    setActionError(null);
+    const res = await updateApplicationStatusAction(id, newStatus);
+    if (!res.success) {
+      setActionError("Authorization failed or could not update request status.");
+      return;
+    }
     setApplications((prev) =>
       prev.map((app) => (app.id === id ? { ...app, status: newStatus } : app))
     );
@@ -78,6 +100,78 @@ export default function ApplicationsDeskClient({
           ))}
         </div>
       </div>
+
+      {/* Category Tabs + Status Filter + Search */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: "all", label: `All Requests (${applications.length})`, icon: Filter },
+            {
+              id: "student_application",
+              label: `Student Internships (${applications.filter((a) => a.category === "student_application").length})`,
+              icon: GraduationCap,
+            },
+            {
+              id: "emergency_distress",
+              label: `Dog Emergencies (${applications.filter((a) => a.category === "emergency_distress").length})`,
+              icon: HeartPulse,
+            },
+            {
+              id: "volunteer_onboarding",
+              label: `Volunteers & General (${applications.filter((a) => a.category === "volunteer_onboarding").length})`,
+              icon: Users,
+            },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setCategoryFilter(tab.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-mono flex items-center gap-1.5 border transition-all ${
+                  categoryFilter === tab.id
+                    ? "bg-obsidian text-white border-obsidian font-semibold shadow-sm"
+                    : "bg-white border-border text-slate-muted hover:text-obsidian"
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Filter by status"
+            className="px-3 py-2 rounded-xl bg-white border border-border text-xs font-mono text-obsidian focus:outline-none focus:border-lion-gold"
+          >
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="triaged">Triaged</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+          </select>
+
+          <div className="relative w-full sm:w-64">
+            <Search className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search name, phone, location..."
+              className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-border text-xs font-mono focus:outline-none focus:border-lion-gold"
+            />
+          </div>
+        </div>
+      </div>
+
+      {actionError && (
+        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-mono text-crimson-alert">
+          {actionError}
+        </div>
+      )}
 
       {/* Applications Cards Grid */}
       <div className="space-y-4">

@@ -1,6 +1,6 @@
 "use server";
 
-import { submitSupportApplication } from "@/lib/supabase";
+import { createDonationInvoiceRecord, submitSupportApplication } from "@/lib/supabase";
 
 export interface Donation80GInput {
   donorName: string;
@@ -173,7 +173,25 @@ export async function submitDonation80GAction(
     const randomSerial = Math.floor(100000 + Math.random() * 900000);
     const receiptNumber = `KSF/80G/${fyStart}-${fyEnd.toString().slice(-2)}/${randomSerial}`;
 
-    // Store record in support intake system for audit tracking
+    // Persist dedicated 80G invoice record in Cloudflare D1 (+ support intake audit trail)
+    try {
+      await createDonationInvoiceRecord({
+        receipt_number: receiptNumber,
+        donor_name: data.donorName.trim(),
+        donor_pan: panClean,
+        donor_email: data.donorEmail.trim(),
+        donor_phone: phoneClean,
+        donor_address: data.donorAddress.trim(),
+        amount: data.amount,
+        transaction_id: data.transactionId.trim(),
+        wing_preference: data.wingPreference || "General Operational Endowment",
+        financial_year: financialYear,
+        donation_date: dateFormatted,
+      });
+    } catch (invErr) {
+      console.warn("Non-blocking 80G invoice persistence notice:", invErr);
+    }
+
     try {
       await submitSupportApplication({
         applicant_name: data.donorName.trim(),

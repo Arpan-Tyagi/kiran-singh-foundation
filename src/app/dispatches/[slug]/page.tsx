@@ -13,6 +13,9 @@ interface Props {
   }>;
 }
 
+export const dynamicParams = true;
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   const posts = await fetchBlogPosts();
   return posts.map((p) => ({ slug: p.slug }));

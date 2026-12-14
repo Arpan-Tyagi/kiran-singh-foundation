@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   ArrowUpRight,
   LogOut,
+  ReceiptIndianRupee,
 } from "lucide-react";
 import { signOutDirectorateSession } from "@/actions/admin";
 
@@ -35,6 +36,7 @@ export default function AdminLayout({
     { label: "Dispatches & AI Drafting", href: "/admin/blogs", icon: FileEdit },
     { label: "Events Manager", href: "/admin/events", icon: Calendar },
     { label: "Triage Desk", href: "/admin/applications", icon: AlertCircle },
+    { label: "80G Invoices", href: "/admin/donations", icon: ReceiptIndianRupee },
     { label: "40 Scholars", href: "/admin/students", icon: GraduationCap },
     { label: "34 Canines", href: "/admin/dogs", icon: Heart },
   ];
