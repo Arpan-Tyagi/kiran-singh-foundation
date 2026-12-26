@@ -144,6 +144,21 @@ test("Blogs & Research Papers Hub Architecture Verification", async (t) => {
       fs.existsSync(path.resolve(root, "public/docs/monographs/the-greats-do-things-when-they-dont-always-want-to.pdf")),
       "Shubhangi Singh self-discipline monograph PDF must exist on disk."
     );
+    for (const slug of [
+      "the-art-of-keeping-promises",
+      "defeat-comes-only-to-those-who-stop-fighting-circumstances",
+      "keeping-things-running-smoothly-in-harmony",
+      "wakt-sabka-aata-hai-rohit-sharma-comeback",
+      "between-rationality-and-humanity-emotional-involvement",
+      "its-okay-to-start-again-even-after-failing",
+      "deepinder-goyal-temple-wearable-consumer-wellness",
+    ]) {
+      assert.ok(content.includes(slug), `Monograph slug ${slug} must be present.`);
+      assert.ok(
+        fs.existsSync(path.resolve(root, `public/docs/monographs/${slug}.pdf`)),
+        `Monograph PDF ${slug}.pdf must exist on disk.`
+      );
+    }
     assert.ok(
       content.includes("https://epaper.amarujala.com/allahabad-city/2026-11-27/01.html?format=img&ed_code=allahabad-city"),
       "Amar Ujala official ePaper URL must be linked."

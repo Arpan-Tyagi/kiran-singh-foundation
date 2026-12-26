@@ -2502,4 +2502,364 @@ What appears to outsiders as effortless skill is almost always the compound resu
 - **Companion KSF Scholarship:** Read [The Power of Consistency: Can It Overpower Talent?](/blogs/the-power-of-consistency-can-it-overpower-talent) and [The Eyes Only See What the Mind Is Prepared to Comprehend](/blogs/eyes-only-see-what-mind-is-prepared-to-comprehend).
 - **KSF Student Welfare Wing:** Meet Ms. Shubhangi Singh and her peers on the [Students Wing Roster](/wings/students), browse the [Winter Internship Dossier](/events/upcoming-winter-internship-program-2026-27), explore all [KSF Research & Blogs](/blogs), or support student mentorship via our [Section 80G Donate Portal](/donate).`,
   },
+  {
+    id: "blog-art-of-keeping-promises-2026",
+    slug: "the-art-of-keeping-promises",
+    title: "The Art of Keeping Promises: Trust Built Through Action",
+    summary:
+      "5-page student monograph by Ananya Arora (KSF Team 2) on self-promises, why commitments break, Lord Ram's 14-year exile, and intentional trust.",
+    authorName: "Ms. Ananya Arora (Team 2 Scholar, Kiran Singh Foundation)",
+    coverImageUrl:
+      "/images/publications/monographs/the-art-of-keeping-promises.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "student_research",
+    badge: "Student Research Monograph • Ethics & Trust",
+    readTime: "4 min read",
+    documentRef: "KSF-STU-2026-PROMISES",
+    pdfDownloadUrl: "/docs/monographs/the-art-of-keeping-promises.pdf",
+    seoTitle: "The Art of Keeping Promises & Building Trust | KSF",
+    seoDescription:
+      "Read Ananya Arora's 5-page KSF monograph on keeping promises to ourselves, why commitments break, and lessons from Lord Ram's exile.",
+    contentMarkdown: `> **Student Research Monograph (5 Pages)**
+> **Author:** Ms. Ananya Arora (Team 2 Scholar, Kiran Singh Foundation)
+
+---
+
+## 1. Keeping Promises to Ourselves First
+
+*"A promise is not just words — it is trust, kept with action."* Before making commitments to others, we must learn to honor the promises we make to ourselves. Fulfilling small daily commitments builds self-discipline, self-confidence, and internal trust.
+
+---
+
+## 2. Why Promises Break
+
+Commitments usually falter for three reasons:
+1. **Fear of responsibility** once the effort required becomes clear.
+2. **Changing circumstances** that test unprepared plans.
+3. **Unrealistic commitments** made simply to please someone or avoid an awkward moment.
+
+---
+
+## 3. Easy to Speak, Hard to Stand By — Lessons from Lord Ram
+
+Relationships thrive on consistency between word and action. In the **Ramayana**, **Lord Ram** accepted fourteen years of exile to honor King Dasharatha's word to Queen Kaikeyi—demonstrating that true character stands by a promise even at deep personal cost.
+
+---
+
+## 4. Small Promises, Big Trust
+
+As the Hindi proverb affirms, *"Boond boond se banta hai sagar"*—drop by drop, an ocean is formed. Thinking carefully before committing, staying realistic, and following through with honest effort turns brief words into lasting credibility.
+
+### Explore Further
+- **Download Original 5-Page PDF:** [Download The Art of Keeping Promises PDF](/docs/monographs/the-art-of-keeping-promises.pdf)
+- **Companion Ethics Monographs:** Read [Keeping Things Running Smoothly in Harmony](/blogs/keeping-things-running-smoothly-in-harmony) and [The Greats Do Things When They Don't Always Want To](/blogs/the-greats-do-things-when-they-dont-always-want-to).
+- **KSF Student Welfare Wing:** Meet our 40 scholars on the [Students Wing Roster](/wings/students), browse [KSF Blogs & Research](/blogs), or support student mentorship on our [Section 80G Donate Portal](/donate).`,
+  },
+  {
+    id: "blog-defeat-fighting-circumstances-2026",
+    slug: "defeat-comes-only-to-those-who-stop-fighting-circumstances",
+    title: "Defeat Comes Only to Those Who Stop Fighting Circumstances",
+    summary:
+      "KSF reflection on courage, resilience, and perseverance—examining how students overcome academic setbacks and how patients endure adversity.",
+    authorName: "Kiran Singh Foundation (Student Welfare Wing)",
+    coverImageUrl:
+      "/images/publications/monographs/defeat-comes-only-to-those-who-stop-fighting-circumstances.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "scholar_monograph",
+    badge: "Resilience & Perseverance • 2026",
+    readTime: "3 min read",
+    documentRef: "KSF-MONO-2026-PERSEVERANCE",
+    pdfDownloadUrl:
+      "/docs/monographs/defeat-comes-only-to-those-who-stop-fighting-circumstances.pdf",
+    seoTitle: "Defeat Comes Only When You Stop Fighting | KSF",
+    seoDescription:
+      "KSF monograph on resilience, overcoming student exam failure, and displaying courage through adversity. Read the full 2-page reflection.",
+    contentMarkdown: `> **Institutional Reflection (2 Pages)**
+> **Theme:** Perseverance • Courage • Hope
+
+---
+
+## 1. Circumstances Do Not Decide Our Fate
+
+Life brings both joys and setbacks, financial strain, and unexpected trials. What separates people is not how many difficulties they face, but how they respond. Failure occurs not when we fall, but when we **stop trying to improve**.
+
+---
+
+## 2. Student Life & Academic Setbacks
+
+Every student encounters moments when exam marks fall short of effort due to pressure, self-doubt, or fear of competition. Yet a single examination cannot measure human intelligence or future potential. Identifying mistakes, refining preparation, and trying again turns temporary setbacks into durable growth.
+
+---
+
+## 3. Courage Under Severe Trials
+
+Even in life-altering medical battles such as cancer—where patients and families face uncertainty, hospital visits, and physical exhaustion—quiet daily courage proves that external hardship cannot extinguish hope. Life rewards those who refuse to stay defeated.
+
+### Explore Further
+- **Download Original 2-Page PDF:** [Download Perseverance & Courage PDF](/docs/monographs/defeat-comes-only-to-those-who-stop-fighting-circumstances.pdf)
+- **Companion Resilience Studies:** Read [It's Okay to Start Again, Even After Failing](/blogs/its-okay-to-start-again-even-after-failing) and [Wakt Sabka Aata Hai: Rohit Sharma Comeback Study](/blogs/wakt-sabka-aata-hai-rohit-sharma-comeback).
+- **KSF Community:** Explore the [Students Wing Roster](/wings/students), [Winter Internship Dossier](/events/upcoming-winter-internship-program-2026-27), [KSF Blogs & Research](/blogs), and [Section 80G Donate Portal](/donate).`,
+  },
+  {
+    id: "blog-keeping-things-in-harmony-swarnima-2026",
+    slug: "keeping-things-running-smoothly-in-harmony",
+    title: "Keeping Things Running Smoothly in Harmony Is a Task",
+    summary:
+      "4-page student monograph by Swarnima Singh (KSF Team 2) on emotional maturity, honest communication, anti-ghosting, and daily consistency.",
+    authorName: "Ms. Swarnima Singh (Team 2 Scholar, Kiran Singh Foundation)",
+    coverImageUrl:
+      "/images/publications/monographs/keeping-things-running-smoothly-in-harmony.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "student_research",
+    badge: "Student Research Monograph • Harmony & Communication",
+    readTime: "4 min read",
+    documentRef: "KSF-STU-2026-HARMONY",
+    pdfDownloadUrl:
+      "/docs/monographs/keeping-things-running-smoothly-in-harmony.pdf",
+    seoTitle: "Keeping Things Running in Harmony | Swarnima Singh",
+    seoDescription:
+      "Read Swarnima Singh's 4-page KSF monograph on emotional maturity, honest 1-on-1 communication, conflict resolution, and consistency.",
+    contentMarkdown: `> **Student Research Monograph (4 Pages)**
+> **Author:** Ms. Swarnima Singh (Team 2 Scholar, Kiran Singh Foundation)
+
+---
+
+## 1. Harmony Demands Consistent Effort & Presence
+
+Harmony at work, in friendships, and in family life is not automatic—it requires emotional maturity, availability, and genuine effort. Trends like ghosting or hiding behind curated distance complicate trust; real one-on-one conversation and sincerity remain irreplaceable.
+
+---
+
+## 2. Handling Disagreements with Maturity
+
+True harmony does not mean the absence of disagreements; it means handling differences with respect. As George R.R. Martin wrote, *"Different roads sometimes lead to the same castle."* Addressing issues openly—rather than suppressing them—preserves teamwork and mutual respect.
+
+---
+
+## 3. Consistency & Promises to Keep
+
+Prioritizing family and sustained daily effort outweighs occasional grand gestures. Echoing Robert Frost—*"But I have promises to keep, And miles to go before I sleep"*—maintaining harmony requires showing up every day with accountability.
+
+### Explore Further
+- **Download Original 4-Page PDF:** [Download Harmony & Communication PDF](/docs/monographs/keeping-things-running-smoothly-in-harmony.pdf)
+- **Companion Monographs:** Read [The Art of Keeping Promises](/blogs/the-art-of-keeping-promises) and [Between Rationality and Humanity](/blogs/between-rationality-and-humanity-emotional-involvement).
+- **KSF Student Welfare Wing:** Meet Swarnima Singh on the [Students Wing Roster](/wings/students), browse [KSF Blogs & Research](/blogs), or support youth leadership on our [Section 80G Donate Portal](/donate).`,
+  },
+  {
+    id: "blog-wakt-sabka-aata-hai-rohit-sharma-2026",
+    slug: "wakt-sabka-aata-hai-rohit-sharma-comeback",
+    title: "Wakt Sabka Aata Hai: Rohit Sharma's 2026 Comeback Study",
+    summary:
+      "4-page case study by Ms. Aasheersha Tiwari (under Ms. Prateeksha Pandey) on Rohit Sharma's 2026 setbacks, Sri Lanka ODI centuries, and self-belief.",
+    authorName:
+      "Ms. Aasheersha Tiwari (Lead: Ms. Prateeksha Pandey • KSF Team 3)",
+    coverImageUrl:
+      "/images/publications/monographs/wakt-sabka-aata-hai-rohit-sharma-comeback.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "student_research",
+    badge: "Leadership & Comeback Case Study • 2026",
+    readTime: "4 min read",
+    documentRef: "KSF-STU-2026-ROHIT-COMEBACK",
+    pdfDownloadUrl:
+      "/docs/monographs/wakt-sabka-aata-hai-rohit-sharma-comeback.pdf",
+    seoTitle: "Rohit Sharma 2026 Comeback & Self-Belief Study | KSF",
+    seoDescription:
+      "KSF case study by Aasheersha Tiwari & Prateeksha Pandey on Rohit Sharma's 2026 setbacks, Sri Lanka ODI centuries, and resilient leadership.",
+    contentMarkdown: `> **Student Leadership Case Study (4 Pages)**
+> **Submitted by:** Ms. Aasheersha Tiwari | **Under the Leadership of:** Ms. Prateeksha Pandey (HSM, KSF)
+
+---
+
+## Abstract
+
+Setbacks and failures carry as much value as victories because they force honest self-analysis and preparation. This case study examines **Rohit Gurunath Sharma**'s journey from losing the ODI captaincy in October 2025 and enduring a lean New Zealand tour (November 2026) to answering critics with back-to-back ODI centuries against Sri Lanka in December 2026.
+
+---
+
+## 1. Career Milestones & Leadership Legacy
+
+- Transitioned from off-spinner to India's premier opener in 2013; recorded three ODI double centuries (2013, 2014, 2017) and a record five centuries in the 2019 World Cup (648 runs).
+- Captained Mumbai Indians to five IPL titles and led India to the **2024 T20 World Cup** and **2025 ICC Champions Trophy** titles.
+
+---
+
+## 2. Setbacks & the December 2026 Sri Lanka Comeback
+
+Following captaincy transition to Shubman Gill and a tough November 2026 New Zealand series (30 runs in 4 innings), Rohit Sharma responded on **13 December (116 runs)** and **16 December 2026 (179 runs)** against Sri Lanka, becoming the fourth Indian to cross **21,000 international runs**.
+
+---
+
+## 3. Conclusion
+
+*"मन के हारे हार है, मन के जीते जीत"*—victory begins in mental conviction paired with smart, relentless preparation toward World Cup 2027.
+
+### Explore Further
+- **Download Original 4-Page PDF:** [Download Rohit Sharma Case Study PDF](/docs/monographs/wakt-sabka-aata-hai-rohit-sharma-comeback.pdf)
+- **Companion Sports Leadership Study:** Read [Fiery Gautam Gambhir Press Conference Leadership Case Study](/blogs/fiery-gautam-gambhir-press-conference-leadership-resilience-case-study) and [Sacrifices Are Directly Proportional to Success](/blogs/sacrifices-are-directly-proportional-to-success-case-studies).
+- **KSF Student Welfare Wing:** Meet Ms. Prateeksha Pandey and her scholars on the [Students Wing Roster](/wings/students), browse [KSF Blogs & Research](/blogs), or visit our [Section 80G Donate Portal](/donate).`,
+  },
+  {
+    id: "blog-rationality-and-humanity-heramb-2026",
+    slug: "between-rationality-and-humanity-emotional-involvement",
+    title:
+      "Between Rationality and Humanity: Emotional Involvement in Professional Life",
+    summary:
+      "2-page study by Heramb Mishra (KSF Team 1) on balancing rational judgment with human decency, staying goal-oriented, and workplace boundaries.",
+    authorName: "Mr. Heramb Mishra (Team 1 Scholar, Kiran Singh Foundation)",
+    coverImageUrl:
+      "/images/publications/monographs/between-rationality-and-humanity-emotional-involvement.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "student_research",
+    badge: "Student Research Monograph • Professional Ethics",
+    readTime: "3 min read",
+    documentRef: "KSF-STU-2026-RATIONALITY",
+    pdfDownloadUrl:
+      "/docs/monographs/between-rationality-and-humanity-emotional-involvement.pdf",
+    seoTitle: "Rationality vs. Humanity at Work | Heramb Mishra KSF",
+    seoDescription:
+      "Read Heramb Mishra's KSF monograph on balancing rational decision-making with human decency, emotional boundaries, and workplace focus.",
+    contentMarkdown: `> **Student Research Monograph (2 Pages)**
+> **Author:** Mr. Heramb Mishra (Team 1 Scholar, Kiran Singh Foundation)
+
+---
+
+## Abstract & Core Argument
+
+Emotional involvement in professional life is justifiable only when it sharpens judgment, builds trust, and supports empathy—never when it compromises fairness or personal boundaries. Striking the balance between a **rational mind** and **basic human decency** protects both output and character.
+
+---
+
+## 1. Goal-Oriented Focus Over Workplace Drama
+
+Allowing emotional swings or office friction to cloud judgment undermines execution. Delivering assigned responsibilities with quiet integrity, letting go of grudges, and maintaining inner resilience keep professionals focused on meaningful goals.
+
+---
+
+## 2. Steady Respect & Clear Boundaries
+
+In a fast-paced environment, expecting constant emotional validation from peers is unrealistic. Treating everyone with decency while keeping emotional stability under self-control—echoing *"कायर भोगे दुख सदा, वीर भोग्या वसुंधरा"*—enables decisive, fair leadership.
+
+### Explore Further
+- **Download Original 2-Page PDF:** [Download Rationality & Humanity PDF](/docs/monographs/between-rationality-and-humanity-emotional-involvement.pdf)
+- **Companion Monographs:** Read [Not Every Battle Is Worth Fighting](/blogs/not-every-battle-is-worth-fighting-strategic-conflict-selection) and [Don't Speak When You're Angry](/blogs/dont-speak-when-angry-emotional-regulation-luvleen-stuti).
+- **KSF Student Welfare Wing:** Meet Heramb Mishra on the [Students Wing Roster](/wings/students), browse [KSF Blogs & Research](/blogs), or support student mentorship on our [Section 80G Donate Portal](/donate).`,
+  },
+  {
+    id: "blog-okay-to-start-again-anwesha-2026",
+    slug: "its-okay-to-start-again-even-after-failing",
+    title: "It's Okay to Start Again, Even After Failing",
+    summary:
+      "10-page monograph by Anwesha Sinha (KSF Team 2) introducing the S.T.A.R.T. framework, comeback case studies (Kalam, Rowling, Dyson), and NIH cites.",
+    authorName: "Ms. Anwesha Sinha (Team 2 Scholar, Kiran Singh Foundation)",
+    coverImageUrl:
+      "/images/publications/monographs/its-okay-to-start-again-even-after-failing.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "scholar_monograph",
+    badge: "Student Research Monograph • S.T.A.R.T. Framework",
+    readTime: "6 min read",
+    documentRef: "KSF-STU-2026-START-AGAIN",
+    pdfDownloadUrl:
+      "/docs/monographs/its-okay-to-start-again-even-after-failing.pdf",
+    seoTitle: "It's Okay to Start Again After Failing | Anwesha Sinha",
+    seoDescription:
+      "Explore Anwesha Sinha's 10-page KSF monograph featuring the S.T.A.R.T. framework, Dr. A.P.J. Abdul Kalam, J.K. Rowling, and NIH research.",
+    contentMarkdown: `> **Student Research Monograph (10 Pages)**
+> **Author:** Ms. Anwesha Sinha (Team 2 Scholar, Kiran Singh Foundation)
+
+---
+
+## 1. Reframing Failure as Feedback
+
+Failure does not mean the end of the race—it reveals what did not work so we can build patience, identify blind spots, and refine our strategy. Separating self-worth from temporary outcomes helps break the cycle of shame and comparison.
+
+---
+
+## 2. The S.T.A.R.T. Framework for Beginning Again
+
+1. **S — Stop and Breathe:** Acknowledge emotions before deciding the next move.
+2. **T — Trace the Lesson:** Convert every mistake into one concrete adjustment.
+3. **A — Aim Small:** Break large goals into manageable steps so small wins rebuild confidence.
+4. **R — Reach Out:** Seek guidance from trusted mentors—asking for support is strength.
+5. **T — Take the Step:** Act today with consistency rather than waiting for perfection.
+
+---
+
+## 3. Turning Setbacks into Comebacks
+
+- **J.K. Rowling** persisted through multiple publisher rejections before *Harry Potter* was accepted.
+- **James Dyson** engineered thousands of failed prototypes before perfecting his bagless vacuum.
+- **Dr. A.P.J. Abdul Kalam** missed becoming a fighter pilot and went on to become India's foremost aerospace scientist and President.
+
+### References Cited
+1. PubMed 22645164 — National Library of Medicine.
+2. PubMed Central PMC8299535 — National Library of Medicine.
+3. PubMed Central PMC6786290 — National Library of Medicine.
+
+### Explore Further
+- **Download Original 10-Page PDF:** [Download Start Again Monograph PDF](/docs/monographs/its-okay-to-start-again-even-after-failing.pdf)
+- **Companion Resilience Monographs:** Read [Defeat Comes Only to Those Who Stop Fighting Circumstances](/blogs/defeat-comes-only-to-those-who-stop-fighting-circumstances) and [The Power of Consistency](/blogs/the-power-of-consistency-can-it-overpower-talent).
+- **KSF Student Welfare Wing:** Meet Anwesha Sinha on the [Students Wing Roster](/wings/students), browse [KSF Blogs & Research](/blogs), or visit our [Section 80G Donate Portal](/donate).`,
+  },
+  {
+    id: "blog-deepinder-goyal-temple-wearable-yashi-2026",
+    slug: "deepinder-goyal-temple-wearable-consumer-wellness",
+    title: "Deepinder Goyal's Temple Wearable Device: A Consumer Wellness Study",
+    summary:
+      "3-page neurotech study by Ms. Yashi Singh (MPVM School, Prayagraj; Team 4) on Temple's cerebral blood-flow & Entropy sensing and Indian R&D.",
+    authorName:
+      "Ms. Yashi Singh (Class XI, MPVM School, Prayagraj • Team 4)",
+    coverImageUrl:
+      "/images/publications/monographs/deepinder-goyal-temple-wearable-consumer-wellness.jpg",
+    isAiDrafted: false,
+    publishedAt: "2026-12-27",
+    isPublished: true,
+    category: "student_research",
+    badge: "Student Tech Research • Neurotech & Wellness",
+    readTime: "4 min read",
+    documentRef: "KSF-STU-2026-TEMPLE-WEARABLE",
+    pdfDownloadUrl:
+      "/docs/monographs/deepinder-goyal-temple-wearable-consumer-wellness.pdf",
+    seoTitle: "Deepinder Goyal's Temple Wearable Study | Yashi Singh",
+    seoDescription:
+      "Student research by Ms. Yashi Singh (MPVM School, Prayagraj) analyzing Temple's cerebral blood-flow wearable, Entropy biomarker, and Indian neurotech.",
+    contentMarkdown: `> **Student Technology Research Paper (3 Pages)**
+> **Author:** Ms. Yashi Singh (Class XI, Humanities Stream, MPVM School, Prayagraj; Team 4, Kiran Singh Foundation)
+
+---
+
+## 1. Introduction: The Temple Wearable Redesign
+
+On **August 21, 2026**, Deepinder Goyal (founder of Zomato / Eternal) unveiled a redesigned, sub-half-volume version of **Temple**—a forehead-mounted brain- and health-monitoring wearable targeted for limited pre-orders around ₹80,000.
+
+---
+
+## 2. What Temple Measures & How It Differs
+
+Unlike wrist wearables that infer stress indirectly from heart-rate variability, Temple attaches to hair-free skin on the side of the forehead to track **cerebral blood flow** and oxygenation via optical sensing alongside a proposed metabolic biomarker called **"Entropy"**—aiming to surface real-time fatigue, concentration, cognitive recovery, and sleep quality.
+
+The core engineering challenge lies in maintaining stable optical skin contact and filtering motion artefacts so lab-grade calibration holds up at consumer scale.
+
+---
+
+## 3. Why It Matters for India's Neurotech Ecosystem
+
+While Indian neurotechnology research has historically centered on academic and assistive clinical labs—such as hybrid EEG/fNIRS BCI work at **IIT Delhi**, motor-imagery decoding at **IIT Kharagpur**, and brainstem atlas research at **IIT Madras**—Temple represents a venture-backed, mainstream consumer-hardware bet from an Indian founder.
+
+### Explore Further
+- **Download Original 3-Page PDF:** [Download Temple Wearable Research PDF](/docs/monographs/deepinder-goyal-temple-wearable-consumer-wellness.pdf)
+- **Companion Tech & Policy Monographs:** Read [The Morphing Menace: Deepfakes in India](/blogs/the-morphing-menace-deepfakes-digital-morphing-legal-defenses-india) and [AI Surveillance & Right to Privacy](/blogs/ksf-disc-2026-095-impact-of-right-to-privacy).
+- **KSF Student Welfare Wing:** Meet Ms. Yashi Singh on the [Students Wing Roster](/wings/students), browse [KSF Blogs & Research](/blogs), or support young scholars on our [Section 80G Donate Portal](/donate).`,
+  },
 ];
