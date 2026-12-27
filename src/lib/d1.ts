@@ -236,6 +236,47 @@ export async function d1FetchBlogPostBySlug(slug: string): Promise<D1BlogRow | n
     .first<D1BlogRow>();
 }
 
+export async function d1UpdateBlogPost(
+  slug: string,
+  post: {
+    title: string;
+    summary: string;
+    content_markdown: string;
+    author_name: string;
+    cover_image_url: string;
+    category: string;
+    badge: string | null;
+    read_time: string | null;
+    seo_title: string | null;
+    seo_description: string | null;
+  }
+): Promise<boolean> {
+  const db = await getCloudflareD1();
+  if (!db) return false;
+  await db
+    .prepare(
+      `UPDATE blog_posts
+       SET title = ?, summary = ?, content_markdown = ?, author_name = ?, cover_image_url = ?,
+           category = ?, badge = ?, read_time = ?, seo_title = ?, seo_description = ?
+       WHERE slug = ?`
+    )
+    .bind(
+      post.title,
+      post.summary,
+      post.content_markdown,
+      post.author_name,
+      post.cover_image_url,
+      post.category,
+      post.badge,
+      post.read_time,
+      post.seo_title,
+      post.seo_description,
+      slug
+    )
+    .run();
+  return true;
+}
+
 export interface D1StudentRow {
   id: string;
   scholar_id: string;

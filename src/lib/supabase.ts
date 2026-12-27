@@ -13,6 +13,7 @@ import {
   d1FetchSupportApplications,
   d1InsertAnnouncementOrAd,
   d1InsertBlogPost,
+  d1UpdateBlogPost,
   d1InsertDonationInvoice,
   d1InsertSupportApplication,
   d1ToggleAnnouncementOrAd,
@@ -884,6 +885,50 @@ export async function createBlogPostRecord(post: Omit<BlogPost, "id">): Promise<
 
   memoryBlogs.unshift(newPost);
   return newPost;
+}
+
+export async function updateBlogPostRecord(
+  slug: string,
+  updates: {
+    title: string;
+    summary: string;
+    contentMarkdown: string;
+    authorName: string;
+    coverImageUrl: string;
+    category: NonNullable<BlogPost["category"]>;
+    badge?: string;
+    readTime?: string;
+    seoTitle?: string;
+    seoDescription?: string;
+  }
+): Promise<BlogPost | null> {
+  try {
+    await d1UpdateBlogPost(slug, {
+      title: updates.title,
+      summary: updates.summary,
+      content_markdown: updates.contentMarkdown,
+      author_name: updates.authorName,
+      cover_image_url: updates.coverImageUrl,
+      category: updates.category,
+      badge: updates.badge || null,
+      read_time: updates.readTime || null,
+      seo_title: updates.seoTitle || null,
+      seo_description: updates.seoDescription || null,
+    });
+  } catch (e) {
+    console.warn("D1 updateBlogPostRecord notice:", e);
+  }
+
+  const idx = memoryBlogs.findIndex((b) => b.slug === slug);
+  if (idx !== -1) {
+    memoryBlogs[idx] = {
+      ...memoryBlogs[idx],
+      ...updates,
+    };
+    return memoryBlogs[idx];
+  }
+
+  return await fetchBlogPostBySlug(slug);
 }
 
 export async function submitSupportApplication(

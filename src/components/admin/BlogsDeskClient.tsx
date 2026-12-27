@@ -12,8 +12,11 @@ import {
   User,
   ArrowUpRight,
   RefreshCw,
+  Upload,
+  FileText,
+  Pencil,
 } from "lucide-react";
-import { createBlogPostAction } from "@/actions/admin";
+import { createBlogPostAction, updateBlogPostAction } from "@/actions/admin";
 import { BlogPost } from "@/lib/data/foundation-data";
 
 export default function BlogsDeskClient({
@@ -23,7 +26,11 @@ export default function BlogsDeskClient({
 }) {
   const [blogs, setBlogs] = useState<BlogPost[]>(initialBlogs);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [isDrafting, setIsDrafting] = useState(false);
+  const [isUploadingDoc, setIsUploadingDoc] = useState(false);
+  const [autoPublishDoc, setAutoPublishDoc] = useState(false);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Modal form states
@@ -91,6 +98,30 @@ export default function BlogsDeskClient({
     setIsSubmitting(true);
     setPublishError(null);
     try {
+      if (editingSlug) {
+        const result = await updateBlogPostAction(editingSlug, {
+          title: generatedTitle,
+          summary: generatedSummary,
+          contentMarkdown: generatedContent,
+          authorName,
+          coverImageUrl,
+          category,
+          badge,
+          readTime,
+          seoTitle,
+          seoDescription,
+        });
+        if (result.success && result.post) {
+          setBlogs(blogs.map((b) => (b.slug === editingSlug ? result.post! : b)));
+          setPublishedLiveSlug(editingSlug);
+          setEditingSlug(null);
+          setIsModalOpen(false);
+        } else {
+          setPublishError(result.error || "Failed to update blog post.");
+        }
+        return;
+      }
+
       const result = await createBlogPostAction({
         title: generatedTitle,
         summary: generatedSummary,
@@ -115,6 +146,7 @@ export default function BlogsDeskClient({
         setGeneratedContent("");
         setSeoTitle("");
         setSeoDescription("");
+        setUploadedFileName(null);
         setIsAiDrafted(false);
       } else {
         setPublishError(result.error || "Failed to publish blog post.");
@@ -125,6 +157,90 @@ export default function BlogsDeskClient({
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleDocumentUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingDoc(true);
+    setDraftError(null);
+    setPublishError(null);
+    setUploadedFileName(file.name);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("targetTone", targetTone);
+
+      const res = await fetch("/api/ai/draft-document", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setDraftError(data.error || "Failed to extract blog from uploaded document.");
+        return;
+      }
+
+      setGeneratedTitle(data.title || "");
+      setGeneratedSummary(data.summary || "");
+      setGeneratedContent(data.contentMarkdown || "");
+      if (data.category) setCategory(data.category);
+      if (data.badge) setBadge(data.badge);
+      if (data.readTime) setReadTime(data.readTime);
+      if (data.coverImageUrl) setCoverImageUrl(data.coverImageUrl);
+      if (data.seoTitle) setSeoTitle(data.seoTitle);
+      if (data.seoDescription) setSeoDescription(data.seoDescription);
+      setIsAiDrafted(true);
+
+      if (autoPublishDoc && data.title && data.contentMarkdown) {
+        const pubResult = await createBlogPostAction({
+          title: data.title,
+          summary: data.summary || data.title,
+          contentMarkdown: data.contentMarkdown,
+          authorName,
+          coverImageUrl: data.coverImageUrl || coverImageUrl,
+          isAiDrafted: true,
+          category: data.category || category,
+          badge: data.badge || badge,
+          readTime: data.readTime || readTime,
+          seoTitle: data.seoTitle,
+          seoDescription: data.seoDescription,
+        });
+        if (pubResult.success && pubResult.post) {
+          setBlogs([pubResult.post, ...blogs]);
+          setPublishedLiveSlug(pubResult.post.slug);
+          setIsModalOpen(false);
+          setUploadedFileName(null);
+        } else {
+          setPublishError(pubResult.error || "Auto-publish failed; please review and submit.");
+        }
+      }
+    } catch (err: any) {
+      setDraftError(err?.message || "Unexpected error uploading document.");
+    } finally {
+      setIsUploadingDoc(false);
+      e.target.value = "";
+    }
+  };
+
+  const openEditModal = (blog: BlogPost) => {
+    setEditingSlug(blog.slug);
+    setGeneratedTitle(blog.title);
+    setGeneratedSummary(blog.summary);
+    setGeneratedContent(blog.contentMarkdown);
+    setAuthorName(blog.authorName);
+    setCategory(blog.category || "editorial_dispatch");
+    setBadge(blog.badge || "Institutional Dispatch");
+    setReadTime(blog.readTime || "4 min read");
+    setCoverImageUrl(blog.coverImageUrl);
+    setSeoTitle(blog.seoTitle || "");
+    setSeoDescription(blog.seoDescription || "");
+    setIsAiDrafted(!!blog.isAiDrafted);
+    setDraftError(null);
+    setPublishError(null);
+    setIsModalOpen(true);
   };
 
   return (
@@ -141,11 +257,22 @@ export default function BlogsDeskClient({
         </div>
 
         <button
-          onClick={() => setIsModalOpen(true)}
+          onClick={() => {
+            setEditingSlug(null);
+            setGeneratedTitle("");
+            setGeneratedSummary("");
+            setGeneratedContent("");
+            setSeoTitle("");
+            setSeoDescription("");
+            setUploadedFileName(null);
+            setDraftError(null);
+            setPublishError(null);
+            setIsModalOpen(true);
+          }}
           className="inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-lion-gold hover:bg-lion-gold-light text-white font-sans font-semibold text-xs transition-all shadow-md"
         >
           <Sparkles className="w-4 h-4" />
-          <span>New Blog / Auto-Fill with Gemini</span>
+          <span>New Blog / Upload Document</span>
         </button>
       </div>
 
@@ -192,15 +319,25 @@ export default function BlogsDeskClient({
             </div>
 
             <div className="mt-6 pt-3 border-t border-border flex items-center justify-between text-xs font-mono text-slate-muted">
-              <span>{new Date(blog.publishedAt).toLocaleDateString()}</span>
-              <a
-                href={`/blogs/${blog.slug}`}
-                target="_blank"
-                className="text-lion-gold-dark hover:underline flex items-center space-x-1 font-medium"
-              >
-                <span>View</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </a>
+              <span>{new Date(blog.publishedAt).toLocaleDateString("en-GB", { timeZone: "UTC" })}</span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openEditModal(blog)}
+                  className="text-slate-muted hover:text-obsidian flex items-center space-x-1 font-medium"
+                >
+                  <Pencil className="w-3 h-3" />
+                  <span>Edit</span>
+                </button>
+                <a
+                  href={`/blogs/${blog.slug}`}
+                  target="_blank"
+                  className="text-lion-gold-dark hover:underline flex items-center space-x-1 font-medium"
+                >
+                  <span>View</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
             </div>
           </div>
         ))}
@@ -231,6 +368,52 @@ export default function BlogsDeskClient({
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {/* Direct Document Upload (PDF, PPT/PPTX, DOC/DOCX) */}
+            {!editingSlug && (
+              <div className="p-4 rounded-2xl bg-porcelain border border-dashed border-lion-gold/50 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-obsidian">
+                    <FileText className="w-4 h-4 text-lion-gold-dark" />
+                    <span>Upload Document to Auto-Create Blog (PDF, PPT, DOC)</span>
+                  </div>
+                  <label className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-muted cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={autoPublishDoc}
+                      onChange={(e) => setAutoPublishDoc(e.target.checked)}
+                      className="rounded border-border accent-botanical-emerald"
+                    />
+                    <span>Auto-publish immediately</span>
+                  </label>
+                </div>
+
+                <label className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white border border-border hover:border-lion-gold cursor-pointer text-xs font-mono text-obsidian transition-colors">
+                  {isUploadingDoc ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin text-lion-gold-dark" />
+                      <span>Processing {uploadedFileName || "document"} via Gemini...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-4 h-4 text-lion-gold-dark" />
+                      <span>
+                        {uploadedFileName
+                          ? `Uploaded: ${uploadedFileName} (click to replace)`
+                          : "Choose .pdf, .ppt, .pptx, .doc, or .docx file"}
+                      </span>
+                    </>
+                  )}
+                  <input
+                    type="file"
+                    accept=".pdf,.ppt,.pptx,.doc,.docx"
+                    disabled={isUploadingDoc}
+                    onChange={handleDocumentUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            )}
 
             {/* Input Form for Raw Field Notes */}
             <div className="space-y-4">
@@ -478,7 +661,15 @@ export default function BlogsDeskClient({
                     className="px-6 py-2.5 rounded-full bg-botanical-emerald hover:bg-emerald-800 text-white font-sans font-semibold text-xs flex items-center space-x-2 shadow-md disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{isSubmitting ? "Publishing Live..." : "Publish Live to Website"}</span>
+                    <span>
+                      {isSubmitting
+                        ? editingSlug
+                          ? "Updating..."
+                          : "Publishing Live..."
+                        : editingSlug
+                          ? "Save Updated Blog"
+                          : "Publish Live to Website"}
+                    </span>
                   </button>
                 </div>
               </form>

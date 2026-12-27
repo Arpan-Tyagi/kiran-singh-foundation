@@ -10,6 +10,7 @@ import {
   removeStudentRosterRecord,
   toggleAnnouncementOrAdRecord,
   updateApplicationStatus,
+  updateBlogPostRecord,
   updateDonationInvoiceStatusRecord,
   upsertDogRosterRecord,
   upsertStudentRosterRecord,
@@ -81,7 +82,55 @@ export async function createBlogPostAction(formData: {
   revalidatePath("/research");
   revalidatePath("/admin/blogs");
   revalidatePath("/");
+  revalidatePath("/sitemap.xml");
   return { success: true, post: created };
+}
+
+export async function updateBlogPostAction(
+  slug: string,
+  formData: {
+    title: string;
+    summary: string;
+    contentMarkdown: string;
+    authorName?: string;
+    coverImageUrl?: string;
+    category?: BlogPost["category"];
+    badge?: string;
+    readTime?: string;
+    seoTitle?: string;
+    seoDescription?: string;
+  }
+) {
+  const session = await getAuthorizedAdminSession();
+  if (!session) {
+    return { success: false, error: "Unauthorized" };
+  }
+  if (!slug?.trim() || !formData.title?.trim() || !formData.contentMarkdown?.trim()) {
+    return { success: false, error: "Slug, title, and Markdown body are required." };
+  }
+
+  const updated = await updateBlogPostRecord(slug.trim(), {
+    title: formData.title.trim(),
+    summary: (formData.summary || formData.title).trim(),
+    contentMarkdown: formData.contentMarkdown.trim(),
+    authorName: formData.authorName?.trim() || "Foundation Directorate",
+    coverImageUrl:
+      formData.coverImageUrl?.trim() || "/images/dispatches/felid-ethology-archive.jpg",
+    category: formData.category || "editorial_dispatch",
+    badge: formData.badge?.trim() || undefined,
+    readTime: formData.readTime?.trim() || "4 min read",
+    seoTitle: formData.seoTitle?.trim() || undefined,
+    seoDescription: formData.seoDescription?.trim() || undefined,
+  });
+
+  revalidatePath("/dispatches");
+  revalidatePath("/blogs");
+  revalidatePath(`/blogs/${slug.trim()}`);
+  revalidatePath("/research");
+  revalidatePath("/admin/blogs");
+  revalidatePath("/");
+  revalidatePath("/sitemap.xml");
+  return { success: true, post: updated };
 }
 
 export async function createEventAction(formData: {

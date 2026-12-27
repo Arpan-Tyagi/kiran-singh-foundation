@@ -213,6 +213,46 @@ const COVER_PRESET_MAP: Record<(typeof VALID_DRAFT_CATEGORIES)[number], string> 
   international_journal: "/images/dispatches/forty-scholars-cohort-graduation.jpg",
 };
 
+function parseAndNormalizeDraftJson(
+  rawText: string,
+  fallbackRawNotes: string
+): EditorialDraftResponse {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/, "")
+    .replace(/```\s*$/, "")
+    .trim();
+  const parsed = JSON.parse(cleaned);
+  const cat = VALID_DRAFT_CATEGORIES.includes(parsed.category)
+    ? (parsed.category as EditorialDraftResponse["category"])
+    : "editorial_dispatch";
+  const titleStr = String(parsed.title || "Foundation Institutional Dispatch").trim();
+  const summaryStr = String(
+    parsed.summary || "Official field report from the Kiran Singh Foundation Directorate."
+  ).trim();
+  const rawSeoTitle = String(parsed.seoTitle || `${titleStr.slice(0, 52)} | KSF`).trim();
+  const seoTitle = rawSeoTitle.length <= 60 ? rawSeoTitle : `${rawSeoTitle.slice(0, 54).trim()} | KSF`;
+  const rawSeoDesc = String(parsed.seoDescription || summaryStr).trim();
+  const seoDescription =
+    rawSeoDesc.length >= 120 && rawSeoDesc.length <= 160
+      ? rawSeoDesc
+      : `${rawSeoDesc.slice(0, 130).trim()} — Kiran Singh Foundation, Prayagraj.`.slice(0, 158);
+  return {
+    title: titleStr,
+    summary: summaryStr,
+    contentMarkdown: parsed.contentMarkdown || fallbackRawNotes,
+    suggestedTags: Array.isArray(parsed.suggestedTags) ? parsed.suggestedTags : ["Foundation", "Dispatches"],
+    category: cat,
+    badge: String(parsed.badge || "Foundation Dispatch • 2026").trim(),
+    readTime: String(parsed.readTime || "4 min read").trim(),
+    seoTitle,
+    seoDescription,
+    coverImageUrl: COVER_PRESET_MAP[cat],
+    isAiDrafted: true,
+  };
+}
+
 /**
  * Editorial Assistant Pipeline:
  * Transforms rough admin field notes into publication-ready, structured dispatches or announcements.
@@ -276,40 +316,8 @@ Requirements:
           clearTimeout(timeoutId);
         }
 
-        const text = (response.text || "").trim();
-        const cleaned = text
-          .replace(/^```json\s*/i, "")
-          .replace(/^```\s*/, "")
-          .replace(/```\s*$/, "")
-          .trim();
-        const parsed = JSON.parse(cleaned);
-        const cat = VALID_DRAFT_CATEGORIES.includes(parsed.category)
-          ? (parsed.category as EditorialDraftResponse["category"])
-          : "editorial_dispatch";
-        const titleStr = String(parsed.title || "Foundation Institutional Dispatch").trim();
-        const summaryStr = String(
-          parsed.summary || "Official field report from the Kiran Singh Foundation Directorate."
-        ).trim();
-        const rawSeoTitle = String(parsed.seoTitle || `${titleStr.slice(0, 52)} | KSF`).trim();
-        const seoTitle = rawSeoTitle.length <= 60 ? rawSeoTitle : `${rawSeoTitle.slice(0, 54).trim()} | KSF`;
-        const rawSeoDesc = String(parsed.seoDescription || summaryStr).trim();
-        const seoDescription =
-          rawSeoDesc.length >= 120 && rawSeoDesc.length <= 160
-            ? rawSeoDesc
-            : `${rawSeoDesc.slice(0, 130).trim()} — Kiran Singh Foundation, Prayagraj.`.slice(0, 158);
-        return {
-          title: titleStr,
-          summary: summaryStr,
-          contentMarkdown: parsed.contentMarkdown || request.rawNotes,
-          suggestedTags: Array.isArray(parsed.suggestedTags) ? parsed.suggestedTags : ["Foundation", "Dispatches"],
-          category: cat,
-          badge: String(parsed.badge || "Foundation Dispatch • 2026").trim(),
-          readTime: String(parsed.readTime || "4 min read").trim(),
-          seoTitle,
-          seoDescription,
-          coverImageUrl: COVER_PRESET_MAP[cat],
-          isAiDrafted: true,
-        };
+        const text = response.text || "";
+        return parseAndNormalizeDraftJson(text, request.rawNotes);
       } catch (error: any) {
         const errMsg = error?.message || "";
         if (error?.status === 429 || errMsg.includes("429") || errMsg.includes("RESOURCE_EXHAUSTED") || errMsg.includes("quota")) {
@@ -353,6 +361,118 @@ Requirements:
     coverImageUrl: COVER_PRESET_MAP[inferredCat],
     isAiDrafted: true,
   };
+}
+
+export interface DocumentDraftRequest {
+  fileName: string;
+  ext: "pdf" | "ppt" | "pptx" | "doc" | "docx";
+  pdfBase64?: string;
+  extractedText: string;
+  targetTone?: "institutional" | "urgent_call" | "scholarly";
+}
+
+/**
+ * Document-to-Blog Pipeline:
+ * Accepts an uploaded PDF (via multimodal inlineData) or extracted PPT/PPTX/DOC/DOCX text
+ * and transforms it into a complete SEO-ready blog draft for the Admin Portal.
+ */
+export async function generateEditorialDraftFromDocument(
+  request: DocumentDraftRequest
+): Promise<EditorialDraftResponse> {
+  const client = getGenAIClient();
+  const trimmedText = request.extractedText.slice(0, 24000).trim();
+
+  const promptText = `
+Task: Analyze the uploaded ${request.ext.toUpperCase()} document ("${request.fileName}") and transform it into a publication-ready blog article for the Kiran Singh Foundation.
+${!request.pdfBase64 && trimmedText ? `Extracted Document Text:\n"""\n${trimmedText}\n"""` : ""}
+
+Requirements:
+- Target Tone: ${request.targetTone || "institutional"}
+- Preserve accurate author names, dates, statistics, citations, and key insights from the document.
+- Return output strictly as valid JSON with keys:
+  "title": string (crisp, dignified headline)
+  "summary": string (1-2 sentence executive summary)
+  "contentMarkdown": string (comprehensive, well-structured markdown content with ## subheadings, bullet points, and internal links to /wings/students, /wings/dogs, /donate, /blogs)
+  "suggestedTags": array of strings (3-5 relevant keywords)
+  "category": one of "editorial_dispatch" | "student_research" | "scholar_monograph" | "canine_welfare" | "international_journal"
+  "badge": string (short pill label, e.g. "Student Monograph • 2026")
+  "readTime": string (e.g. "5 min read")
+  "seoTitle": string (strictly <= 60 characters including " | KSF")
+  "seoDescription": string (strictly 125-155 characters with clear summary and call to action)
+`;
+
+  if (client && (request.pdfBase64 || trimmedText)) {
+    const modelsToTry = Array.from(new Set(GEMINI_MODEL_CASCADE));
+    const contentsPayload = request.pdfBase64
+      ? [
+          {
+            role: "user",
+            parts: [
+              {
+                inlineData: {
+                  mimeType: "application/pdf",
+                  data: request.pdfBase64,
+                },
+              },
+              { text: promptText },
+            ],
+          },
+        ]
+      : promptText;
+
+    for (const modelName of modelsToTry) {
+      try {
+        const abortController = new AbortController();
+        const timeoutId = setTimeout(() => abortController.abort(), 45000);
+
+        const generatePromise = client.models.generateContent({
+          model: modelName,
+          contents: contentsPayload,
+          config: {
+            systemInstruction: FOUNDATION_SYSTEM_PROMPT,
+            responseMimeType: "application/json",
+            temperature: 0.3,
+            maxOutputTokens: 2048,
+            httpOptions: { timeout: 45000 },
+          },
+        });
+
+        const timeoutPromise = new Promise<never>((_, reject) => {
+          abortController.signal.addEventListener("abort", () => {
+            reject(new Error(`Gemini API document draft call to ${modelName} timed out after 45000ms`));
+          });
+        });
+
+        let response;
+        try {
+          response = await Promise.race([generatePromise, timeoutPromise]);
+        } finally {
+          clearTimeout(timeoutId);
+        }
+
+        const text = response.text || "";
+        return parseAndNormalizeDraftJson(
+          text,
+          trimmedText || `Document uploaded: ${request.fileName}`
+        );
+      } catch (error: any) {
+        const errMsg = error?.message || "";
+        if (error?.status === 429 || errMsg.includes("429") || errMsg.includes("RESOURCE_EXHAUSTED") || errMsg.includes("quota")) {
+          console.warn("Gemini API quota reached (429) during document draft generation, deploying fallback.");
+          break;
+        }
+        console.warn(`Gemini model ${modelName} failed during document draft generation:`, error);
+      }
+    }
+  }
+
+  return generateEditorialDraft({
+    type: "blog_post",
+    rawNotes:
+      trimmedText ||
+      `Document Title: ${request.fileName.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ")}\nUploaded ${request.ext.toUpperCase()} document for Kiran Singh Foundation publication.`,
+    targetTone: request.targetTone || "institutional",
+  });
 }
 
 export interface ChatMessage {
